@@ -1,7 +1,7 @@
 # Contents
 *  [How to install GCC in window:](how-to-install-gcc-in-window)
 *  [MIT open courseware](mit-open-courseware)
-*  [embedded C FAQ]()
+*  [embedded C FAQ](embedded-c-faq)
 
 
 
