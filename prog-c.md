@@ -3,7 +3,7 @@
 *  [MIT open courseware](#mit-open-courseware)
 *  [embedded C FAQ](#embedded-c-faq)
 *  [Data structure](#data-structure)
-* [Ponters](#pointers)
+*  [Pointers](#pointers)
 
 
 ##How to install GCC in window
