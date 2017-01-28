@@ -3,6 +3,7 @@
 *  [MIT open courseware](#mit-open-courseware)
 *  [embedded C FAQ](#embedded-c-faq)
 *  [Data structure](#data-structure)
+* [Ponters](#pointers)
 
 
 ##How to install GCC in window
@@ -163,3 +164,11 @@ q. GeeksforGeeks --> imp
 q. Write a C function print(n) that takes a long int number n as argument, and prints it on console. The only allowed library function is putchar(), no other function like itoa() or printf() is allowed. Use of loops is also not allowed.
 
 From <http://www.geeksforgeeks.org/print-long-int-number-c-using-putchar/> 
+
+
+
+##Pointers
+http://www.c4learn.com/c-programming/c-null-pointer/
+http://pweb.netcom.com/~tjensen/ptr/cpoint.html
+
+1. Pointers (what is the precedence (*Ptr++)--> refer to programming in C by Danish Ritchee
