@@ -1,5 +1,6 @@
 # Contents
 *  [How to install GCC in window:](how-to-install-gcc-in-window)
+*  [MIT open courseware](mit-open-courseware)
 
 
 
@@ -8,4 +9,16 @@
  * After installing go the the folder  MinGW from command prompt  and run set_distro_paths.bat
  * Now you can compile your program using : gcc sample.c -Wall -std=c99 -Wextra -pedantic -o sample
  * -0 option gives the exe file in the file name you want instead of historic a.exe file (default)
+
+##MIT open courseware
+Finish this course by 
+
+http://www.embedded.com/electrical-engineer-community/general/4402974/Free-MIT-online-C-programming-course
+
+http://search.mit.edu/search?site=ocw&client=mit&getfields=*&output=xml_no_dtd&proxystylesheet=http%3A%2F%2Focw.mit.edu%2Fsearch%2Fgoogle-ocw.xsl&requiredfields=WT%252Ecg_s%3ACourse+Home%7CWT%252Ecg_s%3AResource+Home&sectionlimit=WT%252Ecg_s%3ACourse+Home%7CWT%252Ecg_s%3AResource+Home&as_dt=i&oe=utf-8&departmentName=web&filter=0&courseName=&q=programming+in+C&btnG.x=0&btnG.y=0
+
+http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec01.pdf
+
+
+https://www.youtube.com/watch?v=NinWEPPrkDQ
 
