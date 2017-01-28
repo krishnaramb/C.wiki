@@ -81,14 +81,14 @@ Ans: Sprintf writes a data to the char array while printf writes the data to the
 Eg. 
 ```C++
 	#include <stdio.h>
-        #include <math.h>
+    #include <math.h>
 	int main()
         {
          char str[80];
-	 sprintf(str, "Value of Pi = %f", M_PI);
+		 sprintf(str, "Value of Pi = %f", M_PI);
          puts(str);
          return(0);
-       }
+        }
 	
 	//Output:  
 	//Value of Pi = 3.141593
