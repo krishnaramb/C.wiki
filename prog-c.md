@@ -2,11 +2,7 @@
 *  [How to install GCC in window:](#how-to-install-gcc-in-window)
 *  [MIT open courseware](#mit-open-courseware)
 *  [embedded C FAQ](#embedded-c-faq)
-<<<<<<< HEAD
 *  [Data structure](#data-structure)
-=======
->>>>>>> 87c657e0f6b65e318c8ffe0ecdd5f80d4b291d61
-
 
 
 ##How to install GCC in window
@@ -26,40 +22,7 @@ http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-int
 
 
 
-##Data structure
-a. Algorithm to find a given string has unique characters or not? And also analyses its complexity? If you are given a flexibility of choosing a data structure, which data structure you will choose and why?
-	1. Create an int array [0-255], one for each character index, initialised to zero.
-	2. Loop through each character in the string and increment the respective array position for that character
-	3. If the array position already contains a 1, then that character has already been encountered. Result => Not unique.
-	4. If you reach the end of the string with no occurrence of (3), Result => the string is unique.
-	
-	From <http://stackoverflow.com/questions/4987863/determine-if-a-string-has-all-unique-characters> 
-	
-	Complexity in time: 0(n) and space complexity 0(n)
-b. Sorting the string and checking for each the next one:
-Complexity: O(n)log(n)
-c. Using data structure: you can use HashSet
 
-
-1. Implement printf function without using the standard library func:
-	http://www.firmcodes.com/write-printf-function-c/
-	
-
-
-
-q. How to slice a string in C ? It is very imp?
-http://blog.ablepear.com/2010/09/objective-c-tuesdays-slicing-and-dicing.html
-
-
-q. GeeksforGeeks --> imp
-
-q. Write a C function print(n) that takes a long int number n as argument, and prints it on console. The only allowed library function is putchar(), no other function like itoa() or printf() is allowed. Use of loops is also not allowed.
-
-From <http://www.geeksforgeeks.org/print-long-int-number-c-using-putchar/> 
-
-
-
-https://www.youtube.com/watch?v=NinWEPPrkDQ
 
 ##Embedded C FAQ
 
