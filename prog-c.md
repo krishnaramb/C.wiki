@@ -95,9 +95,9 @@ Eg.
 	//So sprintf sends a formatted output the char pointer or char array
 ```
 Q.
-Debug why the below mentioned code goes into an infinite
+Debug why the below mentioned code goes into an infinite loop
 ```C++
-loop int a[10]; int i; for(i=0;i<=10;i++) { a[i]=0; } 
+int a[10]; int i; for(i=0;i<=10;i++) { a[i]=0; } 
 int a[10];
 int i;
 
