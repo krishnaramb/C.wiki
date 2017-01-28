@@ -2,7 +2,10 @@
 *  [How to install GCC in window:](#how-to-install-gcc-in-window)
 *  [MIT open courseware](#mit-open-courseware)
 *  [embedded C FAQ](#embedded-c-faq)
+<<<<<<< HEAD
 *  [Data structure](#data-structure)
+=======
+>>>>>>> 87c657e0f6b65e318c8ffe0ecdd5f80d4b291d61
 
 
 
