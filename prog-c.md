@@ -96,7 +96,8 @@ Eg.
 ```
 Q.
 Debug why the below mentioned code goes into an infinite
-  loop int a[10]; int i; for(i=0;i<=10;i++) { a[i]=0; } 
+```C++
+loop int a[10]; int i; for(i=0;i<=10;i++) { a[i]=0; } 
 int a[10];
 int i;
 
@@ -104,6 +105,7 @@ for(i=0;i<=10;i++)
 {
     a[i]=0;
 }
+```
 ---> this is all due to stack -- v.v.v. imp ( stack overflow for a and it overrides the content of i)
 -->  a and i and are automatic variables hence stored in stack
 
