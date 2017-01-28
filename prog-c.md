@@ -4,6 +4,7 @@
 *  [embedded C FAQ](#embedded-c-faq)
 *  [Data structure](#data-structure)
 *  [Pointers](#pointers)
+*  [Linked list](#linked-list)
 
 
 ##How to install GCC in window
@@ -172,3 +173,48 @@ http://www.c4learn.com/c-programming/c-null-pointer/
 http://pweb.netcom.com/~tjensen/ptr/cpoint.html
 
 1. Pointers (what is the precedence (*Ptr++)--> refer to programming in C by Danish Ritchee
+
+
+
+##Linked List
+
+*How to find where a link list is circular or not?*
+
+Can we do better than this solution? Well, yes there is a better solution – although it is very difficult to have come up with unless you were given some sort of hint. Suppose we had 2 pointers instead of just one. Then what we could do is advance the pointers at different speeds.
+What happens if we advance 2 pointers at different speeds – so that one pointer is traversing the list faster than the other pointer? So, we can have one slower pointer just going through every item in the linked list, and the other faster pointer traversing every other item in the linked list. In an acyclic (non-circular) list, the faster pointer will eventually hit a null pointer. But in a circular list, the faster pointer will eventually catch up to the slower pointer because the pointers are going in a circle. Take a few seconds and think about that to make sure it makes sense to you – just imagine 2 pointers going in a circle, one faster and one slower. The faster one will eventually catch up to the slower one if it’s moving at twice the speed. Or, imagine two runners on a small circular jogging track – the faster runner will eventually cross the slower jogger again, and be one lap ahead (assuming of course that they jog log enough for this to happen) of the slower jogger. So, this is another solution, and here is the pseudocode for this problem:
+
+From <http://www.programmerinterview.com/index.php/data-structures/how-to-find-if-a-linked-list-is-circular-or-has-a-cycle-or-it-ends/> 
+
+```
+bool findCircular(Node *head)
+{
+   Node *slower, * faster;
+   slower = head;
+   faster = head->next; //start faster one node ahead
+   while(true) {
+   
+     // if the faster pointer encounters a NULL element
+     if( !faster || !faster->next)
+       return false;
+    //if faster pointer ever equals slower or faster's next
+    //pointer is ever equal to slow then it's a circular list
+     else if (faster == slower || faster->next == slower)
+        return true;
+     else{
+       // advance the pointers
+        slower = slower->next;
+        faster = faster->next->next;
+      }
+   }
+}
+```
+
+From <http://www.programmerinterview.com/index.php/data-structures/how-to-find-if-a-linked-list-is-circular-or-has-a-cycle-or-it-ends/> 
+
+
+
+
+http://www.programmerinterview.com/index.php/data-structures/how-to-find-if-a-linked-list-is-circular-or-has-a-cycle-or-it-ends/
+
+
+http://learningarsenal.info/index.php/2015/08/24/detecting-start-of-a-loop-in-singly-linked-list/
