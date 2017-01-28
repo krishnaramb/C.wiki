@@ -1,7 +1,7 @@
 # Contents
 *  [How to install GCC in window:](how-to-install-gcc-in-window)
 *  [MIT open courseware](mit-open-courseware)
-*  [embedded C interview]()
+*  [embedded C FAQ]()
 
 
 
@@ -23,7 +23,7 @@ http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-int
 
 https://www.youtube.com/watch?v=NinWEPPrkDQ
 
-##Embedded C interview
+##Embedded C FAQ
 
 http://www.rmbconsulting.us/a-c-test-the-0x10-best-questions-for-would-be-embedded-programmers
 
@@ -38,11 +38,25 @@ Write an algorithm to find any number is the sorted rotated array?
 
 Find the Mininum value in the sorted rotated arrary? i.e find the pivot point?
 * Hint: Use binary search algorithm
-* http://www.csit.parkland.edu/~mbrandyberry/CS1Java/Lessons/Lesson27/BinarySearch.htm
+
+http://www.csit.parkland.edu/~mbrandyberry/CS1Java/Lessons/Lesson27/BinarySearch.htm
+
+
+*This is best one for the C programming interview questions:*
+http://embeddedworldbyvenkynaidu.blogspot.com/2013/12/c-language-interview-questions-and.html
+
+
+	Ø Storage types in C
+	Ø Static, extern automatic variable and functions
+	Ø Const qualifiers
+	Ø Read the above link for more keywords
+	
+	
+
+Read this https://www.quora.com/What-are-examples-of-questions-that-may-be-asked-in-an-interview-focused-on-embedded-systems-programming-in-C … so imp for interview question in C. Read the comments of each  and follow the links they give like http://tech-books-pdf.googlecode.com/git/c/Interview%20questions.pdf
 		
 	
-* Read this https://www.quora.com/What-are-examples-of-questions-that-may-be-asked-in-an-interview-focused-on-embedded-systems-programming-in-C … so imp for interview question in C. Read the comments of each  and follow the links they give like http://tech-books-pdf.googlecode.com/git/c/Interview%20questions.pdf
-	
+
 	
 *  What is the diff bet process and thread?
 *  Grt question in C asked in Apple for software engineers?
@@ -50,21 +64,21 @@ Please review it?
 https://www.glassdoor.com/Interview/Apple-Cellular-Protocol-Stack-Engineer-Interview-Questions-EI_IE1138.0,5_KO6,38.htm
 
 
-	q. Asked to design an elevator?
-	https://www.glassdoor.com/Interview/How-would-you-design-an-elevator-system-Follow-up-is-there-any-problems-from-a-embedded-system-point-of-view-you-shou-QTN_701558.htm
+Asked to design an elevator?
+https://www.glassdoor.com/Interview/How-would-you-design-an-elevator-system-Follow-up-is-there-any-problems-from-a-embedded-system-point-of-view-you-shou-QTN_701558.htm
 	
-	https://www.glassdoor.com/Interview/Qualcomm-Embedded-Software-Engineer-Interview-Questions-EI_IE640.0,8_KO9,35.htm--> Q was among the list of names given how would you omit duplicate one with the efficient algo?
-	Given a list from 1 to 100, name all the different ways you can determine if there are duplicates. Which is the most efficient? 
+https://www.glassdoor.com/Interview/Qualcomm-Embedded-Software-Engineer-Interview-Questions-EI_IE640.0,8_KO9,35.htm--> Q was among the list of names given how would you omit duplicate one with the efficient algo?
+Given a list from 1 to 100, name all the different ways you can determine if there are duplicates. Which is the most efficient? 
 	
-	From <https://www.glassdoor.com/Interview/Qualcomm-Embedded-Software-Engineer-Interview-Questions-EI_IE640.0,8_KO9,35.htm> 
-	
-	Read the below for storage class of a variable and how the program behaves while variables are stored in data segment (read only), stack (writable), heap(writable). Read the examples and also the comments:
-	http://www.geeksforgeeks.org/storage-for-strings-in-c/
-	
+From <https://www.glassdoor.com/Interview/Qualcomm-Embedded-Software-Engineer-Interview-Questions-EI_IE640.0,8_KO9,35.htm> 
 
-	a. What is the difference between printf() and sprintf() ?
-	Ans: Sprintf writes a data to the char array while printf writes the data to the standard output devices
-	Eg. 
+Read the below for storage class of a variable and how the program behaves while variables are stored in data segment (read only), stack (writable), heap(writable). Read the examples and also the comments:
+http://www.geeksforgeeks.org/storage-for-strings-in-c/
+
+
+a. What is the difference between printf() and sprintf() ?
+Ans: Sprintf writes a data to the char array while printf writes the data to the standard output devices
+Eg. 
 ```C++
 	#include <stdio.h>
         #include <math.h>
@@ -104,8 +118,8 @@ From <https://www.glassdoor.com/Interview/Debug-why-the-below-mentioned-code-goe
 	
 	
 		
-		
-		This is best one for the C programming interview questions:
+
+This is best one for the C programming interview questions:
 http://embeddedworldbyvenkynaidu.blogspot.com/2013/12/c-language-interview-questions-and.html
 
 
