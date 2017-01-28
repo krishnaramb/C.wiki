@@ -34,17 +34,18 @@ Write a program in C for the digital filter implementation? Eg. Write a code for
 https://qualcomm.pathgather.com/content/embedded-systems-i-o-part-1
 
 
-	Q. Write an algorithm to find any number is the sorted rotated array?
-	Q. Find the Mininum value in the sorted rotated arrary? i.e find the pivot point?
-	Hint: Use binary search algorithm
-		http://www.csit.parkland.edu/~mbrandyberry/CS1Java/Lessons/Lesson27/BinarySearch.htm
+Write an algorithm to find any number is the sorted rotated array?
+
+Find the Mininum value in the sorted rotated arrary? i.e find the pivot point?
+* Hint: Use binary search algorithm
+* http://www.csit.parkland.edu/~mbrandyberry/CS1Java/Lessons/Lesson27/BinarySearch.htm
 		
 	
-	Read this https://www.quora.com/What-are-examples-of-questions-that-may-be-asked-in-an-interview-focused-on-embedded-systems-programming-in-C … so imp for interview question in C. Read the comments of each  and follow the links they give like http://tech-books-pdf.googlecode.com/git/c/Interview%20questions.pdf
+* Read this https://www.quora.com/What-are-examples-of-questions-that-may-be-asked-in-an-interview-focused-on-embedded-systems-programming-in-C … so imp for interview question in C. Read the comments of each  and follow the links they give like http://tech-books-pdf.googlecode.com/git/c/Interview%20questions.pdf
 	
 	
-	q. What is the diff bet process and thread?
-	Q. Grt question in C asked in Apple for software engineers?
+*  What is the diff bet process and thread?
+*  Grt question in C asked in Apple for software engineers?
 Please review it?
 https://www.glassdoor.com/Interview/Apple-Cellular-Protocol-Stack-Engineer-Interview-Questions-EI_IE1138.0,5_KO6,38.htm
 
