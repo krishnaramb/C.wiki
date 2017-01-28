@@ -169,6 +169,7 @@ From <http://www.geeksforgeeks.org/print-long-int-number-c-using-putchar/>
 
 
 ##Pointers
+
 http://www.c4learn.com/c-programming/c-null-pointer/
 http://pweb.netcom.com/~tjensen/ptr/cpoint.html
 
@@ -185,7 +186,7 @@ What happens if we advance 2 pointers at different speeds – so that one pointe
 
 From <http://www.programmerinterview.com/index.php/data-structures/how-to-find-if-a-linked-list-is-circular-or-has-a-cycle-or-it-ends/> 
 
-```
+```C++
 bool findCircular(Node *head)
 {
    Node *slower, * faster;
