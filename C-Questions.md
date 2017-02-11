@@ -10,5 +10,6 @@
 9. what is void pointer and what is its use?
 10. what is the volatile variable? How can you use it?
 11. Using bitwise operator, how will you count the number of 1's or 0's in a string?
+12. What is virtual function? How and when it is used? Explain with example.
 
 
