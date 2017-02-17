@@ -34,7 +34,7 @@ requires manual memory management.
 the heap
 
 |stack|Heap
---|--|--
+---|---|---
 Memory is allocated|Upon entering function|With malloc
 Memory is deallocated|Upon function return|With free
 Addresses are assigned| Statically|Dynamically
