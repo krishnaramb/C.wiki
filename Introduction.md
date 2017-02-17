@@ -33,7 +33,7 @@ requires manual memory management.
 * C allows the programmer to allocate additional memory on
 the heap
 
-|stack|Heap
+actions|stack|Heap
 ---|---|---
 Memory is allocated|Upon entering function|With malloc
 Memory is deallocated|Upon function return|With free
