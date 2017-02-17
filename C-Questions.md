@@ -11,5 +11,9 @@
 10. what is the volatile variable? How can you use it?
 11. Using bitwise operator, how will you count the number of 1's or 0's in a string?
 12. What is virtual function? How and when it is used? Explain with example.
+13. what is the different between const pointer and const integer in `cosnt int * cosnt ptr = &x;`?
+14. write a program to find out the first non-repeating character in a string?
+15. what are the security vulnerability when you make use of strcpy function from string.h? 
+16. A program was given where a pointer is declared and passed to a function. The function's return type is void. It will do sth to the ptr passed. Does this result reflects on the main program? Fix the program if not with keeping void return type.
 
 
