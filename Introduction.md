@@ -153,9 +153,9 @@ typedef struct node node_t ;
 ```
 
 ```C
-typedef struct
-int val ;
-struct node  *next ;
+typedef struct node{
+    int val ;
+    struct node* next ;
 } node_t ;
 ```
 ### Creating nodes on the heap
@@ -174,28 +174,29 @@ node_t ∗ make_node ( int val ) {
 ### Inserting at the head of a linked list
 ```C
 node_t  ∗ insert_val ( int val , node_t ∗ cu_ head ) {
-node_t ∗ new_node = make_node (val ) ;
-new_node−>next = cur_head ;
-return new_node ;
+    node_t ∗ new_node = make_node (val ) ;
+    new_node−>next = cur_head ;
+    return new_node ;
 }
 ```
 **To think about. How would we insert in order?**:punch:
 
 ### Deleting a value
 ```C
-node t ∗ delete val ( int val , nod e t ∗ cur head , int ∗
-succeeded ) {
-∗ succeeded = 0 ;
-i f ( c u r h e a d == NULL) {
-return NULL ;
-} else i f ( cur head−>val == v a l ) {
-node t ∗ new head = cur head−>next ;
-free ( c u r h e a d ) ;
-∗ succeeded = 1 ;
-return new head ;
-} else {
-}
+node_t∗ delete_val ( int val , node_t ∗ cur_head , int ∗ succeeded ) {
+    ∗succeeded = 0 ;
+    if (cur_head == NULL) {
+        return NULL ;
+    } else if (cur_head−>val == val ) {
+        node_t ∗ new_head = cur_head−>next ;
+        free (cur_head) ;
+        ∗ succeeded = 1 ;
+        return new_head ;
+    } else {
+    }
 }
 ```
+**To think about. How could we have written this without
+recursion? Why might we want to do it that way?**  :punch: :boom:
 
 [REF1](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec02.pdf)
