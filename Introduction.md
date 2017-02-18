@@ -199,4 +199,40 @@ node_t∗ delete_val ( int val , node_t∗ cur_head , int∗ succeeded ) {
 **To think about. How could we have written this without
 recursion? Why might we want to do it that way?**  :punch: :boom:
 
+
+
+### Memory errors
+#### How you can produce memory errors
+* Program accesses memory it shouldn’t (not yet allocated, not
+yet freed, past end of heap block, inaccessible parts of the
+stack).
+* Dangerous use of unitialized values.
+*  Memory leaks.
+* Bad frees.
+
+#### Manifestations of memory errors
+* Junk” values.
+* Segmentation fault–program crashes.
+* Valgrind: a memory profiling tool
+
+### Tools for programming with memory (explore later if you have time)
+* GDB: The GNU Project Debugger
+
+## things to remember
+* C functions require variables to be declared/assigned at the
+top of functions.
+*  You will need to have malloc allocate functions that are used
+beyond the current function.
+* You will need to call free on a pointer you are done using
+before you reassign the pointer.
+*  Accessing memory at the NULL location will result in a
+segmentation fault.
+*  Accessing memory at an invalid location may or may not
+result in a segmentation fault.
+
+
+
+
+
+
 [REF1](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec02.pdf)
