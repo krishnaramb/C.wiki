@@ -1,5 +1,10 @@
-### pointers:
+### Contents
+[pointers](#pointers)
+[stack vs heap](stack-vs-heap)
+[Managing memory](#Managing-memory)
 
+
+### Pointers
 #### what is the output on each of the following?
 ```C
 void process var ( int x ) {
@@ -23,7 +28,7 @@ void fun () {
     printf ( ”%d\n” , x ) ;
 }
 ```
-### Memeory Management
+### Stack vs Heap
 * C is an imperative language that is typically compiled and
 requires manual memory management.
 * We can think of stack and heap memory as an array.
@@ -39,6 +44,158 @@ Memory is allocated|Upon entering function|With malloc
 Memory is deallocated|Upon function return|With free
 Addresses are assigned| Statically|Dynamically
 
+### Managing-memory
+#### Conceputually
+Keep track of what memory belongs to your program, making sure
+* all addresses you give to other functions are valid for those
+functions and
+* you deallocate memory you are not using while you still know about it.
 
+#### While programming
+* Use malloc to allocate memory on the heap if you will need it
+after the current function returns.
+* Use free to free pointers before you reassign them and lose
+the pointer.
+
+
+### Dynamic allocation and deallocation
+
+#### Allocation
+`malloc `is a C standard library function that finds a chunk of free
+memory of the desired size and returns a pointer to it.
+```C
+int ∗ p = malloc ( sizeof ( int ) ) ;
+```
+
+#### Deallocation
+`free` marks the memory associated with a specific address as no
+longer in use. (It keeps track of how much memory was associated
+with that address!)
+```C
+free ( p ) ;
+```
+
+### Asking for memory: arrays
+How can we ask memroy for arrays?
+* there are two ways-static and Dynamic
+
+#### Statically allocated arrays
+```C
+int arr [ 5 ] ;
+arr [ 1 ] = 6 ;
+```
+#### Dynamically allocated arrays
+
+```C
+int ∗ arr ;
+arr = ma l l o c ( sizeof ( int ) ∗ 5) ;
+arr [ 1 ] = 5 ;
+```
+#### Asking for memory: structs
+
+#### Defining a struct
+```C
+struct pair {
+    int first ;
+    int second ;
+} ;
+```
+#### Statically allocated structs
+```C
+struct pair p1 ;
+p1 . f i r s t = 0 ; /∗ Note the ” . ” syntax . ∗/
+```
+#### Dynamically allocated structs
+```C
+struct pair ∗ pp = ma l l o c ( sizeof ( struct pair ) ) ;
+(∗ pp ) . f i r s t = 2 ;
+pp−>second = 3 ; /∗ Note the −> syntactic sugar . ∗/
+```
+### typedef
+Importance of typedef. We can make our code clean.
+```C
+typedef s t r u c t pair p a i r t ;
+pair t p ;
+```
+
+```C
+typedef s t r u c t pair {
+int first ;
+int second ;
+} pair t ;
+```
+
+### enum  :boom: (more will come later)
+```C
+enum ANSWER { yes , no , maybe } ;
+```
+
+```C
+typedef enum BOOL { true = 0 , f a ls e = 1 } bool t ;
+bool t b = tr u e ;
+```
+### Review: singly linked list
+
+![single link list](images/1_singly_link_list.PNG)
+* Made up of nodes.
+*  Each node points to the next node.
+*  We have a pointer to the head.
+*  The last node points to nothing.
+
+### Node structure
+```C
+struct node
+int val ;
+{
+struct node ∗ next ;
+} ;
+typedef struct node node_t ;
+```
+
+```C
+typedef struct
+int val ;
+struct node  *next ;
+} node_t ;
+```
+### Creating nodes on the heap
+
+```C
+/∗ Returns a new node with the givenvalue . ∗/
+node_t ∗ make_node ( int val ) {
+    /∗ Using malloc . ∗/
+    node_t ∗ new_node = malloc ( sizeof ( node_t ) ) ;
+    new_node−>val = val ;
+    new_node−>next = NULL ;
+    return new_node ;
+}
+```
+
+### Inserting at the head of a linked list
+```C
+node_t  ∗ insert_val ( int val , node_t ∗ cu_ head ) {
+node_t ∗ new_node = make_node (val ) ;
+new_node−>next = cur_head ;
+return new_node ;
+}
+```
+**To think about. How would we insert in order?**:punch:
+
+### Deleting a value
+```C
+node t ∗ delete val ( int val , nod e t ∗ cur head , int ∗
+succeeded ) {
+∗ succeeded = 0 ;
+i f ( c u r h e a d == NULL) {
+return NULL ;
+} else i f ( cur head−>val == v a l ) {
+node t ∗ new head = cur head−>next ;
+free ( c u r h e a d ) ;
+∗ succeeded = 1 ;
+return new head ;
+} else {
+}
+}
+```
 
 [REF1](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec02.pdf)
