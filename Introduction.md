@@ -181,7 +181,7 @@ node_t∗ insert_val ( int val , node_t ∗ cu_ head ) {
 ```
 **To think about. How would we insert in order?**:punch:
 
-### Deleting a value
+### Deleting a value (be more careful)
 ```C
 node_t∗ delete_val ( int val , node_t∗ cur_head , int∗ succeeded ) {
     ∗succeeded = 0 ;
