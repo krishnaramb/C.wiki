@@ -189,7 +189,7 @@ node_t∗ delete_val ( int val , node_t∗ cur_head , int∗ succeeded ) {
         return NULL ;
     } else if (cur_head−>val == val ) {
         node_t ∗ new_head = cur_head−>next ;
-        free (cur_head) ;
+        free (cur_head) ;  //imp dont forget the free operation..
         ∗succeeded = 1 ;
         return new_head ;
     } else {
