@@ -151,7 +151,7 @@ struct node ∗ next ;
 } ;
 typedef struct node node_t ;
 ```
-
+**Below one is the good one. Always use like this way**. :punch: Now, `node_t` is a type.
 ```C
 typedef struct node{
     int val ;
@@ -162,9 +162,9 @@ typedef struct node{
 
 ```C
 /∗ Returns a new node with the givenvalue . ∗/
-node_t ∗ make_node ( int val ) {
+node_t*  make_node ( int val ) {
     /∗ Using malloc . ∗/
-    node_t ∗ new_node = malloc ( sizeof ( node_t ) ) ;
+    node_t∗ new_node = malloc ( sizeof ( node_t ) ) ;
     new_node−>val = val ;
     new_node−>next = NULL ;
     return new_node ;
@@ -173,8 +173,8 @@ node_t ∗ make_node ( int val ) {
 
 ### Inserting at the head of a linked list
 ```C
-node_t  ∗ insert_val ( int val , node_t ∗ cu_ head ) {
-    node_t ∗ new_node = make_node (val ) ;
+node_t∗ insert_val ( int val , node_t ∗ cu_ head ) {
+    node_t∗ new_node = make_node (val) ;
     new_node−>next = cur_head ;
     return new_node ;
 }
@@ -183,14 +183,14 @@ node_t  ∗ insert_val ( int val , node_t ∗ cu_ head ) {
 
 ### Deleting a value
 ```C
-node_t∗ delete_val ( int val , node_t ∗ cur_head , int ∗ succeeded ) {
+node_t∗ delete_val ( int val , node_t∗ cur_head , int∗ succeeded ) {
     ∗succeeded = 0 ;
     if (cur_head == NULL) {
         return NULL ;
     } else if (cur_head−>val == val ) {
         node_t ∗ new_head = cur_head−>next ;
         free (cur_head) ;
-        ∗ succeeded = 1 ;
+        ∗succeeded = 1 ;
         return new_head ;
     } else {
     }
