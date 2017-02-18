@@ -216,17 +216,18 @@ stack).
 * Valgrind: a memory profiling tool
 
 ### Tools for programming with memory (explore later if you have time)
-* GDB: The GNU Project Debugger
+* **GDB**: The GNU Project Debugger
+* **Valgrind**: a memory profiling tool
 
 ## things to remember
 * C functions require variables to be declared/assigned at the
 top of functions.
 *  You will need to have malloc allocate functions that are used
-beyond the current function.
-* You will need to call free on a pointer you are done using
+beyond the current function.(_when function returns, the memory is deallocated. In such case malloc might be helpful_)
+* You will need to call **free** on a pointer you are done using
 before you reassign the pointer.
-*  Accessing memory at the NULL location will result in a
-segmentation fault.
+*  Accessing memory at the **NULL** location will result in a
+**segmentation fault**.
 *  Accessing memory at an invalid location may or may not
 result in a segmentation fault.
 
