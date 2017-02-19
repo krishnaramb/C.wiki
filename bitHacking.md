@@ -119,6 +119,89 @@ If you look at the examples and think for a while, you'll realize that there are
 
 2. The value has no rightmost 1 bit (all 0). In this case subtracting one underflows the value (as it's signed) and sets all bits to 1. AND-ing all zeroes with all ones produces 0
 
+
+
+## Important formula:
+* Use the following formula to turn off the rightmost 1-bit in a word, producing 0 if none (e.g., 01011000 -> 01010000):
+```C
+x & (x – 1)
+```
+This can be used to determine if an unsigned integer is a power of 2 or is 0: apply
+the formula followed by a 0-test on the result.
+
+* Use the following formula to turn on the rightmost 0-bit in a word, producing
+all 1’s if none (e.g., 10100111 ->10101111):
+
+```C
+x | (x + 1)
+```
+
+* Use the following formula to turn off the trailing 1’s in a word, producing x if
+none (e.g., 10100111 -> 10100000):
+```C
+x & (x + 1)
+```
+This can be used to determine if an unsigned integer is of the form `2^n-1` , 0, or all
+1’s: apply the formula followed by a 0-test on the result.
+* Use the following formula to turn on the trailing 0’s in a word, producing x if
+none (e.g., 10101000 -> 10101111):
+```C
+x | (x – 1)
+```
+* Use the following formula to create a word with a single 1-bit at the position
+of the rightmost 0-bit in x, producing 0 if none (e.g., 10100111 -> 00001000):
+```C
+¬x & (x + 1)
+```
+* Use the following formula to create a word with a single 0-bit at the position
+of the rightmost 1-bit in x, producing all 1’s if none (e.g., 1010 1000 ->
+11110111):
+```C
+¬x | (x – 1)
+```
+* Use one of the following formulas to create a word with 1’s at the positions of
+the trailing 0’s in x, and 0’s elsewhere, producing 0 if none (e.g., 01011000 ->
+00000111):
+```
+¬x & (x – 1), or
+¬(x | –x), or
+(x & –x) – 1
+```
+The first formula has some instruction-level parallelism.
+
+* Use the following formula to create a word with 0’s at the positions of the
+trailing 1’s in x, and 0’s elsewhere, producing all 1’s if none (e.g., 10100111 ->
+11111000):
+```C
+¬x | (x + 1)
+```
+* Use the following formula to isolate the rightmost 1-bit, producing 0 if none
+(e.g., 01011000 -> 00001000):
+```C
+x & (–x)
+```
+* Use the following formula to create a word with 1’s at the positions of the
+rightmost 1-bit and the trailing 0’s in x, producing all 1’s if no 1-bit, and the integer
+1 if no trailing 0’s (e.g., 01011000 􀂟 00001111):
+```C
+x ^ (x – 1)
+```
+* Use the following formula to create a word with 1’s at the positions of the
+rightmost 0-bit and the trailing 1’s in x, producing all 1’s if no 0-bit, and the integer
+1 if no trailing 1’s (e.g., 01010111 􀂟 00001111):
+```C
+x ^ (x + 1)
+```
+* Use either of the following formulas to turn off the rightmost contiguous
+string of 1’s (e.g., 01011100 ==> 01000000) [Wood]:
+```C
+(((x | (x – 1)) + 1) & x), or
+((x & –x) + x) & x
+```
+
+These can be used to determine if a nonnegative integer is of the form 2^j – 2^k for
+some j >= k >= 0: apply the formula followed by a 0-test on the result.
+
 [1. http://www.catonmat.net/blog/low-level-bit-hacks-you-absolutely-must-know/](http://www.catonmat.net/blog/low-level-bit-hacks-you-absolutely-must-know/)
 
 [2. http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetTable](http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetTable)
