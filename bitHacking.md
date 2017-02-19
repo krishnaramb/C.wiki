@@ -1,5 +1,8 @@
 ### Bit Hacking
 
+### Contents:
+1. [BitWise Operations])(#bitwise-operations)
+
 
 ### BitWise Operations:
 ### Assumptions
