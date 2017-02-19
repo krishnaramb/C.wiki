@@ -119,7 +119,7 @@ If you look at the examples and think for a while, you'll realize that there are
 
 2. The value has no rightmost 1 bit (all 0). In this case subtracting one underflows the value (as it's signed) and sets all bits to 1. AND-ing all zeroes with all ones produces 0
 
-### Count set bits in an integer
+###  Bit Hack #7 Count set bits in an integer
 Write an efficient program to count number of 1s in binary representation of an integer
 ```
 example:
@@ -210,7 +210,11 @@ int main()
     return 0;
 }
 ```
-Time Complexity: O(logn)
+Time Complexity: O(logn)<br>
+space complexity: O(1)<br>
+
+3. Using the lookup:<br>
+This will have constant time O(1). Pls refer to [ref4](http://www.geeksforgeeks.org/count-set-bits-in-an-integer/)
 
 
 
@@ -300,3 +304,5 @@ some j >= k >= 0: apply the formula followed by a 0-test on the result.
 [2. http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetTable](http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetTable)
 
 [3. Hacker’s Delight](https://doc.lagout.org/security/Hackers%20Delight.pdf)
+
+[4. (http://www.geeksforgeeks.org/count-set-bits-in-an-integer/]((http://www.geeksforgeeks.org/count-set-bits-in-an-integer/)
