@@ -305,4 +305,4 @@ some j >= k >= 0: apply the formula followed by a 0-test on the result.
 
 [3. Hacker’s Delight](https://doc.lagout.org/security/Hackers%20Delight.pdf)
 
-[4. http://www.geeksforgeeks.org/count-set-bits-in-an-integer/]((http://www.geeksforgeeks.org/count-set-bits-in-an-integer/)
+[4. http://www.geeksforgeeks.org/count-set-bits-in-an-integer/](http://www.geeksforgeeks.org/count-set-bits-in-an-integer/)
