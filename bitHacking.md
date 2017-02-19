@@ -154,9 +154,9 @@ what is the complexity of this approach?<br>
 Time complexity: Theta(logn), since n has log(n) number of bits in binary representation <br>
 Space complexity: 0(1)..i.e big 0 of 1 (space constant).
 
-**Important obervation: upton subtracting 1 from any integer, we observe**
-1. the rightmost set bit becomes unset and
-2. all the bits on the right of the rightmost bit are flipped
+**Important obervation: upton subtracting 1 from any integer, we observe** <br>
+1. the rightmost set bit becomes unset and<br>
+2. all the bits on the right of the rightmost bit are flipped<br>
 
 
 
