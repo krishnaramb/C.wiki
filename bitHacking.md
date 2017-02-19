@@ -2,6 +2,7 @@
 
 ### Contents:
 1. [BitWise Operations](#bitwise-operations)
+2. [Bit Hack #2. Test if the n-th bit is set](#bit-hack-1-check-if-the-integer-is-even-or-odd)
 
 
 ### BitWise Operations:
