@@ -119,6 +119,98 @@ If you look at the examples and think for a while, you'll realize that there are
 
 2. The value has no rightmost 1 bit (all 0). In this case subtracting one underflows the value (as it's signed) and sets all bits to 1. AND-ing all zeroes with all ones produces 0
 
+### Count set bits in an integer
+Write an efficient program to count number of 1s in binary representation of an integer
+```
+example:
+Input : n = 6
+Output : 2
+Binary representation of 6 is 110 and has 2 set bits
+
+Input : n = 13
+Output : 3
+Binary representation of 11 is 1101 and has 3 set bits
+```
+
+
+1. Simple Method Loop through all bits in an integer, check if a bit is set and if it is then increment the set bit count. See below program.
+
+```C
+/* Function to get no of set bits in binary
+   representation of passed binary no. */
+unsigned int countSetBits(unsigned int n)
+{
+  unsigned int count = 0;
+  while(n)
+  {
+    count += n & 1; //note that (n & 1) will return 1 or 0 depending upto the least signigicant bit
+    n >>= 1;
+  }
+  return count;
+}
+
+what is the complexity of this approach?<br>
+Time complexity: Theta(logn), since n has log(n) number of bits in binary representation <br>
+Space complexity: 0(1)..i.e big 0 of 1 (space constant).
+
+**Important obervation: upton subtracting 1 from any integer, we observe**
+1. the rightmost set bit becomes unset and
+2. all the bits on the right of the rightmost bit are flipped
+
+
+
+
+/* Program to test function countSetBits */
+int main()
+{
+    int i = 9;
+    printf("%d", countSetBits(i));
+    getchar();
+    return 0;
+}
+```
+Time Complexity: (-)(logn) (Theta of logn)
+
+2. Brian Kernighan’s Algorithm:
+Subtraction of 1 from a number toggles all the bits (from right to left) till the rightmost set bit(including the righmost set bit). So if we subtract a number by 1 and do bitwise & with itself (n & (n-1)), we unset the righmost set bit. If we do n & (n-1) in a loop and count the no of times loop executes we get the set bit count.
+Beauty of the this solution is number of times it loops is equal to the number of set bits in a given integer.
+```
+1  Initialize count: = 0
+ 2  If integer n is not zero
+    (a) Do bitwise & with (n-1) and assign the value back to n
+        n: = n&(n-1)
+    (b) Increment count by 1
+    (c) go to step 2
+ 3  Else return count
+```
+Implementation of Brian Kernighan’s Algorithm:
+```C
+#include<stdio.h>
+
+/* Function to get no of set bits in binary
+   representation of passed binary no. */
+unsigned int countSetBits(int n)
+{
+    unsigned int count = 0;
+    while (n)
+    {
+      n &= (n-1) ;
+      count++;
+    }
+    return count;
+}
+
+/* Program to test function countSetBits */
+int main()
+{
+    int i = 9;
+    printf("%d", countSetBits(i));
+    getchar();
+    return 0;
+}
+```
+Time Complexity: O(logn)
+
 
 
 ## Important formula:
