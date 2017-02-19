@@ -12,7 +12,7 @@ The individual bits of 'x' are named b7, b6, b5, b4, b3, b3, b2, b1 and b0. The 
 <<  -  bitwise shift left
 >>  -  bitwise shift right
 ```
-Bit Hack #1. Check if the integer is even or odd.
+### Bit Hack #1. Check if the integer is even or odd.
 ```C
 if ((x & 1) == 0) {
   x is even
@@ -119,4 +119,8 @@ If you look at the examples and think for a while, you'll realize that there are
 
 2. The value has no rightmost 1 bit (all 0). In this case subtracting one underflows the value (as it's signed) and sets all bits to 1. AND-ing all zeroes with all ones produces 0
 
-[REf](http://www.catonmat.net/blog/low-level-bit-hacks-you-absolutely-must-know/)
+[1. http://www.catonmat.net/blog/low-level-bit-hacks-you-absolutely-must-know/](http://www.catonmat.net/blog/low-level-bit-hacks-you-absolutely-must-know/)
+
+[2. http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetTable](http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetTable)
+
+[3. Hacker’s Delight](https://doc.lagout.org/security/Hackers%20Delight.pdf)
