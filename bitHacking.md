@@ -148,6 +148,7 @@ unsigned int countSetBits(unsigned int n)
   }
   return count;
 }
+```
 
 what is the complexity of this approach?<br>
 Time complexity: Theta(logn), since n has log(n) number of bits in binary representation <br>
@@ -159,7 +160,7 @@ Space complexity: 0(1)..i.e big 0 of 1 (space constant).
 
 
 
-
+```C
 /* Program to test function countSetBits */
 int main()
 {
