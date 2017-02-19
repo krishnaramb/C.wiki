@@ -3,6 +3,7 @@
 ### Contents:
 1. [BitWise Operations](#bitwise-operations)
 2. [Bit Hack #2. Test if the n-th bit is set](#bit-hack-1-check-if-the-integer-is-even-or-odd)
+3. [ Bit Hack #7 Count set bits in an integer](#bit-hack-7-count-set-bits-in-an-integer)
 
 
 ### BitWise Operations:
