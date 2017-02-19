@@ -306,9 +306,9 @@ These can be used to determine if a nonnegative integer is of the form 2^j – 2
 some j >= k >= 0: apply the formula followed by a 0-test on the result.
 
 ### Google interview:(MIT courseware)
-## How  can  you  quickly  compute   2^x?
+#### How  can  you  quickly  compute   2^x?
 Good answer: `1 << x `(1 left‐shifted by x)
-## How  can  you  quickly  determine  whether  a  number  is  a  power  of  2?
+#### How  can  you  quickly  determine  whether  a  number  is  a  power  of  2?
 Good answer: Check  whether  `x & (x ‐ 1) ` is  0.  If  x  is  not  an  even  power  of  2, the 
 highest  position  of  x  with  a  1  will  also  have  a  1  in  `x ‐ 1`; otherwise, x  will  be  100...0 
 and  `x ‐ 1`  will  be  011...1; and'ing  them  to gether  will  return  0.
