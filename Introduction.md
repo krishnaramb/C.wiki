@@ -400,6 +400,9 @@ int main(){
   }
 }
 ```
+### million dollar question
+**Can you declare a character pointer (but not initialize it) and pass as a reference to  other function so that other function can work on the addr ref and return values??** <br>
+same as [https://github.com/krishnaramb/C/blob/master/variable_passing.c](https://github.com/krishnaramb/C/blob/master/variable_passing.c)
 
 
 
