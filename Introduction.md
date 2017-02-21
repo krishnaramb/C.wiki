@@ -232,7 +232,7 @@ before you reassign the pointer.
 result in a segmentation fault.
 
 
-### memroy allignment of structure
+### Memory allignment of structure
 1.**How your structure fits into memroy ?**
 
 ```C
