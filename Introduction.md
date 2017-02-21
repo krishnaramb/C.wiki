@@ -304,7 +304,7 @@ var.Float = 27.7;
 type = TheFloat;
 ```
 
-### Compile time informatin lost
+### Compile time information lost
 
 ```C
 int numbers[] = {101,102,103};
@@ -362,7 +362,7 @@ i.e. it does't have the size of the array information
 
 if you write a function like this:
 
-```
+```C
 void Print(int *numbers);
 
 int main(){
