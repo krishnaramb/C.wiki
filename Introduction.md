@@ -232,6 +232,174 @@ before you reassign the pointer.
 result in a segmentation fault.
 
 
+### memroy allignment of structure
+1.**How your structure fits into memroy ?**
+
+```C
+#include <stdio.h>
+typedef struct{
+    short first;    //XX_,_(two byees of padding. padding is required here becoz we need to allign with int following it
+    int second;     //XXXX
+    short third;    //XX_,_(two bytes of padding) why do we need padding here?
+                    //since in array of structure in order to allign it needs padding
+  }Layout;
+  int main(){
+      printf("short %d \n",(int)sizeof(short));
+      printf("int %d \n",(int)(sizeof(int)));
+      printf("struct %d \n",(int)sizeof(Layout));
+
+  }
+
+//short 2 (in bytes)
+//Int 4
+//Layout 12--- why 12 ?? why not 2+2+4 = 8??
+```
+
+Now when the order is changed
+```C
+{
+  typedef struct {
+      short first; //XX   here these two allign with the last one. so total size here would be 8 bytes
+      short third; //XX
+      int second;  //XXXX
+  }
+}
+```
+* This is necessary to make sure that they are alligned in he memroy space.
+* **Note that in structure, the elements are layout in declaration order** :punch::punch:
+
+2. How your union fits into memory?
+union is same as structure except that all of its members share the same base address
+
+```C
+typedef union{
+    int Integer;    //therse two varibles share the same addr and the size of the union is as big
+    float ReadNumber;  //as  its largest member.
+
+}onethingoranother;
+int main(){
+    printf("int: %d \n", (int)sizeof(int)");
+    printf("float: %d\n",(int)sizeof(float));
+    printf("onethingoranother: %d \n",(int)(sizeof(onethingoranother)));
+    // int: 4
+    //float: 4
+    //onethingoranother: 4
+}
+//Here the size of union is 4 byte long
+```
+
+You need to know what type the union is commonly holding. For this, we need **enumeration**.
+
+```C
+typedef enum{
+    TheInteger; //these are simply integer values. If you don't assign here, compiler would put values from 0.(imp)
+    TheFloat;
+}whichThing;
+int main(){
+    onethingoranother var;
+    var.Integer = 123;
+}
+whichThing type = TheInteger; //telling we are holding integer value
+var.Float = 27.7;
+type = TheFloat;
+```
+
+### Compile time informatin lost
+
+```C
+int numbers[] = {101,102,103};
+
+int numbers[3] =  {101,102,103};
+
+int numbers[3];  // note this array will not hold any meaningful values but garbage values
+
+int numbers[3] = {101}; // remaining two values will be zeros
+```
+
+
+```C
+#include <stdio.h>
+int main()
+{
+    int numbers[3] = {101,102,103};
+    int size = sizeof(numbers)/sizeof(numbers[0]);
+    int *p = numbers;
+    int *end = p + size; //now this will represent one beyond the array
+
+    for (;p!=end;++P){
+        print("%d \n",p);
+    }
+}
+```
+
+When it comes to the relationship between an array, pointers and functions, things get little much tricky.
+
+
+
+
+
+
+```C
+int main(){
+  int numbers[3] = {101,102,103};
+  int size = sizeof(numbers)/sizeof(numbers[0]);
+  int *p = numbers;
+
+  printf("sizeof(numbers) %d \n sizeof(p) %d \n", (int)sizeof(numbers),(int)sizeof(p));
+
+}
+//ans would be
+// 12
+// 4 (why not 12 in both???)
+```
+4 byte here is not for the size of 1 four bype integer, but rather no. of bytes required for one address, one pointer to an integer.
+
+So, we have lost something in teh compile time. Although the pointer varaible can do anything that an array variable can do, it doesn't carry the same compile time information.
+
+So, we could pass a pointer or an actual array  to a function, it makes no difference.
+
+i.e. it does't have the size of the array information
+
+if you write a function like this:
+
+```
+void Print(int *numbers);
+
+int main(){
+    int numbers[3] = {101,102,103};
+    int size  = sizeof(numbers)/sizeof(numbers[0]);
+    int *p = numbers;
+    Print(numbers);
+    Print(p);
+}
+//What is the problem here??
+```
+Well, the Print function has no any idea to how many integers this pointer points to. So we need to pass the size of the array also.
+
+```C
+int *Print(int *begin, int *end) // half open range
+{
+    if (begin == end) return 0;
+    int * largest = begin;
+
+    for (;begin!=end;++begin){
+      printf("%d \n,*begin");
+      if (*largest < * begin){
+        largest = begin;
+      }
+    }
+    return largest;
+}
+
+int main(){
+  int numbers[] = {1,4,5,6,3};
+  int size = sizeof(numbers)/sizeof(numbers[0]);
+  int *largest = Print(numbers,numbers+size);
+  if (largest){
+    printf("largest %d \n",*largest);
+  }
+}
+```
 
 
 
