@@ -408,3 +408,4 @@ same as [https://github.com/krishnaramb/C/blob/master/variable_passing.c](https:
 
 
 [REF1](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec02.pdf)
+[https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html)
