@@ -1,7 +1,7 @@
 ### Pointers
 
 * A pointer is a variable that contains the address of a variable.
-* the unnary operator & gives the address of an obj
+* the unary operator & gives the address of an obj
 * `p=&c;` assigns the address of c to the variable p, and p is said to "point to" c.
 * **The & operator only applies to objs in memory: variables and array elements. It cannot be applied to expressions, constants or register varaibles.**
 * The unary operator * and & bind more tightly than arithmetic operators, so the assignment `y = *ip+1` takes whatever ip points at, adds 1, and assigns the result to y, while `*ip += 1`increments what ip points to, as do `++*ip` and `(*ip)++`.
