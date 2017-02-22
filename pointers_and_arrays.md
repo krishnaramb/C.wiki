@@ -1,0 +1,28 @@
+### Pointers
+
+* A pointer is a variable that contains the address of a variable.
+* the unnary operator & gives the address of an obj
+* `p=&c;` assigns the address of c to the variable p, and p is said to "point to" c.
+* **The & operator only applies to objs in memory: variables and array elements. It cannot be applied to expressions, constants or register varaibles.**
+* The unary operator * and & bind more tightly than arithmetic operators, so the assignment `y = *ip+1` takes whatever ip points at, adds 1, and assigns the result to y, while `*ip += 1`increments what ip points to, as do `++*ip` and `(*ip)++`.
+* The parentheses are necessary in this last example; without them, the expression would increment `ip` instead of what it points to, **because unary operators like * and ++ associate right to left**.
+* since pointers are variables, they can be used **without dereferencing**. For example, if `iq` is another pointer to int, `iq = ip` copies the contents of `ip` into `iq`, thus making `iq` point to whatever `ip` pointed to.
+
+
+### Pointers and Arrays
+* In C, there is a strong relationship between pointers and arrays, strong enough that pointers and arrays should be discussed simultaneously
+* `int a[10];` defines an array of size 10, that is, a block of 10 consecutive objects named `a[0], a[1], ...,a[9]`
+* If `pa` is a pointer to an integer, declared as
+`int *pa;` then the assignment `pa = &a[0];` sets `pa` to point to element zero of a; that is, `pa` contains the address of `a[0].`
+* Now the assignment `x = *pa;` will copy the contents of `a[0]` into `x`.
+* If pa points to a particular element of an array, then by definition `pa+1` points to the next element, `pa+i` points `i`elements after `pa`, and `pa-i` points `i` elements before. Thus, if `pa` points to `a[0]`, `*(pa+1)`
+refers to the contents of `a[1]`, `pa+i` is the address of `a[i]`, and `*(pa+i)`is the contents of `a[i]`.
+![pointers](images/2_pointers.PNG)
+
+* By definition, the value of a variable or expression of type array is the address of element zero of the array
+* after the assignment `pa = &a[0];` `pa` and `a` have identical values. Since the name of an array is `a` synonym for the location of the initial element, the assignment `pa=&a[0]` can also be written as
+`pa = a;`
+* a reference to `a[i] `can also be written as `*(a+i)`
+* `&a[i]` and `a+i` are also identical: `a+i `is the address of the i-th element beyond `a`
+* if `pa `is a pointer, expressions might use it with a subscript; `pa[i]` is identical to `*(pa+i)`. In short, an array-and-index expression is equivalent to one written as a pointer and offset.
+* **There is one difference betwween an array name and a pointer that must be kept in mind. A pointer is a variable so` pa =a`  and `pa++` are legal. But an array name is not a variable; constructions like `a =pa` and `a++` are illegal.**
