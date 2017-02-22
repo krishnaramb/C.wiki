@@ -352,7 +352,7 @@ int main(){
 // 12
 // 4 (why not 12 in both???)
 ```
-4 byte here is not for the size of 1 four bype integer, but rather no. of bytes required for one address, one pointer to an integer.
+4 byte here is not for the size of 1 four bype integer, but rather no. of bytes required for one address, one pointer to an integer. (Remember that `p` is a pointer variable whereas array name `numbers` is not. So that is the reason why p occupies 4 bytes while `numbers` occupies 12 bytes. Also, you can do the operrations like `p++` etc on poiners while the operations like `numbers++` etc are illegal. Refer to my note at [this.](https://github.com/krishnaramb/C/wiki/pointers-and-arrays#pointers-and-arrays) )
 
 So, we have lost something in teh compile time. Although the pointer varaible can do anything that an array variable can do, it doesn't carry the same compile time information.
 
