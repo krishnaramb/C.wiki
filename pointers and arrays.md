@@ -25,4 +25,5 @@ refers to the contents of `a[1]`, `pa+i` is the address of `a[i]`, and `*(pa+i)`
 * a reference to `a[i] `can also be written as `*(a+i)`
 * `&a[i]` and `a+i` are also identical: `a+i `is the address of the i-th element beyond `a`
 * if `pa `is a pointer, expressions might use it with a subscript; `pa[i]` is identical to `*(pa+i)`. In short, an array-and-index expression is equivalent to one written as a pointer and offset.
+
 * **There is one difference between an array name and a pointer that must be kept in mind. A pointer is a variable so` pa =a`  and `pa++` are legal. But an array name is not a variable; constructions like `a =pa` and `a++` are illegal.** :boom: :punch:
