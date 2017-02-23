@@ -109,6 +109,7 @@ is an array of characters. In the internal representation, the array is terminat
 
 
 References
+
 1. very imp notes, pls go through them. It has exercise where you need to find the bug
 [http://www.cs.cmu.edu/~ab/15-123S11/AnnotatedNotes/](http://www.cs.cmu.edu/~ab/15-123S11/AnnotatedNotes/)
 
