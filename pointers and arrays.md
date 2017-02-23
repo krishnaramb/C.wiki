@@ -90,3 +90,32 @@ int strlen(char *s)
     return p - s;
 }
 ```
+
+* The valid pointer operations are assignment of pointers of the same type, adding or subtracting a pointer and an integer, subtracting or comparing two pointers to members of the same array, and assigning or comparing to zero.
+
+* All other pointer arithmetic is illegal. It is not legal to add two pointers, or to multiply or divide or shift or mask them, or to add `float` or `double` to them, or even, except for `void *`, to assign a pointer of one type to a pointer of another type without a cast.
+
+
+### Character Pointers and Functions
+
+* A _string constant_, written as
+"`I am a string`"
+is an array of characters. In the internal representation, the array is terminated with the null character '`\0`' so that programs can find the end.
+
+* The length in storage is thus one more than the number of characters between the double quotes.
+* Perhaps the most common occurrence of string constants is as arguments to functions, as in `printf("hello, world\n");`
+
+* When a character string like this appears in a program, access to it is through a character pointer;
+
+
+References
+1. very imp notes, pls go through them. It has exercise where you need to find the bug
+[http://www.cs.cmu.edu/~ab/15-123S11/AnnotatedNotes/](http://www.cs.cmu.edu/~ab/15-123S11/AnnotatedNotes/)
+
+2. void pointers [https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-087-practical-programming-in-c-january-iap-2010/lecture-notes/MIT6_087IAP10_lec08.pdf](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-087-practical-programming-in-c-january-iap-2010/lecture-notes/MIT6_087IAP10_lec08.pdf)
+
+3. function pointers [http://www.cs.cmu.edu/~guna/15-123S11/Lectures/Lecture14.pdf](http://www.cs.cmu.edu/~guna/15-123S11/Lectures/Lecture14.pdf)
+
+4. another bulk of materials similar to 1 might be from same prof [http://www.cs.cmu.edu/~guna/15-123S11/Lectures/](http://www.cs.cmu.edu/~guna/15-123S11/Lectures/)
+
+5. visit the page same as 1,4. But for more recitation and hw problems. [http://www.cs.cmu.edu/~guna/15-123S11/](http://www.cs.cmu.edu/~guna/15-123S11/)
