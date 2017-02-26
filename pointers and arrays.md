@@ -305,6 +305,30 @@ void swap(void *v[], int i, int j;)
 ```
 
 
+
+### Void pointers
+* C does not allow us to declare and use void variables.
+* void can be used only as return type or parameter of a
+function
+* C allows void pointers
+
+* What are some scenarios where you want to
+pass void pointers??
+
+
+* **void pointers can be used to point to any data type**
+```C
+  int x; void∗ p=&x; /∗points to int ∗/
+  float f ;void∗ p=&f; /∗points to float ∗/
+```
+
+* void pointers cannot be **dereferenced**. The pointers should
+always be **cast** before dereferencing.
+```C
+void∗ p; printf ("%d",∗p); /∗ invalid ∗/
+void∗ p; int ∗px=(int∗)p; printf ("%d",∗px); /∗valid ∗/
+```
+
 References
 
 1. very imp notes, pls go through them. It has exercise where you need to find the bug
