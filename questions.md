@@ -62,4 +62,27 @@ printf("\n");
 }
 ```
 
-**Q7. What happens if `*ptr+`+ is written instead of `(*ptr)++` ?**
+**Q7. What happens if `*ptr++` is written instead of `(*ptr)++` ?**
+
+
+**Q8. Consider the following function.**
+```C
+int foo(char* s){
+ char* tmp=s;
+ while (*tmp++ != ‘\0’);
+ return (tmp-s);
+}
+```
+What does it return?
+
+**Q9. Write a C function swap that takes the name of a 2D array,
+num rows, num columns, and two values i and j and swap the
+two rows i and j. All error checking must be done.**
+
+```C
+int swap(int M[m][n], int I, int j){
+
+
+  
+}
+```
