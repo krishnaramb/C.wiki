@@ -268,6 +268,43 @@ void qsort(void *v[], int left, int right,int (*comp)(void *, void *))
 
 * **The declarations should be studied with some care**. The fourth parameter of `qsort` is `int (*comp)(void *, void *)`, which says that `comp` is a pointer to a function that has two `void *` arguments and returns an `int`.
 
+* The use of comp in the line `if ((*comp)(v[i], v[left]) < 0)`
+is consistent with the declaration: `comp` is a pointer to a function, `*comp` is the function, and
+`(*comp)(v[i], v[left])` is the call to it. The parentheses are needed so the components are correctly associated; without them,
+```C
+int *comp(void *, void *) /* WRONG */
+```
+says that `comp` is a function returning a pointer to an `int`, which is very different.
+
+Here is `numcmp`, which compares two strings on a leading numeric value, computed by calling `atof`:
+```C
+#include <stdlib.h>
+/* numcmp: compare s1 and s2 numerically */
+int numcmp(char *s1, char *s2)
+{
+    double v1, v2;
+    v1 = atof(s1);
+    v2 = atof(s2);
+    if (v1 < v2)
+        return -1;
+    else if (v1 > v2)
+        return 1;
+    else
+        return 0;
+}
+```
+The `swap` function, which exchanges two pointers, is identical to what we presented earlier in the chapter, except that the declarations are changed to `void *`.
+```C
+void swap(void *v[], int i, int j;)
+{
+    void *temp;
+    temp = v[i];
+    v[i] = v[j];
+    v[j] = temp;
+}
+```
+
+
 References
 
 1. very imp notes, pls go through them. It has exercise where you need to find the bug
