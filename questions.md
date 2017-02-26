@@ -7,10 +7,47 @@ void stringswap(char x[], char y[]){
     y = temp;
 }
 int main(){
-    char A[10]=”guna\0”, B[10]=”me\0”;
+    char A[10]="guna\0", B[10]="me\0";
     stringswap(A,B);
     }
 ```
+**A1**
+The initialization `char temp[10] = x;` is illegal. Note from the note from pointers and arrays that array name is not a varaible. You can't assign values to this or increment this. Instead `char *temp =x` is valid. But this also doesn't solve the problem. For example the following also doesn't work. why??
+
+```C
+void stringswap(char x[], char y[]){
+    char *temp = x;
+    x = y;
+    y = temp;
+}
+int main(){
+    char A[10]="guna\0", B[10]="me\0";
+    stringswap(A,B);
+    }
+```
+This is because the pointer varaibles, x, y and temp are all local varaibles and they are not changing the contents of the values that the arrays A and B are holding. So order to make this work, you need to go to the memroy location itself and need to modify the contents. Is the following one is correct?
+```C
+#include <stdio.h>
+
+void stringswap(char x[], char y[]){
+    char *temp;
+    while(*x){
+      *temp = *x;
+      x++;
+      temp++;
+      printf("%c\n",*x);
+    }
+
+}
+int main(){
+    char A[10]="guna", B[10]="me";
+    stringswap(A,B);
+    puts(A);
+    puts(B);
+
+    }
+```
+The above program compiles but it will throw out the runtime error why?? This is because, we declared temp as an char pointer but memroy has not be allocated for this temp variable to point to.
 
 **Q2. What is wrong with the following code?**
 ```C
