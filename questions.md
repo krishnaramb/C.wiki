@@ -61,3 +61,5 @@ for( ; *x != '\0'; x++) {
 printf("\n");
 }
 ```
+
+**Q7. What happens if `*ptr+`+ is written instead of `(*ptr)++` ?**
