@@ -83,6 +83,31 @@ two rows i and j. All error checking must be done.**
 int swap(int M[m][n], int I, int j){
 
 
-  
+
 }
+```
+
+**Q10. Consider the following code.**
+```C
+int* A = malloc(4*n);
+int *B = A;
+free(B);
+```
+**does this free the original memory?**
+
+
+**Q11. Write a program that allocates dynamic memory
+required for n integers**
+```
+#include <stdlib.h>
+int* A = NULL;
+if ((A = malloc(sizeof(int)*n)) != NULL)
+ {
+ for (i=0;i<n;i++)
+    *(A+i) = 0; // you can replace *(A+i) by A[i] if you wish
+ }
+else
+  { printf("malloc failed: Exiting Program!\n\n");
+    exit( EXIT_FAILURE );
+ }
 ```
