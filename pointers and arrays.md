@@ -28,7 +28,7 @@ refers to the contents of `a[1]`, `pa+i` is the address of `a[i]`, and `*(pa+i)`
 
 * **There is one difference between an array name and a pointer that must be kept in mind. A pointer is a variable so` pa =a`  and `pa++` are legal. But an array name is not a variable; constructions like `a =pa` and `a++` are illegal.** :boom: :punch:
 
-* When an array name is passed to a function, **what is passed is the location of the initial element**. Within the called function, this argument is a **local variable**, **and so an array name parameter is a pointer**, that is, a variable containing an address.:star:
+* When an **array name** is passed to a function, **what is passed is the location of the initial element**. Within the called function, this argument is a **local variable**, **and so an array name parameter is a pointer**, that is, a variable containing an address.:star:
 
 ```C
 /* strlen: return length of string s */
@@ -49,7 +49,7 @@ strlen(ptr); /* char *ptr; */
 ```
 all work.
 
-* As formal parameters in a function definition, `char s[];` and `char *s;` are equivalent. we prefer the latter because it says more explicitly that the variable is a pointer.
+* As formal parameters in a function definition, `char s[];` and `char *s;` **are equivalent** :punch:. we prefer the latter because it says more explicitly that the variable is a pointer.
 
 * When an array name is passed to a function, the function can at its convenience believe that it has been handed either an array or a pointer, and manipulate it accordingly. It can even use both notations if it seems appropriate and clear.
 
@@ -67,10 +67,10 @@ So as far as `f` is concerned, the fact that the parameter refers to part of a l
 
 * If p is a pointer to some element of an array, then p++ increments p to point to the next element, and p+=i increments it to point i elements beyond where it currently does.
 
-* note that alloc(n) will allocate space from stack as opposed to malloc which allocates from heap. afree(p) releases the storage thus aquired.
-* Pointers and integers are not interchangeable. Zero is the sole exception
+* note that `alloc(n)` will allocate space from **stack** as opposed to malloc which allocates from heap. `afree(p)` releases the storage thus aquired.:punch:
+* **Pointers and integers are not interchangeable**. Zero is the sole exception
 * The constant zero may be assigned to a pointer, and a pointer may be compared with the constant zero
-* The symbolic constant NULL is often used in place of zero, as a mnemonic to indicate more clearly that this is a special value for a pointer. NULL is defined in <stdio.h>.
+* The symbolic constant **NULL** is often used in place of zero, as a mnemonic to indicate more clearly that this is a special value for a pointer. NULL is defined in **stdio.h**.
 
 * `p < q`
 is true if `p` points to an earlier element of the array than `q` does. Any pointer can be meaningfully compared for equality or inequality with zero. But the behavior is undefined for arithmetic or comparisons with pointers that do not point to members of the same array. (There is one exception: the address of the first element past the end of an array can be used in pointer arithmetic.)
@@ -91,9 +91,9 @@ int strlen(char *s)
 }
 ```
 
-* The valid pointer operations are assignment of pointers of the same type, adding or subtracting a pointer and an integer, subtracting or comparing two pointers to members of the same array, and assigning or comparing to zero.
+* **The valid pointer operations are assignment of pointers of the same type, adding or subtracting a pointer and an integer, subtracting or comparing two pointers to members of the same array, and assigning or comparing to zero**. :punch: :boom:
 
-* All other pointer arithmetic is illegal. It is not legal to add two pointers, or to multiply or divide or shift or mask them, or to add `float` or `double` to them, or even, except for `void *`, to assign a pointer of one type to a pointer of another type without a cast.
+* **All other pointer arithmetic is illegal**. It is not legal to add two pointers, or to multiply or divide or shift or mask them, or to add `float` or `double` to them, or even, except for `void *`, to assign a pointer of one type to a pointer of another type without a cast. :punch:
 
 
 ### Character Pointers and Functions
@@ -106,19 +106,19 @@ is an array of characters. In the internal representation, the array is terminat
 * Perhaps the most common occurrence of string constants is as arguments to functions, as in `printf("hello, world\n");`
 
 
-* When a character string like this appears in a program, access to it is through a character pointer; `printf` receives a pointer to the beginning of the character array. That is, _a string constant is accessed by a pointer to its first element_.
+* When a character string like this appears in a program, access to it is through a character pointer; `printf` receives a pointer to the beginning of the character array. That is,** _a string constant is accessed by a pointer to its first element_**.:punch:
 
 * If pmessage is declared as `char *pmessage;` then the statement `pmessage = "now is the time";` assigns to `pmessage` a pointer to the character array. This is **not** a string copy; only pointers are involved. C does not provide any operators for processing an entire string of characters as a unit.
 
-* There is an important difference between these definitions:
+* **There is an important difference between these definitions:**  
 
 ```C
 char amessage[] = "now is the time"; /* an array */
 char *pmessage = "now is the time"; /* a pointer */
 ```
-* `amessage` is an array, just big enough to hold the sequence of characters and `'\0'` that initializes it. Individual characters within the array may be changed but `amessage` will always refer to the same storage.
+* `amessage` is an array, just big enough to hold the sequence of characters and `'\0'` that initializes it. **Individual characters within the array may be changed** but `amessage` will **always refer to the same storage**. :punch:
 
-* On the other hand, `pmessage` is a pointer, initialized to point to a string constant; the pointer may subsequently be modified to point elsewhere, but the result is undefined if you try to modify the string contents.
+* On the other hand, `pmessage` is a pointer, **initialized to point to a string constant**; **the pointer may subsequently be modified to point elsewhere**, **but the result is undefined if you try to modify the string contents.** :punch: :punch:
 
 ![array vs pointers](images/3_array_vs_pointer.PNG)
 
