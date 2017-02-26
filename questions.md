@@ -25,7 +25,7 @@ int main(){
     stringswap(A,B);
     }
 ```
-This is because the pointer varaibles, x, y and temp are all local varaibles and they are not changing the contents of the values that the arrays A and B are holding. So order to make this work, you need to go to the memroy location itself and need to modify the contents. Is the following one is correct?
+This is because the pointer varaibles, x, y and temp are all local varaibles and they are not changing the contents of the values that the arrays A and B are holding. So order to make this work, you need to go to the memroy location itself and need to modify the contents. **Is the following one is correct?**
 ```C
 #include <stdio.h>
 
@@ -47,7 +47,7 @@ int main(){
 
     }
 ```
-The above program compiles but it will throw out the runtime error why?? This is because, we declared temp as an char pointer but memroy has not be allocated for this temp variable to point to.
+The above program compiles but it will throw out the runtime error why?? This is because, we declared temp as an char pointer but memroy has not be allocated for this temp variable to point to. We don't have any placeholder to copy the values to. :punch:
 
 **Q2. What is wrong with the following code?**
 ```C
