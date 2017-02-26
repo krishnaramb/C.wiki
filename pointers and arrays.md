@@ -304,6 +304,23 @@ void swap(void *v[], int i, int j;)
 }
 ```
 
+### Functions as pointers
+* Function code is stored in memory
+* Start of the function code or the address of a function is a “**function pointer**”
+*  Function pointer is “different” from other pointers since you do not allocate or deallocate memory with them
+*  **Function pointers can be passed as arguments to other functions or return from functions** :punch:
+
+* **Why use function pointers?**
+1. Efficiency
+2. Elegance
+3. Runtime binding<br>
+Determine sorting function based on type of data at run time<br>
+ Eg: insertion sort for smaller data sets (n <100)<br>
+ Eg: Quicksort for large data sets ( n > 100000)<br>
+ Other sorting algorithms based on type of data set<br>
+
+
+
 
 
 ### Void pointers
