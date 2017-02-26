@@ -1,0 +1,63 @@
+**Q1. Explain why calling this function would not swap two strings A and B.**
+
+```C
+void stringswap(char x[], char y[]){
+    char temp[10] = x;
+    x = y;
+    y = temp;
+}
+int main(){
+    char A[10]=”guna\0”, B[10]=”me\0”;
+    stringswap(A,B);
+    }
+```
+
+**Q2. What is wrong with the following code?**
+```C
+ {char *s1 = "Hello, "; char *s2 = "world!"; char *s3 = strcat(s1, s2);}
+```
+**Q3.  What happens with this code? Please explain**
+
+```C
+char* s = "guna\0";
+char buffer[20];
+printf("%s is of length %d\n",s, strlen(s));
+strcpy(s, buffer); // strcpy(dest,source)
+
+```
+
+**Q4. Why is this function is bad? Find all problems you can think of.**
+```C
+char* badfunction(int n){
+ char A[n];
+ strncpy(A,”ghfhhfhhhfhhfdfasfff”,n);
+ return A;
+ }
+```
+
+**Q5. Explain why calling this function would not swap two integers A and B.**
+```C
+void intswap(int x, int y){
+int temp = x;
+x = y;
+y = temp;
+}
+int main(){
+int A=10, B=20;
+intswap(A,B);
+}
+```
+
+**Q6. What is the output of the following. If there are errors please state the error type.**
+```C
+void Question9() {
+char *string, *x;
+string = (char *)malloc(20*sizeof(char));
+strcpy(string, "Hello World.");
+x=string;
+for( ; *x != '\0'; x++) {
+ printf("%c", *x);
+}
+printf("\n");
+}
+```
