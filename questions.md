@@ -53,7 +53,7 @@ The above program compiles but it will throw out the runtime error why?? This is
 
 void stringswap(char x[], char y[]){
     //puts(x);
-    char *temp = (char*)malloc(10*sizeof(char));  
+    char *temp = (char*)malloc(10*sizeof(char));  //malloc gives  the void *. we need to typecast it before using 
     char *temp1 = temp;
     char * x1 = x;
     char * y1 =y;
