@@ -47,7 +47,58 @@ int main(){
 
     }
 ```
-The above program compiles but it will throw out the runtime error why?? This is because, we declared temp as an char pointer but memroy has not be allocated for this temp variable to point to. We don't have any placeholder to copy the values to. :punch:
+The above program compiles but it will throw out the runtime error why?? This is because, we declared temp as an char pointer but memory has not be allocated for this temp variable to point to. We don't have any placeholder to copy the values to. :punch:  So, following is the right way
+```C
+#include <stdio.h>
+
+void stringswap(char x[], char y[]){
+    //puts(x);
+    char *temp = (char*)malloc(10*sizeof(char));  
+    char *temp1 = temp;
+    char * x1 = x;
+    char * y1 =y;
+    while(*temp++ = *x++);  
+    while(*x1++ = *y++);
+    temp = temp1;
+    while(*y1++ = *temp++);
+    free(temp1);
+
+
+}
+int main(){
+    char A[10]="gune", B[3]="me";
+
+  //  puts(A);
+  puts(A);
+  puts(B);
+  stringswap(A,B);
+    puts(A);
+    puts(B);
+
+
+    }
+
+```
+Note that the following program also doesn't work because str1 and str2 inside the function swap are local varaibles. Changing the content of this varaible doesn't help outside that function.
+```C
+#include<stdio.h>
+void swap(char *str1, char *str2)
+{
+  char *temp = str1;
+  str1 = str2;
+  str2 = temp;
+}  
+
+int main()
+{
+  char *str1 = "geeks";
+  char *str2 = "forgeeks";
+  swap(str1, str2);
+  printf("str1 is %s, str2 is %s", str1, str2);
+  getchar();
+  return 0;
+}
+```
 
 **Q2. What is wrong with the following code?**
 ```C
