@@ -100,7 +100,8 @@ int main()
 }
 ```
 ```C
-/*this program works for string constant */
+/*this program works when A and B are char paointer to the string constant.
+it doesn't work when A and B are arrays */
 #include <stdio.h>
 
 void stringswap(char **x, char **y){
