@@ -99,7 +99,34 @@ int main()
   return 0;
 }
 ```
+```C
+/*this program works for string constant */
+#include <stdio.h>
 
+void stringswap(char **x, char **y){
+    //puts(x);
+  char *temp;
+  temp = *x;
+  *x = *y;
+  *y= temp;
+
+
+}
+int main(){
+    char *A="gune";
+    char *B="me";
+    //*(A+1) = "s";
+
+  puts(A);
+  puts(B);
+  stringswap(&A,&B);
+    puts(A);
+    puts(B);
+
+
+    }
+
+```
 **Q2. What is wrong with the following code?**
 ```C
  {char *s1 = "Hello, "; char *s2 = "world!"; char *s3 = strcat(s1, s2);}
