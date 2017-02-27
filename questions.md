@@ -53,7 +53,7 @@ The above program compiles but it will throw out the runtime error why?? This is
 
 void stringswap(char x[], char y[]){
     //puts(x);
-    char *temp = (char*)malloc(10*sizeof(char));  //malloc gives  the void *. we need to typecast it before using 
+    char *temp = (char*)malloc(10*sizeof(char));  //malloc gives  the void *. we need to typecast it before using
     char *temp1 = temp;
     char * x1 = x;
     char * y1 =y;
@@ -131,6 +131,32 @@ int main(){
 **Q2. What is wrong with the following code?**
 ```C
  {char *s1 = "Hello, "; char *s2 = "world!"; char *s3 = strcat(s1, s2);}
+```
+**A2**
+Note that the declaration for the strcat is as Below
+```C
+char *strcat(char *dest, const char *src);
+```
+i.e the strcat will concatenate src to destination. So dest should be in the writeable
+part of the memory. Note that char *s1 = "Hellow" resides in the read-only memory segment. So
+that why this doesn't work. If you make S1 as an array, it should work. For exaple the following works
+```C
+#include <stdio.h>
+#include <string.h>
+
+int main ()
+{
+   char src[50], dest[50];
+
+   strcpy(src,  "This is source");
+   strcpy(dest, "This is destination");
+
+   strcat(dest, src);
+
+   printf("Final destination string : |%s|", dest);
+
+   return(0);
+}
 ```
 **Q3.  What happens with this code? Please explain**
 
