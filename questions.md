@@ -138,8 +138,9 @@ Note that the declaration for the strcat is as Below
 char *strcat(char *dest, const char *src);
 ```
 i.e the strcat will concatenate src to destination. So dest should be in the writeable
-part of the memory. Note that char *s1 = "Hellow" resides in the read-only memory segment. So
-that why this doesn't work. If you make S1 as an array, it should work. For exaple the following works
+part of the memory. Note that `char *s1 = "Hellow";` which is string constant, resides in the read-only memory segment. So
+that why this doesn't work. If you make S1 as an array, it should work. For exaple the following works. So You need a real array of char, or some malloc'ed memory
+        `char *s1 = (char *)malloc(512);` . The malloc'ed space should be sufficienct for both s1 and s2.
 ```C
 #include <stdio.h>
 #include <string.h>
