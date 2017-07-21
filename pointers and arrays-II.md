@@ -1,5 +1,5 @@
 ## pointers and array-II
-1. [Right-left rule](#Right-left-rule)
+1. [Right-left rule](#right-left-rule)
 
 ### Right-left rule
 The "**right-left**" rule is a completely regular rule for deciphering C declarations.  It can also be useful in creating them.
@@ -128,17 +128,15 @@ if the above had been:
 
      int *((*fun_one)())[][];
 
-it would have been "fun_one is pointer to function returning array of array of
-                                          ^^^^^^^^^^^^^^^^^^^^^^^^
-pointer to int".  Since a function cannot return an array, but only a
+it would have been "fun_one is pointer to function returning array of array of pointer to int".  Since a function cannot return an array, but only a
 pointer to an array, that declaration is illegal.
 
 
 Illegal combinations include:
 
-   []() - cannot have an array of functions
-   ()() - cannot have a function that returns a function
-   ()[] - cannot have a function that returns an array
+     []() - cannot have an array of functions
+     ()() - cannot have a function that returns a function
+     ()[] - cannot have a function that returns an array
 
 In all the above cases, you would need a set of parens to bind a *
 symbol on the left between these () and [] right-side symbols in order
