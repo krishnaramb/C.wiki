@@ -1,5 +1,6 @@
 ## pointers and array-II
 1. [Right-left rule](#right-left-rule)
+2. [Pointer type](#pointer-type)
 
 ### Right-left rule
 The "**right-left**" rule is a completely regular rule for deciphering C declarations.  It can also be useful in creating them.
@@ -197,3 +198,6 @@ Here are some legal and illegal examples:
 Above doc has been taken from [REF](http://ieng9.ucsd.edu/~cs30x/rt_lt.rule.html).
 * You can find the huge information on the following site. From **Right-left rule** to Interview questions/quizes etc.
 http://ieng9.ucsd.edu/~cs30x/index.html
+
+### Pointer type
+For any type T, a pointer type "pointer to T" may be formed.
