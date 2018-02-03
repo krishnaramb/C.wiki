@@ -1,13 +1,8 @@
 ## Secure-c ( a better way of programming in C)
 
 ## contents:
-  1. [References](References)
+  1. [References](references)
   2.
-
-
-
-
-
 
 
 
