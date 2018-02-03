@@ -42,6 +42,11 @@ int main(int argc, char **argv){
 ```
 
 
+## What is buffer overflow?
+> writing beyond the bounds of an array
+> overwriting information stored behind the arrays
+> 
+
   ## References
   a. Secure Coding in C and C++  by Robert C. Seacord
   b. Buffer overflow, speaker Robert C. Seacord.[https://www.youtube.com/watch?v=1ew0GvB3NpE](https://www.youtube.com/watch?v=1ew0GvB3NpE)
