@@ -30,6 +30,18 @@ Most people do mistake is, they do declare `int`.
 Suppose the architecture is 32 bit. Then `int` will be 32 bit signed type and `size_t` will be 32 bit unsigned type. So int has roughly half the range that size_t.
 >  Note that during comparison,  `i` will reach the most positive value, but still be less than `n `because it gets converted to `unsigned` type for the comparison and then typically it wraps around and it become the most negative value and so its still less than `n` and so its keep on going but at the same time, this negative `i` now gonna be used to index  this array and then you gonna start writing to the very random place in memory for a very long time and this is the **buffer overflow**.
 
+```C
+//program: 2
+void function(char *input){
+  char str[80];
+  strcpy(str,input);
+}
+int main(int argc, char **argv){
+  function(argv[1]);
+}
+```
+
+
   ## References
   a. Secure Coding in C and C++  by Robert C. Seacord
   b. Buffer overflow, speaker Robert C. Seacord.[https://www.youtube.com/watch?v=1ew0GvB3NpE](https://www.youtube.com/watch?v=1ew0GvB3NpE)
