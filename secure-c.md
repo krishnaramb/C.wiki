@@ -1,10 +1,34 @@
 ## Secure-c ( a better way of programming in C)
 
 ## contents:
-  1. [References](#references)
+  1.  [Spot the defect](#spot-the-defect)
+  2.  [References](#references)
   2.
 
 
+
+
+## Spot the defect
+```C++
+//program: 1
+char * copy(size_t n, const char *a){
+  if (n == 0) return NULL;
+  char *p = (char *)malloc(n);
+  if (p == NULL) return NULL;
+  for (int i = 0; i < n; ++i) p[i] = *a++;
+  return p;
+}
+
+```
+program: 1 typically is a copy of a string in the heap. Bacially, you need to have the size of the array as an argument because any array that you pass to a function decays to pointer to the first element.
+
+The correct and proper way to specify size in c and c++ is, using a `size_t`.
+`size_t` is the unsigned type that corresponds to the size of address space, so in the 32 bit architecture, it will be 32 bit unsigned and in the 64 bit architecture, it will be 64 bit unsigned.
+
+Most people do mistake is, they do declare `int`.
+
+Suppose the architecture is 32 bit. Then `int` will be 32 bit signed type and `size_t` will be 32 bit unsigned type. So int has roughly half the range that size_t.
+>  Note that during comparison,  `i` will reach the most positive value, but still be less than `n `because it gets converted to `unsigned` type for the comparison and then typically it wraps around and it become the most negative value and so its still less than `n` and so its keep on going but at the same time, this negative `i` now gonna be used to index  this array and then you gonna start writing to the very random place in memory for a very long time and this is the **buffer overflow**.
 
   ## References
   a. Secure Coding in C and C++  by Robert C. Seacord
