@@ -43,12 +43,27 @@ int main(int argc, char **argv){
 
 
 ## What is buffer overflow?
-> writing beyond the bounds of an array
-> overwriting information stored behind the arrays
-> 
+* writing beyond the bounds of an array
+* overwriting information stored behind the arrays
+* Array can be accessed via an index or through a pointer. Both of these can cause buffer overflow
 
-  ## References
-  a. Secure Coding in C and C++  by Robert C. Seacord
-  b. Buffer overflow, speaker Robert C. Seacord.[https://www.youtube.com/watch?v=1ew0GvB3NpE](https://www.youtube.com/watch?v=1ew0GvB3NpE)
+## How do they (buffer overflow) occur?
+* By using an unsafe copy function (eg. `strcpy`). `strcpy` is the strainght copy fucntion whether they don't check size
+* By looping over an array using an index which may be too high.
+* Through 'integer' error
 
-  c. [https://www.youtube.com/watch?v=tVG8e_Dneag](https://www.youtube.com/watch?v=tVG8e_Dneag)
+
+## How can they (bufferoverflow) be prevented?
+* Using copy functions which allow the programmer to specify the maximum size of copy (eg. `strncpy` or `strlcpy`)
+* Checking index values
+* Better checks on integer
+
+
+## Stack based buffer bufferoverflow
+* stack is used at run time to manage the use of functions
+* For every function call, a new record is created
+  * that record contains return address: where execution should resume when the function is done
+  * contains arguments passed to the functions
+  * contains local variables for that function
+* If an attacker can overflow a local variable he can find interesting location of of function return address
+* 
