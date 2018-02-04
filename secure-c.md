@@ -4,6 +4,8 @@
   1.  [Spot the defect](#spot-the-defect)
   2.  [References](#references)
   3. [What is buffer overflow?](#what-is-buffer-overflow)
+  4. [Stack based buffer buffer over flow](#stack-based-buffer-buffer-over-flow)
+  5. [How can they buffer overflow be prevented?](How can they buffer overflow be prevented?)
 
 
 
@@ -54,7 +56,7 @@ int main(int argc, char **argv){
 * Through 'integer' error
 
 
-## How can they (bufferoverflow) be prevented?
+## How can they buffer overflow be prevented?
 * Using copy functions which allow the programmer to specify the maximum size of copy (eg. `strncpy` or `strlcpy`)
 * Checking index values
 * Better checks on integer
