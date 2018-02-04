@@ -6,6 +6,7 @@
   3. [What is buffer overflow?](#what-is-buffer-overflow)
   4. [Stack based buffer buffer over flow](#stack-based-buffer-buffer-over-flow)
   5. [How can they buffer overflow be prevented?](#stack-based-buffer-buffer-over-flow)
+  6. [References](#references)
 
 
 
@@ -69,3 +70,8 @@ int main(int argc, char **argv){
   * contains arguments passed to the functions
   * contains local variables for that function
 * If an attacker can overflow a local variable he can find interesting location of function return address, where he can inject his code.
+
+
+## References
+1. [https://www.youtube.com/watch?v=tVG8e_Dneag](https://www.youtube.com/watch?v=tVG8e_Dneag)
+2. [https://www.youtube.com/watch?v=1ew0GvB3NpE](https://www.youtube.com/watch?v=1ew0GvB3NpE)
