@@ -5,7 +5,7 @@
   2.  [References](#references)
   3. [What is buffer overflow?](#what-is-buffer-overflow)
   4. [Stack based buffer buffer over flow](#stack-based-buffer-buffer-over-flow)
-  5. [How can they buffer overflow be prevented?](How can they buffer overflow be prevented?)
+  5. [How can they buffer overflow be prevented?](#stack-based-buffer-buffer-over-flow)
 
 
 
