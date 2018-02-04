@@ -45,6 +45,19 @@ int main(int argc, char **argv){
 }
 ```
 
+```C
+//program: 3
+void clear (int array[]){
+  for (size_t i = 0; i < sizeof(array) / sizeof(array[0]); ++i){
+    array[i] = 0;
+  }
+}
+void dowork(void){
+  int dis[12];
+  clear(dis);
+  /* ... */
+}
+```
 
 ## What is buffer overflow?
 * writing beyond the bounds of an array
