@@ -3,7 +3,8 @@
 ## contents:
   1.  [Spot the defect](#spot-the-defect)
   2.  [References](#references)
-  2.
+  3. [What is buffer overflow?](#what-is-buffer-overflow)
+
 
 
 
@@ -59,11 +60,10 @@ int main(int argc, char **argv){
 * Better checks on integer
 
 
-## Stack based buffer bufferoverflow
+## Stack based buffer buffer over flow
 * stack is used at run time to manage the use of functions
 * For every function call, a new record is created
   * that record contains return address: where execution should resume when the function is done
   * contains arguments passed to the functions
   * contains local variables for that function
-* If an attacker can overflow a local variable he can find interesting location of of function return address
-* 
+* If an attacker can overflow a local variable he can find interesting location of function return address, where he can inject his code.
