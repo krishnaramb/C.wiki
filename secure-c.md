@@ -85,7 +85,65 @@ void dowork(void){
 * If an attacker can overflow a local variable he can find interesting location of function return address, where he can inject his code.
 
 
+## String Handling
+The problem is that C strings are not
+high-level data types; they are arrays of characters. The major consequence of this
+non-abstraction is that the language does not manage the length of strings; you have
+to do it yourself. The only time C ever cares about the length of a string is in the standard
+library, and the length is not related to the allocated size at all—instead, it is
+delimited by a 0-valued (NULL) byte. Needless to say, this can be extremely error-prone.
+
+One of the simplest examples is the ANSI C standard library function, `gets( )`:
+```C
+char *gets(char *str);
+```
+This function reads data from the standard input device into the memory pointed to
+by `str` until there is a newline or until the end of file is reached. It then returns a
+pointer to the buffer. In addition, the function NULL-terminates the buffer.
+
+If the buffer in question is a local variable or otherwise lives on the program stack,
+then the attacker can often force the program to execute arbitrary code by overwriting
+important data on the stack. This is called a **stack-smashing** attack. Even when the buffer is heap-allocated (that is, it is allocated with `malloc()` or `new()`, a buffer
+overflow can be security-critical if an attacker can write over critical data that happens
+to be in nearby memory.
+
+There are plenty of other places where it is easy to overflow strings. Pretty much any
+time you perform an operation that writes to a “string,” there is room for a problem.
+One famous example is` strcpy( )`:
+
+```C
+char *strcpy(char *dst, const char *src);
+```
+This function copies bytes from the address indicated by src into the buffer pointed
+to by dst, up to and including the first `NULL` byte in src. Then it returns `dst`. No effort
+is made to ensure that the dst buffer is big enough to hold the contents of the `src`
+buffer. Because the language does not track allocated sizes, there is no way for the
+function to do so.
+
+To help alleviate the problems with functions like `strcpy() `that have no way of
+determining whether the destination buffer is big enough to hold the result from
+their respective operations, there are also functions like `strncpy()`:
+```C
+char *strncpy(char *dst, const char *src, size_t len);
+```
+The `strncpy() `function is certainly an improvement over `strcpy()`, but there are still
+problems with it. Most notably, if the source buffer contains more data than the limit
+imposed by the `len` argument, the destination buffer will not be `NULL`-terminated.
+This means the programmer must ensure the destination buffer is `NULL`-terminated.
+Unfortunately, the programmer often forgets to do so; there are two reasons for this failure:
+* It’s an additional step for what should be a simple operation.
+* Many programmers do not realize that the destination buffer may not be `NULL`-terminated. Certainly, we recommend using `strncpy()` over using
+`strcpy()`; however, there are better solutions.
+
+OpenBSD 2.4 introduced two new functions, `strlcpy()` and `strlcat()`, that are consistent
+in their behavior, and they provide an indication back to the caller of how
+much space in the destination buffer would be required to successfully complete their
+respective operations without truncating the results. For both functions, the length
+limit indicates the maximum size of the destination buffer, and the destination buffer
+is always `NULL`-terminated, even if the destination buffer must be truncated.
 ## References
 1. [https://www.youtube.com/watch?v=tVG8e_Dneag](https://www.youtube.com/watch?v=tVG8e_Dneag)
 2. [https://www.youtube.com/watch?v=1ew0GvB3NpE](https://www.youtube.com/watch?v=1ew0GvB3NpE)
 3. [Hacker Course Buffer Overflow - A Practical Example (with Exploit)](https://www.youtube.com/watch?v=aEZKGW_VTd4)
+4. [Secure programming for C and C++, Messier M,Viega J]()
+5.
