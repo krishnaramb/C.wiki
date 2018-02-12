@@ -44,7 +44,7 @@ The ANSI C standard for C specifies that the ranges be defined in `limits.h`.
 The range may vary from machine to machine because the sizes for `short`, `int`, `long` vary
 for different hardware. ** Note finding the range using the bitwise operator is more tricky.**
 
-Q2. Find the subtle bug in the following program? (Peter Van Der Linden)
+**Q2. Find the subtle bug in the following program? (Peter Van Der Linden)**
 ```C
 //program:2
 #include <stdio.h>
@@ -105,6 +105,6 @@ If we mix `unsigned int` with `signed int` in any operation, `signed int` will b
 **Analysis**  :heart:  
 `2` is integer constant whose type is  `int`. (see K&R for integer constant. Other constants are floating constant, character constant, enumeration constant, string constant or string literals). As mentioned earlier, the type of TOTAL_ELEMENTS is `unsigned int` because of the type of `sizeof` operator (which is `size_t` :boom:). Refering to the above table for the conversion rule, if any of the operand is `unsigned int`, other will get promoted to `unsigned int` as well. Using the same argument, `d` will get promoted to `unsigned int`.  Now the question is, how does the `int` value of `-1` get converted to `unsigned int`. Assume `int` is taking `32` bit. so `-1` should be stored in the location of `32` bit in `2's complement` form. In Hex, the 2's complement of `-1` is `0x FFFF FFFF`. Now after the conversion to `unsigned int` type, the same number `0x FFFF FFFF` will be used as unsigned value which is huge and comes to be `4294967295` which is also the max value that an `unsigned int` can hold.
 
-Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)  
-Q4. Write a function `invert(x,p,n) `that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged.(K&R 2-7)   
-Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)
+**Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)**  
+**Q4. Write a function `invert(x,p,n) `that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged.(K&R 2-7)**   
+**Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)** 
