@@ -97,4 +97,6 @@ The ANSI C rules are as follows:
 |long| long|
 |unsigned int| unsigned int|
 |otherwise| int|
-46 007
+
+
+If we mix `unsigned int` with `signed int` in any operation, `signed int` will be promoted to `unsigned int` which is very very risky :heart: :boom:
