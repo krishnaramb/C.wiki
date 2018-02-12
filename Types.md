@@ -1,8 +1,8 @@
 ## Some questions from K&R (Kernighan and Ritchie)
-Q1. Write a program to determine the ranges of char, short, int, and long
+**Q1. Write a program to determine the ranges of char, short, int, and long
 variables, both signed and unsigned, by printing appropriate values from
 standard headers and by direct computation. Harder if you compute them:
- determine the ranges of the various floating-point types. (K&R)
+ determine the ranges of the various floating-point types. (K&R)**
 
 ```C
 //program:1
@@ -107,4 +107,4 @@ If we mix `unsigned int` with `signed int` in any operation, `signed int` will b
 
 Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)  
 Q4. Write a function `invert(x,p,n) `that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged.(K&R 2-7)   
-Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8) 
+Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)
