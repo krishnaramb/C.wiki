@@ -101,7 +101,32 @@ The ANSI C rules are as follows:
 |otherwise| int|
 
 
-If we mix `unsigned int` with `signed int` in any operation, `signed int` will be promoted to `unsigned int` which is very very risky :heart: :boom: Example is program:1 above.  
+If we mix `unsigned int` with `signed int` in any operation, `signed int` will be promoted to `unsigned int` which is very very risky :heart: :boom: Example is program:1 above.    
+
+**(from K&R pg 43)**   
+Implicit arithmetic conversions work much as expected. In general, if an operator like `+` or `*` that takes two operands (a binary operator) has operands of different types, the "lower" type is promoted to the "higher" type before the operation proceeds. The result is of the integer type. Section 6 of Appendix A states the conversion rules precisely. **If there are no unsigned operands, however, the following informal set of rules will suffice:** :boom: :heart: :coffee: :sunny:
+* If either operand is `long double`, convert the other to `long double`.
+* Otherwise, if either operand is `double`, convert the other to `double`.
+* Otherwise, if either operand is `float`, convert the other to `float`.
+* Otherwise, convert `char` and `short` to `int`. :boom:
+* Then, if either operand is `long`, convert the other to `long`.
+
+  Conversion rules are more complicated when `unsigned` operands are involved. The problem is that comparisons between `signed` and `unsigned` values are machine-dependent, because they depend on the sizes of the various integer types. For example, suppose that `int` is `16` bits and `long` is `32` bits. Then `-1L < 1U`, because `1U`, which is an `unsigned int`, is promoted to a `signed long`. But `-1L > 1UL` because `-1L` is promoted to `unsigned long` and thus appears to be a large positive number.:sparkling_heart:
+
+  Conversions take place across assignments; the value of the right side is converted to the type of the left, which is the type of the result. :boom:
+
+  A character is converted to an integer, either by sign extension or not, as described above.
+
+  Longer integers are converted to shorter ones or to chars by dropping the excess high-order bits. Thus in
+
+  ```C
+  int i;
+  char c;
+  i = c;
+  c = i;
+```
+the value of `c` is unchanged. This is true whether or not sign extension is involved. Reversing the order of assignments might lose information, however. Please read all of these in detail from K&R. It will give you the insight.
+
 **Analysis**  :heart:  
 `2` is integer constant whose type is  `int`. (see K&R for integer constant. Other constants are floating constant, character constant, enumeration constant, string constant or string literals). As mentioned earlier, the type of TOTAL_ELEMENTS is `unsigned int` because of the type of `sizeof` operator (which is `size_t` :boom:). Refering to the above table for the conversion rule, if any of the operand is `unsigned int`, other will get promoted to `unsigned int` as well. Using the same argument, `d` will get promoted to `unsigned int`.  Now the question is, how does the `int` value of `-1` get converted to `unsigned int`. Assume `int` is taking `32` bit. so `-1` should be stored in the location of `32` bit in `2's complement` form. In Hex, the 2's complement of `-1` is `0x FFFF FFFF`. Now after the conversion to `unsigned int` type, the same number `0x FFFF FFFF` will be used as unsigned value which is huge and comes to be `4294967295` which is also the max value that an `unsigned int` can hold.
 
