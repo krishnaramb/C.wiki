@@ -60,7 +60,7 @@ int main (void)
 }
 ```
 The statement inside the `if` statement is never true here in the above code. Note that the type returned from the
-**`sizeof` operator is always `unsigned int`. **.
+** `sizeof` operator is always `unsigned int`. **. :heart:
 
 ## Arithmetic Conversions (C Language Reference manual)
 Many types of operations in C require two operands to be converted to a
