@@ -111,7 +111,7 @@ Implicit arithmetic conversions work much as expected. In general, if an operato
 * Otherwise, convert `char` and `short` to `int`. :boom:
 * Then, if either operand is `long`, convert the other to `long`.
 
-  Conversion rules are more complicated when `unsigned` operands are involved. The problem is that comparisons between `signed` and `unsigned` values are machine-dependent, because they depend on the sizes of the various integer types. For example, suppose that `int` is `16` bits and `long` is `32` bits. Then `-1L < 1U`, because `1U`, which is an `unsigned int`, is promoted to a `signed long`. But `-1L > 1UL` because `-1L` is promoted to `unsigned long` and thus appears to be a large positive number.:sparkling_heart:
+  Conversion rules are more complicated when `unsigned` operands are involved. The problem is that comparisons between `signed` and `unsigned` values are machine-dependent, because they depend on the sizes of the various integer types. For example, suppose that `int` is `16` bits and `long` is `32` bits. Then `-1L < 1U`, because `1U`, which is an `unsigned int`, is promoted to a `signed long`. But `-1L > 1UL` because `-1L` is promoted to `unsigned long` and thus appears to be a large positive number. :sparkling_heart:
 
   Conversions take place across assignments; the value of the right side is converted to the type of the left, which is the type of the result. :boom:
 
