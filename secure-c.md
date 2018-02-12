@@ -65,7 +65,7 @@ void dowork(void){
 * Array can be accessed via an index or through a pointer. Both of these can cause buffer overflow
 
 ## How do they (buffer overflow) occur?
-* By using an unsafe copy function (eg. `strcpy`). `strcpy` is the strainght copy fucntion whether they don't check size
+* By using an unsafe copy function (eg. `strcpy`). `strcpy` is the strainght copy fucntion where they don't check size
 * By looping over an array using an index which may be too high.
 * Through 'integer' error
 

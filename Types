@@ -1,0 +1,100 @@
+## Some questions from K&R
+Q1. Write a program to determine the ranges of char, short, int, and long
+variables, both signed and unsigned, by printing appropriate values from
+standard headers and by direct computation. Harder if you compute them:
+ determine the ranges of the various floating-point types. (K&R)
+
+```C
+#include <stdio.h>
+#include <limits.h>
+
+/*determining the range of types: */
+int main()
+{
+  printf ("signed char min = %d\n",SCHAR_MIN);
+  printf ("signed char max =  %d\n",SCHAR_MAX);
+  printf("signed int max = %d\n", INT_MAX);
+  printf("signed int min = %d\n", INT_MIN);
+  printf("unsigned int max = %u\n",UINT_MAX);
+  printf("--------------------------\n");
+  printf ("signed char max = %d\n",(char)((unsigned char) ~0 >> 1));
+  printf ("unsigned int max = %u\n", (unsigned int)~0);
+  printf("singed int max = %d\n", (int)((unsigned int)~0 >> 1));
+  return 0;
+  /*
+  OUTPUT
+signed char min = -128
+signed char max =  127
+signed int max = 2147483647
+signed int min = -2147483648
+unsigned int max = 4294967295
+--------------------------
+signed char max = 127
+unsigned int max = 4294967295
+singed int max = 2147483647
+
+Press any key to continue . . .
+
+  */
+}
+
+```
+The ANSI C standard for C specifies that the ranges be defined in `limits.h`.
+The range may vary from machine to machine because the sizes for `short`, `int`, `long` vary
+for different hardware. **Note finding the range using the bitwise operator is more tricky.**
+
+Q2. Find the subtle bug in the following program?
+```C
+#include <stdio.h>
+int array [] = {23, 34,12,17,204,99,16};
+#define TOTAL_ELEMENTS (sizeof(array)/sizeof(array[0]))
+int main (void)
+{
+  int d = -1, x;
+  if (d <= TOTAL_ELEMENTS -2)
+  {
+    x = array[d+1];
+  }
+  printf("End of main");
+  return 0;
+}
+```
+The statement inside the `if` statement is never true here in the above code. Note that the type returned from the
+**`sizeof` operator is always `unsigned int`. **.
+
+## Arithmetic Conversions (C Language Reference manual)
+Many types of operations in C require two operands to be converted to a
+common type. Two sets of conversion rules are applied to accomplish this
+conversion. The first, referred to as the integral promotions, defines how
+integral types are promoted to one of several integral types that are at least as
+large as int. The second, called the usual arithmetic conversions, derives a
+common type in which the operation is performed.
+
+### Integral Promotions
+ANSI C converts all char and short operands, whether signed or
+unsigned, to int. Only operands of type unsigned int, unsigned long,
+and unsigned long long may remain unsigned.
+
+### Usual Arithmetic Conversions
+The following subsections describe the set of conversion rules ordered in decreasing
+precedence. In any particular case, the rule that applies is the first whose
+conditions are met.
+Each rule specifies a type, referred to as the result type. Once a rule has been
+chosen, each operand is converted to the result type, the operation is performed
+in that type, and the result is of that type.
+
+### ANSI C Conversion Rules
+The ANSI C rules are as follows:
+* If any operand is of type long double, the result type is long double.
+* If any operand is of type double, the result type is double.
+* If any operand is of type float, the result type is float.
+* The integral promotions are performed on each operand as follows:
+
+|If one of the operands is of type:| The result is of type:|
+|---|---|
+|unsigned long long |unsigned long long|
+|unsigned long| unsigned long|
+|long| long|
+|unsigned int| unsigned int|
+|otherwise| int|
+46 007
