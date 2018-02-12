@@ -42,7 +42,7 @@ Press any key to continue . . .
 ```
 The ANSI C standard for C specifies that the ranges be defined in `limits.h`.
 The range may vary from machine to machine because the sizes for `short`, `int`, `long` vary
-for different hardware. ** Note finding the range using the bitwise operator is more tricky.**
+for different hardware. **Note finding the range using the bitwise operator is more tricky.**
 
 **Q2. Find the subtle bug in the following program? (Peter Van Der Linden)**
 ```C
@@ -62,7 +62,7 @@ int main (void)
 }
 ```
 The statement inside the `if` statement is never true here in the above code. Note that the type returned from the
-** `sizeof` operator is always `size_t`(C Language reference manual). **. :heart:
+**`sizeof` operator is always `size_t`(C Language reference manual).** :heart:
 
 ## Arithmetic Conversions (C Language Reference manual)
 Many types of operations in C require two operands to be converted to a
@@ -107,4 +107,32 @@ If we mix `unsigned int` with `signed int` in any operation, `signed int` will b
 
 **Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)**  
 **Q4. Write a function `invert(x,p,n) `that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged.(K&R 2-7)**   
-**Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)** 
+**Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)**  
+**Q6. Implementation of the function atoi(eg. K&R ch2.7)** example showing character to integer conversion.  
+```C
+/* atoi: convert s to integer */
+int atoi(char s[])
+{
+  int i, n =0;
+  for (i = 0; i >= '0' && i <= '9'; ++i)
+  {
+    n = 10 * n + (s[i] - '0');
+  }
+    return n;
+}
+```
+**Q7. Implementation of lower, which maps a single character to lower case for the ASCII character set. (K&R ch 2.7)**
+```C
+/* lower: convert c to lower case; ASCII only */
+int lower (int c)
+{
+  if (c >= 'A' && c <= 'Z')
+    return c + 'a' - 'A';
+  else
+    return c;
+}
+```
+The standard header `<ctype.h>,` defines a family of functions that provide tests and conversions that are independent of character set. For example, the function `tolower` is a portable replacement for the function `lower` shown above.  
+There is one subtle point about the conversion of characters to integers. The language does not specify whether variables of type `char` are `signed` or `unsigned` quantities. **When a `char` is converted to an `int`, can it ever produce a negative integer?** The answer varies from machine to machine, reflecting differences in architecture. On some machines a char whose leftmost bit is 1 will be converted to a negative integer ("sign extension"). On others, a char is promoted to an int by adding zeros at the left end, and thus is always positive.
+
+The definition of C guarantees that any character in the machine's standard printing character set will never be negative, so these characters will always be positive quantities in expressions. But arbitrary bit patterns stored in character variables may appear to be negative on some machines, yet positive on others. For portability, specify `signed` or `unsigned` if non-character data is to be stored in `char` variables.
