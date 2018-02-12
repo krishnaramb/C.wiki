@@ -1,10 +1,11 @@
-## Some questions from K&R
+## Some questions from K&R (Kernighan and Ritchie)
 Q1. Write a program to determine the ranges of char, short, int, and long
 variables, both signed and unsigned, by printing appropriate values from
 standard headers and by direct computation. Harder if you compute them:
  determine the ranges of the various floating-point types. (K&R)
 
 ```C
+//program:1
 #include <stdio.h>
 #include <limits.h>
 
@@ -41,10 +42,11 @@ Press any key to continue . . .
 ```
 The ANSI C standard for C specifies that the ranges be defined in `limits.h`.
 The range may vary from machine to machine because the sizes for `short`, `int`, `long` vary
-for different hardware. **Note finding the range using the bitwise operator is more tricky.**
+for different hardware. ** Note finding the range using the bitwise operator is more tricky.**
 
-Q2. Find the subtle bug in the following program?
+Q2. Find the subtle bug in the following program? (Peter Van Der Linden)
 ```C
+//program:2
 #include <stdio.h>
 int array [] = {23, 34,12,17,204,99,16};
 #define TOTAL_ELEMENTS (sizeof(array)/sizeof(array[0]))
@@ -99,4 +101,6 @@ The ANSI C rules are as follows:
 |otherwise| int|
 
 
-If we mix `unsigned int` with `signed int` in any operation, `signed int` will be promoted to `unsigned int` which is very very risky :heart: :boom:
+If we mix `unsigned int` with `signed int` in any operation, `signed int` will be promoted to `unsigned int` which is very very risky :heart: :boom: Example is program:1 above.  
+**Analysis**  :heart:  
+`2` is integer constant whose type is  `int`. (see K&R for integer constant. Other constants are floating constant, character constant, enumeration constant, string constant or string literals). As mentioned earlier, the type of TOTAL_ELEMENTS is `unsigned int` because of the type of `sizeof` operator. Refering to the above table for the conversion rule, if any of the operand is `unsigned int`, other will get promoted to `unsigned int` as well. Using the same argument, `d` will get promoted to `unsigned int`.  Now the question is, how does the `int` value of `-1` get converted to `unsigned int`. Assume `int` is taking `32` bit. so `-1` should be stored in the location of `32` bit in `2's complement` form. In Hex, the 2's complement of `-1` is `0x FFFF FFFF`. Now after the conversion to `unsigned int` type, the same number `0x FFFF FFFF` will be used as unsigned value which is huge and comes to be `4294967295` which is also the max value that an `unsigned int` can hold.
