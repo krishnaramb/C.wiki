@@ -153,9 +153,18 @@ yyy...........ynnn  -->y
  //now do or with x
  ( (~(~0<<n) & y) << p+1) | x
 ```
-but you
 
-**Q4. Write a function `invert(x,p,n) `that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged.(K&R 2-7)**   
+**Q4. Write a function `invert(x,p,n) `that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged.(K&R 2-7)**     
+**Soln**  
+xxxxnnnnxxx--> need to invert all n's   
+**note for toggling bits always use xor-**-> keep 1s to the positions where toggling is required
+and 0s elsewhere and do bitwise XOR operation( same chha bhane true hunchha diff chha bhane flase hunchha)
+* we need to have the bit pattern `0000111100` to xoring to x
+* ~0 << n
+* ~(~0 << n)
+* (~(~0 << n)) << p+1
+* ((~(~0 << n)) << p+1) ^ x
+
 **Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)**  
 **Q6. Implementation of the function atoi(eg. K&R ch2.7)** example showing character to integer conversion.  
 ```C
