@@ -128,8 +128,33 @@ The value of `c` is unchanged. This is true whether or not sign extension is inv
 
 **Analysis**  :heart:  
 `2` is integer constant whose type is  `int`. (see K&R for integer constant. Other constants are floating constant, character constant, enumeration constant, string constant or string literals). As mentioned earlier, the type of TOTAL_ELEMENTS is `unsigned int` because of the type of `sizeof` operator (which is `size_t` :boom:). Refering to the above table for the conversion rule, if any of the operand is `unsigned int`, other will get promoted to `unsigned int` as well. Using the same argument, `d` will get promoted to `unsigned int`.  Now the question is, how does the `int` value of `-1` get converted to `unsigned int`. Assume `int` is taking `32` bit. so `-1` should be stored in the location of `32` bit in `2's complement` form. In Hex, the 2's complement of `-1` is `0x FFFF FFFF`. Now after the conversion to `unsigned int` type, the same number `0x FFFF FFFF` will be used as unsigned value which is huge and comes to be `4294967295` which is also the max value that an `unsigned int` can hold.
+**Q. Consider the function getbits(x,p,n) that returns the (right adjusted) n-bit field of x that begins at position p. We assume that bit position 0 is at the right end and that n and p are sensible positive values. For example, getbits(x,4,3) returns the three bits in positions 4, 3 and 2, right-adjusted.(K&R)**
+```C
+/* getbits: get n bits from position p */
+unsigned getbits(unsigned x, int p, int n)
+{
+  return (x >> (p+1-n)) & ~(~0 << n);
+}
+```
+The expression `x >> (p+1-n)` moves the desired field to the right end of the word. `~0` is all 1-bits; shifting it left `n` positions with` ~0<<n` places zeros in the rightmost `n` bits; complementing that with `~` makes a mask with ones in the rightmost `n` bits.
 
 **Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)**  
+![pointers](images/section_of_bit_copy.PNG)
+
+**Soln**  
+xxx.xnnnx.xxx  -->x  
+yyy...........ynnn  -->y
+```c
+//produces the required bit patterns to be copied into x.
+~(~0<<n) & y
+//now shift upto the position p so that we can do bitwise OR operation with x which will copy  
+ //the bit pattern to x
+ (~(~0<<n) & y) << p+1
+ //now do or with x
+ ( (~(~0<<n) & y) << p+1) | x
+```
+but you
+
 **Q4. Write a function `invert(x,p,n) `that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged.(K&R 2-7)**   
 **Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)**  
 **Q6. Implementation of the function atoi(eg. K&R ch2.7)** example showing character to integer conversion.  

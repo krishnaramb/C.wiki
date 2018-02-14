@@ -13,7 +13,25 @@
 12. What is virtual function? How and when it is used? Explain with example.
 13. what is the different between const pointer and const integer in `cosnt int * cosnt ptr = &x;`?
 14. write a program to find out the first non-repeating character in a string?
-15. what are the security vulnerability when you make use of strcpy function from string.h? 
+15. what are the security vulnerability when you make use of strcpy function from string.h?
 16. A program was given where a pointer is declared and passed to a function. The function's return type is void. It will do sth to the ptr passed. Does this result reflects on the main program? Fix the program if not with keeping void return type.
 
+### Hints:
+1. <001100101> ==> there are two leading zeros here.
 
+```
+unsigned leading_zero_counting(int x)
+{
+  int total_bits = sizeof(x) * CHAR_BIT; // number of bits in a byte or char
+ //is different
+ int count = 0;
+ while (x)
+ {
+   x = x>>1;
+   count++;
+ }
+ return total_bits- count;
+}
+```
+
+[https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/](https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/)
