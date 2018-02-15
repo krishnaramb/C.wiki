@@ -19,7 +19,7 @@
 ### Hints:
 1. <001100101> ==> there are two leading zeros here.
 
-```
+```C
 unsigned leading_zero_counting(int x)
 {
   int total_bits = sizeof(x) * CHAR_BIT; // number of bits in a byte or char

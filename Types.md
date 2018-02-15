@@ -166,6 +166,7 @@ and 0s elsewhere and do bitwise XOR operation( same chha bhane true hunchha diff
 * ((~(~0 << n)) << p+1) ^ x
 
 **Q5. Write a function `rightrot(x,n) `that returns the value of the integer x rotated to the right by n positions.(K&R 2-8)**  
+
 **Q6. Implementation of the function atoi(eg. K&R ch2.7)** example showing character to integer conversion.  
 ```C
 /* atoi: convert s to integer */
@@ -194,3 +195,106 @@ The standard header `<ctype.h>,` defines a family of functions that provide test
 There is one subtle point about the conversion of characters to integers. The language does not specify whether variables of type `char` are `signed` or `unsigned` quantities. **When a `char` is converted to an `int`, can it ever produce a negative integer?** The answer varies from machine to machine, reflecting differences in architecture. On some machines a char whose leftmost bit is 1 will be converted to a negative integer ("sign extension"). On others, a char is promoted to an int by adding zeros at the left end, and thus is always positive.
 
 The definition of C guarantees that any character in the machine's standard printing character set will never be negative, so these characters will always be positive quantities in expressions. But arbitrary bit patterns stored in character variables may appear to be negative on some machines, yet positive on others. For portability, specify `signed` or `unsigned` if non-character data is to be stored in `char` variables.
+
+**Q8. Implement the function `squeeze(s,c)` which removes all occurrene of the character `c` from the string `s`. (K&R  pg 47)**
+
+```C
+void squeeze(char s[], int c)
+{
+  int i, j;
+  for (i = j = 0; s[i] != '\0', i++)
+  {
+    if (s[i] != c )
+    {
+      s[j++] = s[i];
+    }
+  }
+  s[j] = '\0';
+}
+```
+This is inplace squeezing. Its run time is O(n) where n is the size of the string. Running two pointers to the same array is always helpful. :heart: :boom:
+
+Q9: Implementation of `strcat(s,t)` function which concatenates string `t` at the end of string `s`
+```C
+/* concatenates t to the end of s; s must be big enough */
+void strcat(char s[], char t[])
+{
+  int i, j;
+  /*find the end of s*/
+  while (s[i] != '\0')
+    i++;
+  while(s[i++] = t[j++] != '\0'); /*'\0' of t will be copied to the s and  while loop terminates*/
+
+}
+```
+
+**Q10. Write the alternative version of `squeeze(s1,s2)` that deletes each character in `s1` that matches any character in the string `s2`.**
+```C
+void squeeze(char s1[], char s2[])
+{
+  int i, j;
+  for (i = 0; s1[i] != '\0'; i++)
+  {
+      int flag = 0;
+      for (int k = 0; s2[k] != '\0'; k++)
+      {
+        if (s1[i] == s2[k])
+        {
+          flag = 1;
+          break;
+        }
+      }
+      if (flag != 1) //does not match
+      {
+        s1[j++] = s1[i];
+      }
+  }
+  s1[j] = '\0';
+}
+```
+
+```C
+void squeeze(char s1[], char s2[])
+{
+  int i, j,k
+
+  for (i = j =0; s1[i] != '\0'; i++)
+  {
+    for (k = 0; s2[k] != '\0' && s1[i] != s2[k];k++);
+    if (s2[k] == '\0') //end of s2 reached --no match
+    {
+      s1[j++] = s[i];      
+    }
+  }
+  s1[j] = '\0';
+
+}
+```
+
+Q11. Write the function `any(s1,s2)`, which returns the first location in a string `s1` where any character from the string `s2` occurs, or `-1 `if `s1` contains no characters from `s2`. (The standard library function `strpbrk` does the same job but returns a pointer to the location.)
+```C
+int any(s1,s2)
+{
+  int i, j
+  for (i =0 ; s1[i] != '\0'; i++)
+  {
+    for (j = 0; s2[j] != '\0' && s2[j] != s1[i]; j++);
+    if (s2[j] != '\0') //matches
+      return i;
+  }
+  return -1;
+}
+```
+```C
+int any(s1,s2)
+{
+  int i, j
+  for (i =0 ; s1[i] != '\0'; i++)
+  {
+    for (j = 0; s2[j] != '\0'; j++)
+        if (s1[i] == s2[j])
+          return i;
+  }
+  return -1;
+}
+```
