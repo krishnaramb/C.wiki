@@ -76,7 +76,7 @@ free ( p ) ;
 ```
 
 ### Asking for memory: arrays
-How can we ask memroy for arrays?
+How can we ask memory for arrays?
 * there are two ways-static and Dynamic
 
 #### Statically allocated arrays
@@ -88,7 +88,7 @@ arr [ 1 ] = 6 ;
 
 ```C
 int ∗ arr ;
-arr = ma l l o c ( sizeof ( int ) ∗ 5) ;
+arr = malloc ( sizeof ( int ) ∗ 5) ;
 arr [ 1 ] = 5 ;
 ```
 #### Asking for memory: structs
@@ -103,26 +103,26 @@ struct pair {
 #### Statically allocated structs
 ```C
 struct pair p1 ;
-p1 . f i r s t = 0 ; /∗ Note the ” . ” syntax . ∗/
+p1 . first = 0 ; /∗ Note the ” . ” syntax . ∗/
 ```
 #### Dynamically allocated structs
 ```C
-struct pair ∗ pp = ma l l o c ( sizeof ( struct pair ) ) ;
-(∗ pp ) . f i r s t = 2 ;
+struct pair ∗ pp = malloc ( sizeof ( struct pair ) ) ;
+(∗ pp ) . first = 2 ;
 pp−>second = 3 ; /∗ Note the −> syntactic sugar . ∗/
 ```
 ### typedef
 Importance of typedef. We can make our code clean.
 ```C
-typedef s t r u c t pair p a i r t ;
-pair t p ;
+typedef struct pair pairt ;
+pairt p ;
 ```
 
 ```C
-typedef s t r u c t pair {
-int first ;
-int second ;
-} pair t ;
+typedef struct pair {
+  int first ;
+  int second ;
+} pairt ;
 ```
 
 ### enum  :boom: (more will come later)
@@ -131,8 +131,8 @@ enum ANSWER { yes , no , maybe } ;
 ```
 
 ```C
-typedef enum BOOL { true = 0 , f a ls e = 1 } bool t ;
-bool t b = tr u e ;
+typedef enum BOOL { true = 0 , false = 1 } boolt ;
+boolt b = true ;
 ```
 ### Review: singly linked list
 
@@ -147,7 +147,7 @@ bool t b = tr u e ;
 struct node
 int val ;
 {
-struct node ∗ next ;
+  struct node ∗ next ;
 } ;
 typedef struct node node_t ;
 ```
