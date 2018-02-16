@@ -1,8 +1,25 @@
 ### Contents
+[strikers](#strikers)
+[what is a Byte]
 [pointers](#pointers)
 [stack vs heap](stack-vs-heap)
 [Managing memory](#Managing-memory)
 
+### strikers
+* everything is C has a type. Macro also has a types  
+  ```
+#define A 3
+#define B 4.5
+```
+Here, typeof A is `int` and typeof B is `float`.
+
+
+
+### what is a Byte ? How many bits are there?
+The number of bits in a byte is not necessarily 8. Instead, a byte is more accurately defined in the C language standard as an **"addressable unit of data storage large enough to hold any member of the basic character set of the execution environment"**. Specifically, this means that the number of bits in a byte is dictated by and **is equal to the number of bits in type char**. While on the vast majority of implementations the number of bits in such an “addressable unit” is 8, there have been implementations in which this has not been true and has instead been 6 bits, 9 bits, or some other value. To maintain compatibility with all standards-conforming implementations the macro **CHAR_BIT** has been defined in standard header file **limits.h** (**climits** in C++) to represent the number of bits in a byte on the implementation hosting that file. The implication of this is that no portable program will ever assume any particular number of bits per byte but will instead use **CHAR_BIT** in code whenever the actual number is needed. This ensures that the code will remain valid even if moved to an implementation having a different number of bits per byte.
+
+### How many bits are in an arbitrary data type?
+The `sizeof` operator produces a count of the number of bytes of storage required to hold an object of the data type of its operand. Except for type `char`, however, not all of the bits used for the storage of an object are necessarily used to represent its value. Instead, some bits may simply be unused **“padding”** needed only to enforce **memory alignment requirements**. As a result, simply multiplying the number of bits in a **char (byte)** by the number of bytes in an arbitrary data type does not necessarily produce the number of bits used to represent that data type’s value. Instead, the actual number of “active” bits must be determined in some other way.
 
 ### Pointers
 #### what is the output on each of the following?
@@ -18,7 +35,7 @@ void fun () {
 ```
 
 ```C
-/∗ Passi n g a pointer as an argument . ∗/
+/∗ Passing a pointer as an argument . ∗/
 void process_var ( int ∗ xp ) {
     ∗xp = 5 ; /∗ The value o f xp . . . ∗/
 }
@@ -233,7 +250,7 @@ result in a segmentation fault.
 
 
 ### Memory allignment of structure
-1.**How your structure fits into memroy ?**
+1. **How your structure fits into memroy ?**
 
 ```C
 #include <stdio.h>
@@ -265,9 +282,11 @@ Now when the order is changed
   }
 }
 ```
-* This is necessary to make sure that they are alligned in he memroy space.
+* This is necessary to make sure that they are alligned in the memory space.
 * **Note that in structure, the elements are layout in declaration order** :punch::punch:
-
+* Struct size `!=` sum of member sizes
+* All members must **“align”** with **largest** member size
+* Each member has own alignment requirements
 2. How your union fits into memory?
 union is same as structure except that all of its members share the same base address
 
