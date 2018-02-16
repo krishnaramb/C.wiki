@@ -134,7 +134,7 @@ struct Foo {
 ```
 Now it’s only 16 bytes which is the best we can do if we want to keep our memory
 naturally aligned.  
-For more info, refer [this link](https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-14-haase-svenhendrik-alignmentinc-paper.pdf)
+For more info, refer [here](https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-14-haase-svenhendrik-alignmentinc-paper.pdf)
 
 ### Dynamic allocation and deallocation
 
