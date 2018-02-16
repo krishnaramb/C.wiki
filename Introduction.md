@@ -1,9 +1,10 @@
 ### Contents
 [strikers](#strikers)
-[what is a Byte]
+[what is a Byte](#what-is-a-byte--how-many-bits-are-there)
 [pointers](#pointers)
 [stack vs heap](stack-vs-heap)
 [Managing memory](#Managing-memory)
+
 
 ### strikers
 everything is C has a type. Macro also has a types  
