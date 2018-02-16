@@ -11,8 +11,9 @@ everything is C has a type. Macro also has a types
 ```c
 #define A 3
 #define B 4.5
+//Here, typeof A is `int` and typeof B is `float`.
 ```
-Here, typeof A is `int` and typeof B is `float`.
+
 
 
 
@@ -93,6 +94,9 @@ data and more recent computers will experience a severe slowdown doing so. Only
 the most recent computers available can load misaligned data as well as aligned
 data. The figures below should serve to be a good visualization of how alignment
 works.
+
+###  How to Reduce Padding?
+By now, it may be clear that padding is unavoidable. There is a way to minimize padding. **The programmer should declare the structure members in their increasing/decreasing order of size**.
 
 ![single link list](images/allignment_1.PNG)
 
