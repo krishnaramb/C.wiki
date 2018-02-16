@@ -95,10 +95,8 @@ the most recent computers available can load misaligned data as well as aligned
 data. The figures below should serve to be a good visualization of how alignment
 works.
 
-###  How to Reduce Padding?
-By now, it may be clear that padding is unavoidable. There is a way to minimize padding. **The programmer should declare the structure members in their increasing/decreasing order of size**.
-
 ![single link list](images/allignment_1.PNG)
+
 
 ### Data Structure Alignment in struct
 
@@ -138,6 +136,9 @@ struct Foo {
 ```
 Now it’s only 16 bytes which is the best we can do if we want to keep our memory
 naturally aligned.  
+###  How to Reduce Padding?
+By now, it may be clear that padding is unavoidable. There is a way to minimize padding. **The programmer should declare the structure members in their increasing/decreasing order of size**.
+
 For more info, refer [here](https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-14-haase-svenhendrik-alignmentinc-paper.pdf)
 
 ### Dynamic allocation and deallocation

@@ -214,7 +214,7 @@ void squeeze(char s[], int c)
 ```
 This is inplace squeezing. Its run time is O(n) where n is the size of the string. Running two pointers to the same array is always helpful. :heart: :boom:
 
-Q9: Implementation of `strcat(s,t)` function which concatenates string `t` at the end of string `s`
+**Q9: Implementation of `strcat(s,t)` function which concatenates string `t` at the end of string `s`**
 ```C
 /* concatenates t to the end of s; s must be big enough */
 void strcat(char s[], char t[])
@@ -271,7 +271,7 @@ void squeeze(char s1[], char s2[])
 }
 ```
 
-Q11. Write the function `any(s1,s2)`, which returns the first location in a string `s1` where any character from the string `s2` occurs, or `-1 `if `s1` contains no characters from `s2`. (The standard library function `strpbrk` does the same job but returns a pointer to the location.)
+**Q11. Write the function `any(s1,s2)`, which returns the first location in a string `s1` where any character from the string `s2` occurs, or `-1 `if `s1` contains no characters from `s2`. (The standard library function `strpbrk` does the same job but returns a pointer to the location.)**
 ```C
 int any(s1,s2)
 {
@@ -296,5 +296,47 @@ int any(s1,s2)
           return i;
   }
   return -1;
+}
+```
+**Q12. Implement the function reverse which reverses the string in place (K&R pg example pg62)**
+```C
+#include <string.h>
+void reverse(char s[])
+{  
+  int len, i, j, c;
+  len = strlen(s);
+  for (i = 0, j = len -1 ; i < j; i++, j--)
+  {
+    c = s[i];
+    s[i] = s[j];
+    s[j] = c;
+  }
+
+}
+/*
+Notes:
+1. we are running two indices in parallel
+2. assigning each character to an int variable (which is perfectly valid, refer char constant)
+*/
+```
+**Q13. Write a function expand(s1,s2) that expands shorthand notations like a-z in the string s1 into the equivalent complete list abc...xyz in s2. Allow for letters of either case and digits, and be prepared to handle cases like a-b-c and a-z0-9 and -a-z. Arrange that a leading or trailing - is taken literally.(K&R exercise 3-3 pg 63)**
+
+```C
+/*expand: expand shorthand notation in s1 into string s2 */
+void expand(char s1[], char s2[])
+{
+  char c;
+  int i, j;
+  while ( (c = s1[i++]) != '\0') /*fetch a char from s1[] */
+  {
+    if ( s[i] == '-' && s[i+1] >= c)
+    {
+      i++;
+      while (c < s[i])  /*expand the shorthand */
+        s2[j++] = c++;
+    }else
+      s2[j++] = c;  /*copy the character */
+
+  }
 }
 ```
