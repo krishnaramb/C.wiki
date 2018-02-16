@@ -6,8 +6,8 @@
 [Managing memory](#Managing-memory)
 
 ### strikers
-* everything is C has a type. Macro also has a types  
-  ```c
+everything is C has a type. Macro also has a types  
+```c
 #define A 3
 #define B 4.5
 ```
