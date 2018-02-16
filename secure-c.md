@@ -6,6 +6,7 @@
   3. [What is buffer overflow?](#what-is-buffer-overflow)
   4. [Stack based buffer buffer over flow](#stack-based-buffer-buffer-over-flow)
   5. [How can they buffer overflow be prevented?](#stack-based-buffer-buffer-over-flow)
+  6. [const-questions(#const-revisited-apply-the-same-right-left-rule)
   6. [References](#references)
 
 
@@ -187,7 +188,7 @@ const int * const ptr3 = some address; //needs to  be initialized
 
 ```
 Confirm if the following is true or false  
- - [x]`ptr1 = &A` //qualifier of both A and ptr1 matches so its valid
+ - [x] `ptr1 = &A` //qualifier of both A and ptr1 matches so its valid
  - [x] `ptr2 = &B` //assigning no qualifier with something with qualifier which is valid. Same as we have `char *strcpy(char *dest, const char * source`)
  - [ ] `int * const ptr2 = &A;`// invalid (ptr2 is the const pointer to unqualified int)
  - [x] `int *const ptr2  = &B;`// valid (both B and ptr2 refer to unqualified int)
