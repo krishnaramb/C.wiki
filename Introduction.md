@@ -7,7 +7,7 @@
 
 ### strikers
 * everything is C has a type. Macro also has a types  
-  ```
+  ```c
 #define A 3
 #define B 4.5
 ```
@@ -74,6 +74,66 @@ after the current function returns.
 * Use free to free pointers before you reassign them and lose
 the pointer.
 
+### Memory Addressing
+Computers commonly address their memory in word-sized chunks. A **word** is a
+computer’s natural unit for data. Its size is defined by the computers architecture.
+Modern general purpose computers generally have a word-size of either 4 byte (32
+bit) or 8 byte (64 bit). It should be noted, however, that modern
+computers do in fact have multiple word-sizes and can address memory down to
+individual bytes as well as up to at least their natural word size. To find out the natural word-size of a processor running a modern UNIX, one can
+issue the following commands:
+* getconf WORD_BIT
+* getconf LONG_BIT
+
+### Alignment
+Computer memory alignment has always been a very important aspect of computing.
+As we’ve already learned, old computers were unable to address improperly aligned
+data and more recent computers will experience a severe slowdown doing so. Only
+the most recent computers available can load misaligned data as well as aligned
+data. The figures below should serve to be a good visualization of how alignment
+works.
+
+![single link list](images/allignment_1.PNG)
+
+### Data Structure Alignment in struct
+
+```C
+ /*Listing 1: Example of a struct that needs padding*/
+struct Foo {
+  char x; // 1 byte
+  short y // 2 bytes
+  int z; // 4 bytes
+};
+```
+This struct’s naïve would be 1 byte + 2 bytes + 4 bytes = `7 bytes`. The keen reader
+will know, of course, that it’s actually going to be `8 bytes` due to padding.  
+**A struct is always aligned to the largest type’s alignment requirements.** :boom: :heart:
+
+
+```c
+/* Listing 2: Example of an inefficient struct*/
+struct Foo {
+  char x; // 1 byte
+  double y // 8 bytes
+  char z; // 1 bytes
+};
+
+```
+The struct’s naive size would be 1 byte + 8 bytes + 1 bytes = `10 bytes`. However,
+its effective size is `24 byte!` :boom:  
+The memory ineffiency can be minimized by reordering the members like so:
+```C
+/*Listing 3: Example of how reordering a struct can make it more memory efficient */
+struct Foo {
+  char x; // 1 byte
+  char z; // 1 bytes
+  double y // 8 bytes
+};
+
+```
+Now it’s only 16 bytes which is the best we can do if we want to keep our memory
+naturally aligned.  
+For more info, refer [this link] (https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-14-haase-svenhendrik-alignmentinc-paper.pdf)
 
 ### Dynamic allocation and deallocation
 
