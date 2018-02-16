@@ -327,6 +327,7 @@ void expand(char s1[], char s2[])
 {
   char c;
   int i, j;
+  i = j = 0;
   while ( (c = s1[i++]) != '\0') /*fetch a char from s1[] */
   {
     if ( s[i] == '-' && s[i+1] >= c)

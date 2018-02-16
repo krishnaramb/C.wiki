@@ -141,6 +141,61 @@ much space in the destination buffer would be required to successfully complete 
 respective operations without truncating the results. For both functions, the length
 limit indicates the maximum size of the destination buffer, and the destination buffer
 is always `NULL`-terminated, even if the destination buffer must be truncated.
+
+### spot the defect in the following code(Internal)
+```C
+uint32_t size = atol (argv[1]);
+buf = malloc (size);
+for (i = 0; i < size; i++)
+ buf[i] = getchar();
+buf[size] = '\0';
+```
+### why the following program will produce warning as indicated(Peter Van Der pg22)
+```C
+foo (const char **p) {..}
+main (int argc, char **argv)
+{
+  foo(argv);
+}
+```
+while compiling the above program, notice compliler will issue warning  
+_line 5: warning: argument is incompatible with prototype_  
+**Soln:**  
+argument `char *s` matches parameter `const char *p `
+This is seen throughout all the library functions. So doesn't argument `char ** argv` match parameter `const char **p`? The answer is **NO**.
+
+### Const-revisited (Apply the same right-left rule)
+```c
+//prog A:
+const int A = 3; //A is const int (A can't be left uninitialized)
+int B = 4; //B is int
+```
+```c
+//prog B:
+int * ptr0; // ptr0 is the pointer to an int
+const int * prt1; //ptr1 is the pointer to the const int
+int * const ptr2; // ptr2 is the const pointer to int
+const int * const ptr3;//ptr2 is const pointer to const int
+```
+
+As we know const variables should always be initialized so, prog B becomes B'
+```c
+//prog:B'
+const int * prt1; //ptr1 doesn't need to be initialized
+int * const ptr2 = some address;  //needs to be initialized
+const int * const ptr3 = some address; //needs to  be initialized
+
+```
+Confirm if the following is true or false  
+ - [x]`ptr1 = &A` //qualifier of both A and ptr1 matches so its valid
+ - [x] `ptr2 = &B` //assigning no qualifier with something with qualifier which is valid. Same as we have `char *strcpy(char *dest, const char * source`)
+ - [ ] `int * const ptr2 = &A;`// invalid (ptr2 is the const pointer to unqualified int)
+ - [x] `int *const ptr2  = &B;`// valid (both B and ptr2 refer to unqualified int)
+ - [x] `const int * const ptr3 = &A` //valid
+ - [x] `const int * const ptr3 = &B` //valid
+
+
+
 ## References
 1. [https://www.youtube.com/watch?v=tVG8e_Dneag](https://www.youtube.com/watch?v=tVG8e_Dneag)
 2. [https://www.youtube.com/watch?v=1ew0GvB3NpE](https://www.youtube.com/watch?v=1ew0GvB3NpE)
