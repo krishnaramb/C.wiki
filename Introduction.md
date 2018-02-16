@@ -2,8 +2,8 @@
 [strikers](#strikers)  
 [what is a Byte](#what-is-a-byte--how-many-bits-are-there)  
 [pointers](#pointers)  
-[stack vs heap](stack-vs-heap)  
-[Managing memory](#Managing-memory)  
+[stack vs heap](#stack-vs-heap)  
+[Managing memory](#managing-memory)  
 
 
 ### strikers
