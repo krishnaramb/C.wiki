@@ -177,7 +177,7 @@ http://pweb.netcom.com/~tjensen/ptr/cpoint.html
 
 
 
-##Linked List
+## Linked List
 
 *How to find where a link list is circular or not?*
 
