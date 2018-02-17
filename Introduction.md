@@ -268,6 +268,7 @@ int shepherd = 12;
   /*invalid redefiniton of he name "collie" */
 }
 ```
+
 ```C
 typedef enum BOOL { true = 0 , false = 1 } boolt ;
 boolt b = true ;
