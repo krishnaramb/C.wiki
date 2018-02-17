@@ -218,4 +218,4 @@ const char *cpp;
 2. [https://www.youtube.com/watch?v=1ew0GvB3NpE](https://www.youtube.com/watch?v=1ew0GvB3NpE)
 3. [Hacker Course Buffer Overflow - A Practical Example (with Exploit)](https://www.youtube.com/watch?v=aEZKGW_VTd4)
 4. [Secure programming for C and C++, Messier M,Viega J]()
-5.
+5. [Expert C programming  Deep C secrets- Peter Van der Linden]()
