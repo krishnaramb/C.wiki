@@ -199,16 +199,16 @@ const int * const ptr3;//ptr2 is const pointer to const int
    - [x] `const int * const ptr3 = &B` //valid
 
 * For the following declaration, state the statement followed are true or false.
-  ```C
-  char ** cptr1;
-  const ** cptr2;
-  char * cp;
-  const char *cpp;
-  ```
-  - [x] `cpp = cp; `//valid, assignment from unqualifeid to qualified type
-  - [ ] `cp = cpp;`// invalid, assigment from qualified to unqualified type
-  - [ ] `cptr1 = cptr2;` // invalid, cptr1 and cptr2 are both the pointer to unqualified types and these unqualified types are not same
-  - [ ] `cptr2 = cptr1;` //invalid
+```C
+char ** cptr1;
+const ** cptr2;
+char * cp;
+const char *cpp;
+```
+- [x] `cpp = cp; `//valid, assignment from unqualifeid to qualified type
+- [ ] `cp = cpp;`// invalid, assigment from qualified to unqualified type
+- [ ] `cptr1 = cptr2;` // invalid, cptr1 and cptr2 are both the pointer to unqualified types and these unqualified types are not same
+- [ ] `cptr2 = cptr1;` //invalid
 
 
 
