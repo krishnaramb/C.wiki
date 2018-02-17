@@ -137,8 +137,8 @@ struct Foo {
 ```
 Now it’s only 16 bytes which is the best we can do if we want to keep our memory
 naturally aligned.  
-###  How to Reduce Padding? :revolving_hearts: :facepunch:
-By now, it may be clear that padding is unavoidable. There is a way to minimize padding. **The programmer should declare the structure members in their increasing/decreasing order of size**.
+###  How to Reduce Padding?
+By now, it may be clear that padding is unavoidable. There is a way to minimize padding. **The programmer should declare the structure members in their increasing/decreasing order of size**.:revolving_hearts: :facepunch:
 
 For more info, refer [here](https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-14-haase-svenhendrik-alignmentinc-paper.pdf)
 
