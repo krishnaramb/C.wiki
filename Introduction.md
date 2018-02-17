@@ -27,13 +27,13 @@ The `sizeof` operator produces a count of the number of bytes of storage require
 ### Pointers
 #### what is the output on each of the following?
 ```C
-void process var ( int x ) {
+void process_var ( int x ) {
     x = 5 ;
 }
 void fun () {
     int x = 3 ;
-    process_var ( x ) ;
-    printf ( ”%d\n” , x ) ;
+    process_var (x) ;
+    printf ( "%d\n" , x ) ;
     }
 ```
 
@@ -137,7 +137,7 @@ struct Foo {
 ```
 Now it’s only 16 bytes which is the best we can do if we want to keep our memory
 naturally aligned.  
-###  How to Reduce Padding?
+###  How to Reduce Padding? :revolving_hearts: :facepunch:
 By now, it may be clear that padding is unavoidable. There is a way to minimize padding. **The programmer should declare the structure members in their increasing/decreasing order of size**.
 
 For more info, refer [here](https://wr.informatik.uni-hamburg.de/_media/teaching/wintersemester_2013_2014/epc-14-haase-svenhendrik-alignmentinc-paper.pdf)
