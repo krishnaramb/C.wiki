@@ -8,7 +8,7 @@
 
 
 ### strikers
-everything is C has a type. Macro also has a types  
+everything in C has a type. Macro also has a type
 ```c
 #define A 3
 #define B 4.5
@@ -210,7 +210,7 @@ typedef struct pair {
 ```
 
 ### enumeration constant
-* This one other type of constant. Enumeration constant **is a list of constant integer values** as in
+* Enumeration constant **is a list of constant integer values** as in
 ```C
 enum boolean {NO, YES};
 ```
