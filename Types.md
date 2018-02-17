@@ -127,7 +127,7 @@ c = i;
 The value of `c` is unchanged. This is true whether or not sign extension is involved. Reversing the order of assignments might lose information, however. Please read all of these in detail from K&R. It will give you the insight.
 
 **Analysis**  :heart:  
-`2` is integer constant whose type is  `int`. (see K&R for integer constant. Other constants are floating constant, character constant, enumeration constant, string constant or string literals). As mentioned earlier, the type of TOTAL_ELEMENTS is `unsigned int` because of the type of `sizeof` operator (which is `size_t` :boom:). Refering to the above table for the conversion rule, if any of the operand is `unsigned int`, other will get promoted to `unsigned int` as well. Using the same argument, `d` will get promoted to `unsigned int`.  Now the question is, how does the `int` value of `-1` get converted to `unsigned int`. Assume `int` is taking `32` bit. so `-1` should be stored in the location of `32` bit in `2's complement` form. In Hex, the 2's complement of `-1` is `0x FFFF FFFF`. Now after the conversion to `unsigned int` type, the same number `0x FFFF FFFF` will be used as unsigned value which is huge and comes to be `4294967295` which is also the max value that an `unsigned int` can hold.
+`2` is integer constant whose type is  `int`. (see K&R for integer constant. Other constants are floating constant, character constant, enumeration constant, string constant or string literals). As mentioned earlier, the type of TOTAL_ELEMENTS is `unsigned int` because of the type of `sizeof` operator (which is `size_t` :boom:). Refering to the above table for the conversion rule, if any of the operand is `unsigned int`, other will get promoted to `unsigned int` as well. Using the same argument, `d` will get promoted to `unsigned int`.  Now the question is, how does the `int` value of `-1` get converted to `unsigned int`. Assume `int` is taking `32` bit. so `-1` should be stored in the location of `32` bit in `2's complement` form. In Hex, the 2's complement of `-1` is `0x FFFF FFFF`. Now after the conversion to `unsigned int` type, the same number `0x FFFF FFFF` will be used as unsigned value which is huge and comes to be `4294967295` which is also the max value that an `unsigned int` can hold.  
 **Q. Consider the function getbits(x,p,n) that returns the (right adjusted) n-bit field of x that begins at position p. We assume that bit position 0 is at the right end and that n and p are sensible positive values. For example, getbits(x,4,3) returns the three bits in positions 4, 3 and 2, right-adjusted.(K&R)**
 ```C
 /* getbits: get n bits from position p */
@@ -137,6 +137,13 @@ unsigned getbits(unsigned x, int p, int n)
 }
 ```
 The expression `x >> (p+1-n)` moves the desired field to the right end of the word. `~0` is all 1-bits; shifting it left `n` positions with` ~0<<n` places zeros in the rightmost `n` bits; complementing that with `~` makes a mask with ones in the rightmost `n` bits.
+
+The ~ bitwise 1's complement operator doesn't change the value of the operand
+* setting x to a pattern with all the bit setbits
+  * x = 0xffffu  /*1111 1111 1111 1111 into x  assuming is 16 bit*/ but it fails if x is more than 16 bit /*...000 1111 1111 1111 1111*/
+  * The operation x = ~0u  /*...1111 1111 1111 1111*/ always succeeds because the compiler determines the width of right operand
+* setting bit pattern with bits `2^15` 
+
 
 **Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)**  
 ![pointers](images/section_of_bit_copy.PNG)
