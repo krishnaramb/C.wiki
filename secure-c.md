@@ -166,6 +166,8 @@ argument `char *s` matches parameter `const char *p `
 This is seen throughout all the library functions. So doesn't argument `char ** argv` match parameter `const char **p`? The answer is **NO**.
 
 ### Const-revisited (Apply the same right-left rule)
+
+* **Consider the following program**
 ```c
 //prog A:
 const int A = 3; //A is const int (A can't be left uninitialized)
@@ -179,33 +181,34 @@ int * const ptr2; // ptr2 is the const pointer to int
 const int * const ptr3;//ptr2 is const pointer to const int
 ```
 
-As we know const variables should always be initialized so, prog B becomes B'
-```c
-//prog:B'
-const int * prt1; //ptr1 doesn't need to be initialized
-int * const ptr2 = some address;  //needs to be initialized
-const int * const ptr3 = some address; //needs to  be initialized
+  As we know const variables should always be initialized so, prog B becomes B'
 
-```
-Confirm if the following is true or false  
- - [x] `ptr1 = &A` //qualifier of both A and ptr1 matches so its valid
- - [x] `ptr2 = &B` //assigning no qualifier with something with qualifier which is valid. Same as we have `char *strcpy(char *dest, const char * source`)
- - [ ] `int * const ptr2 = &A;`// invalid (ptr2 is the const pointer to unqualified int)
- - [x] `int *const ptr2  = &B;`// valid (both B and ptr2 refer to unqualified int)
- - [x] `const int * const ptr3 = &A` //valid
- - [x] `const int * const ptr3 = &B` //valid
+  ```c
+  //prog:B'
+  const int * prt1; //ptr1 doesn't need to be initialized
+  int * const ptr2 = some address;  //needs to be initialized
+  const int * const ptr3 = some address; //needs to  be initialized
 
-For the following declaration, state the statement followed are true or false.
-```C
-char ** cptr1;
-const ** cptr2;
-char * cp;
-const char *cpp;
-```
-- [x] cpp = cp; //valid, assignment from unqualifeid to qualified type
-- [ ] cp = cpp;// invalid, assigment from qualified to unqualified type
-- [ ] cptr1 = cptr2; // invalid, cptr1 and cptr2 are both the pointer to unqualified types and these unqualfied types are not same
-- [ ] cptr2 = cptr1; //invalid
+  ```
+  Confirm if the following is true or false  
+   - [x] `ptr1 = &A` //qualifier of both A and ptr1 matches so its valid
+   - [x] `ptr2 = &B` //assigning no qualifier with something with qualifier which is valid. Same as we have `char *strcpy(char *dest, const char * source`)
+   - [ ] `int * const ptr2 = &A;`// invalid (ptr2 is the const pointer to unqualified int)
+   - [x] `int *const ptr2  = &B;`// valid (both B and ptr2 refer to unqualified int)
+   - [x] `const int * const ptr3 = &A` //valid
+   - [x] `const int * const ptr3 = &B` //valid
+
+* For the following declaration, state the statement followed are true or false.
+  ```C
+  char ** cptr1;
+  const ** cptr2;
+  char * cp;
+  const char *cpp;
+  ```
+  - [x] `cpp = cp; `//valid, assignment from unqualifeid to qualified type
+  - [ ] `cp = cpp;`// invalid, assigment from qualified to unqualified type
+  - [ ] `cptr1 = cptr2;` // invalid, cptr1 and cptr2 are both the pointer to unqualified types and these unqualified types are not same
+  - [ ] `cptr2 = cptr1;` //invalid
 
 
 
