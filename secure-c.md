@@ -6,7 +6,7 @@
   3. [What is buffer overflow?](#what-is-buffer-overflow)
   4. [Stack based buffer buffer over flow](#stack-based-buffer-buffer-over-flow)
   5. [How can they buffer overflow be prevented?](#stack-based-buffer-buffer-over-flow)
-  6. [const-questions(#const-revisited-apply-the-same-right-left-rule)
+  6. [const-questions](#const-revisited-apply-the-same-right-left-rule)
   6. [References](#references)
 
 
