@@ -172,8 +172,8 @@ arr [ 1 ] = 6 ;
 
 ```C
 int ∗ arr ;
-arr = malloc ( sizeof ( int ) ∗ 5) ;
-arr [ 1 ] = 5 ;
+arr = (int *) malloc (sizeof (int) ∗ 5) ;
+arr [1] = 5 ;
 ```
 #### Asking for memory: structs
 
