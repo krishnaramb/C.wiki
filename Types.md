@@ -142,7 +142,7 @@ The ~ bitwise 1's complement operator doesn't change the value of the operand
 * setting x to a pattern with all the bit setbits
   * x = 0xffffu  /*1111 1111 1111 1111 into x  assuming is 16 bit*/ but it fails if x is more than 16 bit /*...000 1111 1111 1111 1111*/
   * The operation x = ~0u  /*...1111 1111 1111 1111*/ always succeeds because the compiler determines the width of right operand
-* setting bit pattern with bits `2^15` 
+* setting bit pattern with bits  $$2^15$$
 
 
 **Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)**  
