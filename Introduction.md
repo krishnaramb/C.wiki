@@ -4,6 +4,7 @@
 [pointers](#pointers)  
 [stack vs heap](#stack-vs-heap)  
 [Managing memory](#managing-memory)  
+[switch with enum]
 
 
 ### strikers
@@ -144,8 +145,7 @@ For more info, refer [here](https://wr.informatik.uni-hamburg.de/_media/teaching
 ### Dynamic allocation and deallocation
 
 #### Allocation
-`malloc `is a C standard library function that finds a chunk of free
-memory of the desired size and returns a pointer to it.
+`malloc `is a C standard library function that finds a chunk of free heap memory of the desired size and returns a pointer to it. Unlike stack, if you need to keep your data intact even after returning from function, you need to use heap memory. In case of stack, when the function exits all the automatic variables (local) will be removed.  When malloc is called, the heap manager allocates the required chunk of memroy in bytes and return a pointer to that chunk which is a void pointer. In order to use that space properly, the pointer needs to be typecasted to the proper type. The heap manager will allcoate some extra memory than the requested one where the extra one is used to keep the record of the memory thats allocated and used for the purpose of book-keeping and gives the pointer from that location only which matches the requested amount. Malloc will return NULL if it could not allcoate the requested amount of memory. So before using the space, its always good to check agaisnt NULL.
 ```C
 int ∗ p = malloc ( sizeof ( int ) ) ;
 ```
@@ -153,9 +153,10 @@ int ∗ p = malloc ( sizeof ( int ) ) ;
 #### Deallocation
 `free` marks the memory associated with a specific address as no
 longer in use. (It keeps track of how much memory was associated
-with that address!)
+with that address!).  
+**Q. How does free() knows how much memory it needs to free since it only takes pointer to the space and not the size as argument?**
 ```C
-free ( p ) ;
+free (p) ;
 ```
 
 ### Asking for memory: arrays
