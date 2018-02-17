@@ -209,11 +209,65 @@ typedef struct pair {
 } pairt ;
 ```
 
-### enum  :boom: (more will come later)
+### enumeration constant
+* This one other type of constant. Enumeration constant **is a list of constant integer values** as in
 ```C
-enum ANSWER { yes , no , maybe } ;
+enum boolean {NO, YES};
+```
+* The first name in an `enum` has value 0, the next 1 and so on, unless explicit values are specified. If not all values are specified, unspecified values continue the progression from the last specified value, as below.
+```c
+enum escapes { BELL = '\a', BACKSPACE = '\b', TAB = '\t',
+NEWLINE = '\n', VTAB = '\v', RETURN = '\r' };
+```
+```C
+enum months { JAN = 1, FEB, MAR, APR, MAY, JUN,
+JUL, AUG, SEP, OCT, NOV, DEC };
+/* FEB = 2, MAR = 3, etc. */
+```
+* Names in the different enumerations must be distinct. Values need not be distinct in the same enumeration.
+
+* Enumerations provide a convenient way to associate constant values with names, an alternative to `#define` with the advantage that the values can be generated for you.
+* Although variables of `enum` types may be declared, compilers need not check that what you store in such a variable is a valid value for the enumeration.
+* Nevertheless, enumeration variables offer the chance of checking and so are often better than `#defines`
+* `enum months `is a new data type. Variable of that type may be declared as needed.
+```C
+void DemonstrateEnumeration(void)
+{
+  enum JonesFamily            //defines data type enum JonesFamily
+  {
+    John, Marsha, Igor, Elmer //enumerator list
+  };
+  enum JonesFamily doDishes, dumpTrash; //variable declarations
+  doDishes = John; //john's job is to dishes
+  dumpTrash = Marsha; // Marsha's job is to dumpTrash
+  if (dumpTrash == John)
+    printf("John, dump that trash right now \n");
+  doDishes = Elmer - Marsha;
+}
 ```
 
+```C
+enum color {red, blue,green} favourite, acceptable, least_favorite;
+```
+is equivalent to
+```C
+enum color {red, blue,green};
+enum color favourite, acceptable, least_favorite;
+```
+The enumeration tag `color`, allows an enumerated type to be referenced after its definition. Although  the alternative declaration
+```C
+enum {red, blue, green} favourite, acceptable, least_favorite;
+```
+declares the same variable and enumeration constant, the lack of a tag make it impossible to introduce more variables of the type in later declaration.
+```C
+int shepherd = 12;
+{
+  enum dog_breeds {shepherd, collie};
+  /*hides outer declaration of the name "shepherd" */
+  float collie;
+  /*invalid redefiniton of he name "collie" */
+}
+```
 ```C
 typedef enum BOOL { true = 0 , false = 1 } boolt ;
 boolt b = true ;
@@ -291,7 +345,7 @@ recursion? Why might we want to do it that way?**  :punch: :boom:
 yet freed, past end of heap block, inaccessible parts of the
 stack).
 * Dangerous use of unitialized values.
-*  Memory leaks.
+* Memory leaks.
 * Bad frees.
 
 #### Manifestations of memory errors
