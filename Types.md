@@ -140,9 +140,12 @@ The expression `x >> (p+1-n)` moves the desired field to the right end of the wo
 
 The ~ bitwise 1's complement operator doesn't change the value of the operand
 * setting x to a pattern with all the bit setbits
-  * x = 0xffffu  /*1111 1111 1111 1111 into x  assuming is 16 bit*/ but it fails if x is more than 16 bit /*...000 1111 1111 1111 1111*/
-  * The operation x = ~0u  /*...1111 1111 1111 1111*/ always succeeds because the compiler determines the width of right operand
-* setting bit pattern with bits  $$2^15$$
+  * `x = 0xffffu  /*1111 1111 1111 1111*/` into x  assuming is 16 bit but it fails if x is more than 16 bit `/*...000 1111 1111 1111 1111*/`
+  * The operation `x = ~0u  /*...1111 1111 1111 1111*/ `always succeeds because the compiler determines the width of right operand
+* setting bit pattern with bits 2^15, 2^1 and 2^0 cleared and all other bit sets
+    * `x = 0x7ffcu/*0111 1111 1111 1111 1100 */.`  It fails if x is more than 16 bits wide
+    * create ones in that position `/*1000 0000 0000 0000 0011*/` i.e `0x8003u`
+    * now complement this one. `x = ~0x8003u /*...1111 0111 1111 1111 1111 1100 */`
 
 
 **Q3. Write a function `setbits(x,p,n,y) `that returns x with the n bits that begin at position p set to the rightmost n bits of y, leaving the other bits unchanged.(K&R 2-6)**  
