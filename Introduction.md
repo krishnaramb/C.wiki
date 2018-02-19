@@ -543,6 +543,80 @@ int main(){
   }
 }
 ```
+
+### function prototyping
+* If arguments are declared by a function prototype, as the normally should be, the declaration causes automatic coercion of any arguments when the function is called.
+* Thus, given a function prototype for `sqrt:`  
+`double sqrt(double)` the call  
+`root2 = sqrt(2)`  
+coerces the integer `2` into the double value` 2.0 `without any need for a cast.
+
+### functions and program structures
+* when arguments are properly declared, appropriate type coercions are performed automatically
+
+### External variable
+* A C program consists of a set of external objects, which are either variables or functions.
+* The adjective `external` is used in contrast to `internal`, which describes the arguments and variables defined inside functions.
+* **External variables are defined outside of any function, and are thus potentionally available to many functions**
+* Functions themselves are always external, because C does not allow functions to be defined inside other functions.
+* By default, external variables and functions have the property that all references to them by the same name, **even from functions compiled separately**, are references to the same thing. (The standard calls this property **external linkage**.)
+* Because external variables are globally accessible, they provide an alternative to function arguments and return values for communicating data between functions
+* Any function may access an external variable by referring to it by name, if the name has been declared somehow.
+* External variables are also useful because of their greater scope and lifetime.
+* Automatic variables are internal to a function; they come into existence when the function is entered, and disappear when it is left.
+* External variables, on the other hand, are permanent, so they can retain values from one function invocation to the next.
+* Thus if two functions must share some data, yet neither calls the other, it is often most convenient if the shared data is kept in external variables rather than being passed in and out via arguments.
+* **A variable** is **external** if it is defined outside of any function.
+
+### Scope Rules
+* The functions and external variables that make up a C program need not all be compiled at the same time; the source text of the program may be kept in several files, and previously compiled routines may be loaded from libraries.
+* Among the questions of interest are
+  * How are declarations written so that variables are properly declared during compilation?
+  * How are declarations arranged so that all the pieces will be properly connected when the program is loaded?
+  * How are declarations organized so there is only one copy?
+  * How are external variables initialized?
+* The `scope` of a name is the part of the program within which the name can be used
+* For an automatic variable declared at the beginning of a function, the scope is the function in which the name is declared.
+* Local variables of the same name in different functions are unrelated. The same is true of the parameters of the function, which are in effect local variables.
+* The scope of an external variable or a function lasts from the point at which it is declared to the end of the file being compiled.For example, if main, sp, val, push, and pop are defined in one file, in the order shown above, that is,
+```c
+main() { ... }
+int sp = 0;
+double val[MAXVAL];
+void push(double f) { ... }
+double pop(void) { ... }
+```
+then the variables sp and val may be used in push and pop simply by naming them; no further declarations are needed. But these names are not visible in main, nor are push and pop themselves.
+* On the other hand, if an external variable is to be referred to before it is defined, or if it is defined in a different source file from the one where it is being used, then an **`extern` declaration is mandatory**.
+* It is important to distinguish between the **declaration** of an _external variable_ and its **definition**. A declaration announces the properties of a variable **(primarily its type)**; **a definition** also causes storage to be set aside. :boom: :punch: If the lines
+```c
+int sp;
+double val[MAXVAL];
+```
+appear outside of any function, they **define** the external variables `sp` and `val`, cause storage to be set aside, and also serve as the **declarations** for the rest of that source file
+* On the other hand, the lines
+```c
+extern int sp;
+extern double val[];
+```
+_declare_ for the rest of the source file that `sp` is an `int` and that `val` is a `double array` (whose **size** is **determined elsewhere**), but **they do not create the variables or reserve storage for them**.
+* There must be only one `definition` of an external variable among all the files that make up the source program; other files may contain `extern` declarations to access it. (There may also be `extern` declarations in the file containing the definition.) Array sizes must be specified with the definition, but are optional with an `extern` declaration.
+* **Initialization of an external variable goes only with the definition.**
+* For example, the functions `push` and `pop` could be defined in one file, and the variables `val` and `sp` defined and initialized in another. Then these definitions and declarations would be necessary to tie them together
+
+  _in file1:_
+  ```c
+  extern int sp;
+  extern double val[];
+  void push(double f) { ... }
+  double pop(void) { ... }
+  ```
+    _in file2:_
+  ```c
+    int sp = 0;
+    double val[MAXVAL];
+  ```
+Because the `extern` declarations in _file1_ lie ahead of and outside the function definitions, they apply to all functions; one set of declarations suffices for all of _file1_. This same organization would also bee needed if the definition of `sp` and `val` followed their use in one file.
 ### million dollar question
 **Can you declare a character pointer (but not initialize it) and pass as a reference to  other function so that other function can work on the addr ref and return values??** <br>
 same as [https://github.com/krishnaramb/C/blob/master/variable_passing.c](https://github.com/krishnaramb/C/blob/master/variable_passing.c)
