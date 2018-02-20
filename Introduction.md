@@ -579,13 +579,13 @@ coerces the integer `2` into the double value` 2.0 `without any need for a cast.
 * For an automatic variable declared at the beginning of a function, the scope is the function in which the name is declared.
 * Local variables of the same name in different functions are unrelated. The same is true of the parameters of the function, which are in effect local variables.
 * The scope of an external variable or a function lasts from the point at which it is declared to the end of the file being compiled.For example, if main, sp, val, push, and pop are defined in one file, in the order shown above, that is,
-```c
-main() { ... }
-int sp = 0;
-double val[MAXVAL];
-void push(double f) { ... }
-double pop(void) { ... }
-```
+  ```c
+  main() { ... }
+  int sp = 0;
+  double val[MAXVAL];
+  void push(double f) { ... }
+  double pop(void) { ... }
+  ```
 then the variables sp and val may be used in push and pop simply by naming them; no further declarations are needed. But these names are not visible in main, nor are push and pop themselves.
 * On the other hand, if an external variable is to be referred to before it is defined, or if it is defined in a different source file from the one where it is being used, then an **`extern` declaration is mandatory**.
 * It is important to distinguish between the **declaration** of an _external variable_ and its **definition**. A declaration announces the properties of a variable **(primarily its type)**; **a definition** also causes storage to be set aside. :boom: :punch: If the lines
