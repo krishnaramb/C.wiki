@@ -4,6 +4,15 @@
 [pointers](#pointers)  
 [stack vs heap](#stack-vs-heap)  
 [Managing memory](#managing-memory)  
+[Function Prototyping](#function-prototyping)
+[functions and program structures](#functions-and-program-structures)
+[External variable](#external-variable)
+[Scope Rules](#scope-rules)
+[Static Variables](#static-variables)
+[Register Variables](#register-variables)
+[Block Structure](#block-structure)
+[Initialization](#initialization)
+
 [switch with enum]
 
 
