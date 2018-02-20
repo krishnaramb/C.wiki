@@ -5,8 +5,8 @@
 * `p=&c;` assigns the address of c to the variable p, and p is said to "point to" c.
 * **The & operator only applies to objs in memory: variables and array elements. It cannot be applied to expressions, constants or register varaibles.**
 * The unary operator * and & bind more tightly than arithmetic operators, so the assignment `y = *ip+1` takes whatever ip points at, adds 1, and assigns the result to y, while `*ip += 1`increments what ip points to, as do `++*ip` and `(*ip)++`.
-* The parentheses are necessary in this last example; without them, the expression would increment `ip` instead of what it points to, **because unary operators like * and ++ associate right to left**. :punch:
-  ![array vs pointers](images/precedence_table.PNG)
+* The parentheses are necessary in this last example; without them, the expression would increment `ip` instead of what it points to, **because unary operators like * and ++ associate right to left**. :punch: Refer the [Precedence order](#precedence-order).
+
 * since pointers are variables, they can be used **without dereferencing**. For example, if `iq` is another pointer to int, `iq = ip` copies the contents of `ip` into `iq`, thus making `iq` point to whatever `ip` pointed to.
 
 
@@ -343,7 +343,8 @@ Determine sorting function based on type of data at run time<br>
 void∗ p; printf ("%d",∗p); /∗ invalid ∗/
 void∗ p; int ∗px=(int∗)p; printf ("%d",∗px); /∗valid ∗/
 ```
-
+### Precedence Order
+![Precedence-order](images/precedence_table.PNG)  
 References
 
 1. very imp notes, pls go through them. It has exercise where you need to find the bug
