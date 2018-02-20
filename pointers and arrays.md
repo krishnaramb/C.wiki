@@ -107,7 +107,7 @@ is an array of characters. In the internal representation, the array is terminat
 * Perhaps the most common occurrence of string constants is as arguments to functions, as in `printf("hello, world\n");`
 
 
-* When a character string like this appears in a program, access to it is through a character pointer; `printf` receives a pointer to the beginning of the character array. That is,** _a string constant is accessed by a pointer to its first element_**.:punch:
+* When a character string like this appears in a program, access to it is through a character pointer; `printf` receives a pointer to the beginning of the character array. That is, **a string constant is accessed by a pointer to its first element**.:punch:
 
 * If pmessage is declared as `char *pmessage;` then the statement `pmessage = "now is the time";` assigns to `pmessage` a pointer to the character array. This is **not** a string copy; only pointers are involved. C does not provide any operators for processing an entire string of characters as a unit.
 
