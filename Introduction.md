@@ -568,7 +568,7 @@ coerces the integer `2` into the double value` 2.0 `without any need for a cast.
 * The adjective `external` is used in contrast to `internal`, which describes the arguments and variables defined inside functions.
 * **External variables are defined outside of any function, and are thus potentionally available to many functions**
 * Functions themselves are always external, because C does not allow functions to be defined inside other functions.
-* By default, external variables and functions have the property that all references to them by the same name, **even from functions compiled separately**, are references to the same thing. (The standard calls this property **external linkage**.)
+* By default, external variables and functions have the property that all references to them by the same name, **even from functions compiled separately**, are references to the same thing. (The standard calls this property **external linkage**.):sparkling_heart::sunny::heavy_check_mark:
 * Because external variables are globally accessible, they provide an alternative to function arguments and return values for communicating data between functions
 * Any function may access an external variable by referring to it by name, if the name has been declared somehow.
 * External variables are also useful because of their greater scope and lifetime.
