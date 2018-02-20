@@ -617,6 +617,82 @@ _declare_ for the rest of the source file that `sp` is an `int` and that `val` i
     double val[MAXVAL];
   ```
 Because the `extern` declarations in _file1_ lie ahead of and outside the function definitions, they apply to all functions; one set of declarations suffices for all of _file1_. This same organization would also bee needed if the definition of `sp` and `val` followed their use in one file.
+
+### Static Variables
+* The `static` declaration, applied to an external variable or function, limits the scope of that object to the rest of the source file being compiled.
+* Static storage is specified by prefixing the normal declaration with the word `static`. If the two routines and the two variables are compiled in one file, as in
+```c
+static char buf[BUFSIZE]; /* buffer for ungetch */
+static int bufp = 0; /* next free position in buf */
+int getch(void) { ... }
+void ungetch(int c) { ... }
+```
+then no other routine will be able to access `buf` and `bufp`, and those names will not conflict with the same names in other files of the same program.
+* In the same way, the variables that `push` and `pop` use for stack manipulation can be hidden, by declaring `sp` and `val` to be static.
+* The external `static` declaration is most often used for variables, but it can be applied to functions as well. Normally, function names are global, visible to any part of the entire program. If a function is declared `static`, however, its name is invisible outside of the file in which it is declared.
+* The `static` declaration can also be applied to internal variables. Internal `static` variables are local to a particular function just as automatic variables are, but unlike automatics, they remain in existence rather than coming and going each time the function is activated. This means that internal `static` variables provide private, permanent storage within a single function.
+
+### Register Variables
+* A `register` declaration advises the compiler that the variable in question will be heavily used. The idea is that `register` variables are to be placed in machine registers, which may result in smaller and faster programs. But compilers are free to ignore the advice.
+
+* The register declaration looks like
+```c
+register int x;
+register char c;
+```
+
+* The `register` declaration can only be applied to automatic variables and to the formal parameters of a function. In this later case, it looks like
+```c
+f(register unsigned m, register long n)
+{
+register int i;
+...
+}
+```
+* In practice, there are restrictions on register variables, reflecting the realities of underlying hardware.
+* Only a few variables in each function may be kept in registers, and only certain types are allowed. Excess register declarations are harmless, however, since the word `register` is ignored for excess or disallowed declarations.
+* And it is not possible to take the address of a register variable, regardless of whether the variable is actually placed in a register
+* The specific restrictions on number and types of register variables vary from machine to machine.
+
+### Block Structure
+* In C,functions may not be defined within other functions.
+* On the other hand, variables can be defined in a block-structured fashion within a function.
+* Automatic variables, including formal parameters, hide external variables and functions of the same name. Given the declarations
+```c
+int x;
+int y;
+f(double x)
+{
+double y;
+}
+```
+then within the function `f`, occurrences of `x` refer to the parameter, which is a `double`; outside f, they refer to the external `int`. The same is true of the variable `y`.
+### Initialization
+* In the absence of explicit initialization, external and static variables are guaranteed to be initialized to zero; automatic and register variables have undefined (i.e., garbage) initial values.
+* Scalar variables may be initialized when they are defined, by following the name with an equals sign and an expression:
+```c
+int x = 1;
+char squota = '\'';
+long day = 1000L * 60L * 60L * 24L; /* milliseconds/day */
+```
+* For external and static variables, the initializer must be a constant expression; the initialization is done once, conceptionally before the program begins execution.
+* For automatic and register variables, the initializer is not restricted to being a constant: it may be any expression involving previously defined values, even function calls.
+* An array may be initialized by following its declaration with a list of initializers enclosed in braces and separated by commas. For example, to initialize an array days with the number of days in each month:
+```c
+int days[] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 }
+```
+When the size of the array is omitted, the compiler will compute the length by counting the initializers, of which there are 12 in this case.
+* If there are fewer initializers for an array than the specified size, the others will be zero for external, static and automatic variables.
+* Character arrays are a special case of initialization; a string may be used instead of the braces and commas notation:
+```c
+char pattern = "ould";
+```
+is a shorthand for the longer but equivalent
+```c
+char pattern[] = { 'o', 'u', 'l', 'd', '\0' };
+```
+In this case, the array size is five (four characters plus the terminating '\0').
+
 ### million dollar question
 **Can you declare a character pointer (but not initialize it) and pass as a reference to  other function so that other function can work on the addr ref and return values??** <br>
 same as [https://github.com/krishnaramb/C/blob/master/variable_passing.c](https://github.com/krishnaramb/C/blob/master/variable_passing.c)
