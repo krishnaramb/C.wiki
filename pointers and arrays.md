@@ -31,24 +31,24 @@ refers to the contents of `a[1]`, `pa+i` is the address of `a[i]`, and `*(pa+i)`
 
 * When an **array name** is passed to a function, **what is passed is the location of the initial element**. Within the called function, this argument is a **local variable**, **and so an array name parameter is a pointer**, that is, a variable containing an address.:star:
 
-```C
-/* strlen: return length of string s */
-int strlen(char *s)
-{
-    int n;
-    for (n = 0; *s != '\0', s++)
-        n++;
-        return n;
-    }
-```
+  ```C
+  /* strlen: return length of string s */
+  int strlen(char *s)
+  {
+      int n;
+      for (n = 0; *s != '\0', s++)
+          n++;
+          return n;
+      }
+  ```
 * Since `s` is a pointer, incrementing it is perfectly legal; `s++` has no effect on the character string in the function that called `strlen`, but merely increments strlen's private copy of the pointer. That means that calls like
 
-```C
-strlen("hello, world"); /* string constant */
-strlen(array); /* char array[100]; */
-strlen(ptr); /* char *ptr; */
-```
-all work.
+  ```C
+  strlen("hello, world"); /* string constant */
+  strlen(array); /* char array[100]; */
+  strlen(ptr); /* char *ptr; */
+  ```
+  all work.
 
 * As formal parameters in a function definition, `char s[];` and `char *s;` **are equivalent** :punch:. we prefer the latter because it says more explicitly that the variable is a pointer.
 
@@ -81,16 +81,16 @@ is true if `p` points to an earlier element of the array than `q` does. Any poin
 means the address of the n-th object beyond the one p currently points to. This is true regardless of the kind of object p points to; n is scaled according to the size of the objects p points to, which is determined by the declaration of p. If an `int` is four bytes, for example, the `int` will be scaled by four.
 
 * Pointer subtraction is also valid: if p and q point to elements of the same array, and `p<q`, then `q-p+1` is the number of elements from p to q inclusive. example
-```C
-/* strlen: return length of string s */
-int strlen(char *s)
-{
-    char *p = s;
-    while (*p != '\0')
-        p++;
-    return p - s;
-}
-```
+  ```C
+  /* strlen: return length of string s */
+  int strlen(char *s)
+  {
+      char *p = s;
+      while (*p != '\0')
+          p++;
+      return p - s;
+  }
+  ```
 
 * **The valid pointer operations are assignment of pointers of the same type, adding or subtracting a pointer and an integer, subtracting or comparing two pointers to members of the same array, and assigning or comparing to zero**. :punch: :boom:
 
@@ -113,158 +113,158 @@ is an array of characters. In the internal representation, the array is terminat
 
 * **There is an important difference between these definitions:**  
 
-```C
-char amessage[] = "now is the time"; /* an array */
-char *pmessage = "now is the time"; /* a pointer */
-```
+  ```C
+  char amessage[] = "now is the time"; /* an array */
+  char *pmessage = "now is the time"; /* a pointer */
+  ```
 * `amessage` is an array, just big enough to hold the sequence of characters and `'\0'` that initializes it. **Individual characters within the array may be changed** but `amessage` will **always refer to the same storage**. :punch:
 
 * On the other hand, `pmessage` is a pointer, **initialized to point to a string constant**; **the pointer may subsequently be modified to point elsewhere**, **but the result is undefined if you try to modify the string contents.** :punch: :punch:
 
-![array vs pointers](images/3_array_vs_pointer.PNG)
+  ![array vs pointers](images/3_array_vs_pointer.PNG)
 
-```C
-/* strcpy: copy t to s; array subscript version */
-void strcpy(char *s, char *t)
-{
-    int i;
-    i = 0;
-    while ((s[i] = t[i]) != '\0')
-        i++;
-}
-```
-For contrast, here is a version of strcpy with pointers:
+  ```C
+  /* strcpy: copy t to s; array subscript version */
+  void strcpy(char *s, char *t)
+  {
+      int i;
+      i = 0;
+      while ((s[i] = t[i]) != '\0')
+          i++;
+  }
+  ```
+  For contrast, here is a version of strcpy with pointers:
 
-```C
-/* strcpy: copy t to s; pointer version */
-void strcpy(char *s, char *t)
-{
-    int i;
-    i = 0;
-    while ((*s = *t) != '\0') {
-        s++;
-        t++;
-    }
-}
-```
-Because arguments are passed by value, `strcpy` can use the parameters `s` and `t` in any way it pleases. Here they are conveniently initialized pointers, which are marched along the arrays a character at a time, until the `'\0'` that terminates t has been copied into `s`.
+  ```C
+  /* strcpy: copy t to s; pointer version */
+  void strcpy(char *s, char *t)
+  {
+      int i;
+      i = 0;
+      while ((*s = *t) != '\0') {
+          s++;
+          t++;
+      }
+  }
+  ```
+  Because arguments are passed by value, `strcpy` can use the parameters `s` and `t` in any way it pleases. Here they are conveniently initialized pointers, which are marched along the arrays a character at a time, until the `'\0'` that terminates t has been copied into `s`.
 
-In practice, `strcpy` would not be written as we showed it above. Experienced C programmers would prefer
+  In practice, `strcpy` would not be written as we showed it above. Experienced C programmers would prefer
 
-```C
-/* strcpy: copy t to s; pointer version 2 */
-void strcpy(char *s, char *t)
-{
-    while ((*s++ = *t++) != '\0')
-    ;
-}
-```
+  ```C
+  /* strcpy: copy t to s; pointer version 2 */
+  void strcpy(char *s, char *t)
+  {
+      while ((*s++ = *t++) != '\0')
+      ;
+  }
+  ```
 
-This moves the increment of `s` and `t` into the test part of the loop. The value of `*t++` is the character that `t` pointed to before `t` was incremented; the postfix `++` doesn't change `t` until after this character has been fetched. In the same way, the character is stored into the old `s` position before `s` is incremented. This character is also the value that is compared against `'\0'` to control the loop. The net effect is that characters are copied from `t` to `s`, up and including the terminating `'\0'`.
+  This moves the increment of `s` and `t` into the test part of the loop. The value of `*t++` is the character that `t` pointed to before `t` was incremented; the postfix `++` doesn't change `t` until after this character has been fetched. In the same way, the character is stored into the old `s` position before `s` is incremented. This character is also the value that is compared against `'\0'` to control the loop. The net effect is that characters are copied from `t` to `s`, up and including the terminating `'\0'`.
 
-As the final abbreviation, observe that a comparison against `'\0'` is redundant, since the question is merely whether the expression is zero. So the function would likely be written as
+  As the final abbreviation, observe that a comparison against `'\0'` is redundant, since the question is merely whether the expression is zero. So the function would likely be written as
 
-```C
-/* strcpy: copy t to s; pointer version 3 */
-void strcpy(char *s, char *t)
-{
-    while (*s++ = *t++)
-    ;
-}
-```
-The second routine that we will examine is strcmp(s,t), which compares the character strings s and t, and returns negative, zero or positive if s is lexicographically less than, equal to, or greater than t. The value is obtained by subtracting the characters at the first position where s and t disagree.
+  ```C
+  /* strcpy: copy t to s; pointer version 3 */
+  void strcpy(char *s, char *t)
+  {
+      while (*s++ = *t++)
+      ;
+  }
+  ```
+  The second routine that we will examine is strcmp(s,t), which compares the character strings s and t, and returns negative, zero or positive if s is lexicographically less than, equal to, or greater than t. The value is obtained by subtracting the characters at the first position where s and t disagree.
 
-```C
-/* strcmp: return <0 if s<t, 0 if s==t, >0 if s>t */
-int strcmp(char *s, char *t)
-{
-    int i;
-    for (i = 0; s[i] == t[i]; i++)
-        if (s[i] == '\0')
-            return 0;
-    return s[i] - t[i];
-}
-```
-The pointer version of strcmp:
-```
-/* strcmp: return <0 if s<t, 0 if s==t, >0 if s>t */
-int strcmp(char *s, char *t)
-{
-    for ( ; *s == *t; s++, t++)
-        if (*s == '\0')
-            return 0;
-    return *s - *t;
-}
-```
-Since `++` and `--` are either prefix or postfix operators, other combinations of `*` and `++` and `--` occur, although less frequently. For example,
-```C
-*--p
-```
-decrements `p` before fetching the character that `p` points to. In fact, the pair of expressions
+  ```C
+  /* strcmp: return <0 if s<t, 0 if s==t, >0 if s>t */
+  int strcmp(char *s, char *t)
+  {
+      int i;
+      for (i = 0; s[i] == t[i]; i++)
+          if (s[i] == '\0')
+              return 0;
+      return s[i] - t[i];
+  }
+  ```
+  The pointer version of strcmp:
+  ```
+  /* strcmp: return <0 if s<t, 0 if s==t, >0 if s>t */
+  int strcmp(char *s, char *t)
+  {
+      for ( ; *s == *t; s++, t++)
+          if (*s == '\0')
+              return 0;
+      return *s - *t;
+  }
+  ```
+  Since `++` and `--` are either prefix or postfix operators, other combinations of `*` and `++` and `--` occur, although less frequently. For example,
+  ```C
+  *--p
+  ```
+  decrements `p` before fetching the character that `p` points to. In fact, the pair of expressions
 
-```C
-//IMP thing to remember
-*p++ = val; /* push val onto stack */
-val = *--p; /* pop top of stack into val */
-```
+  ```C
+  //IMP thing to remember
+  *p++ = val; /* push val onto stack */
+  val = *--p; /* pop top of stack into val */
+  ```
 
 
 ### Pointers to Functions
 * In C, a function itself is not a variable, but it is possible to define pointers to functions, which can be assigned, placed in arrays, passed to functions, returned by functions, and so on.
 
-```C
-#include <stdio.h>
-#include <string.h>
-#define MAXLINES 5000 /* max #lines to be sorted */
-char *lineptr[MAXLINES]; /* pointers to text lines */
-int readlines(char *lineptr[], int nlines);
-void writelines(char *lineptr[], int nlines);
-void qsort(void *lineptr[], int left, int right,int (*comp)(void *, void *));
-int numcmp(char *, char *);
+  ```C
+  #include <stdio.h>
+  #include <string.h>
+  #define MAXLINES 5000 /* max #lines to be sorted */
+  char *lineptr[MAXLINES]; /* pointers to text lines */
+  int readlines(char *lineptr[], int nlines);
+  void writelines(char *lineptr[], int nlines);
+  void qsort(void *lineptr[], int left, int right,int (*comp)(void *, void *));
+  int numcmp(char *, char *);
 
-/* sort input lines */
-main(int argc, char *argv[])
-{
-    int nlines; /* number of input lines read */
-    int numeric = 0; /* 1 if numeric sort */
-    if (argc > 1 && strcmp(argv[1], "-n") == 0)
-        numeric = 1;
-    if ((nlines = readlines(lineptr, MAXLINES)) >= 0) {
-        qsort((void**) lineptr, 0, nlines-1, (int (*)(void*,void*))(numeric ? numcmp : strcmp));
-        writelines(lineptr, nlines);
+  /* sort input lines */
+  main(int argc, char *argv[])
+  {
+      int nlines; /* number of input lines read */
+      int numeric = 0; /* 1 if numeric sort */
+      if (argc > 1 && strcmp(argv[1], "-n") == 0)
+          numeric = 1;
+      if ((nlines = readlines(lineptr, MAXLINES)) >= 0) {
+          qsort((void**) lineptr, 0, nlines-1, (int (*)(void*,void*))(numeric ? numcmp : strcmp));
+          writelines(lineptr, nlines);
 
-        return 0;
-    } else {
-        printf("input too big to sort\n");
-        return 1;
-    }
-}
-```
-In the call to `qsort`, `strcmp` and `numcmp` are addresses of functions. Since they are known to be functions, the `&` is not necessary, in the same way that it is not needed before an array name.
+          return 0;
+      } else {
+          printf("input too big to sort\n");
+          return 1;
+      }
+  }
+  ```
+  In the call to `qsort`, `strcmp` and `numcmp` are addresses of functions. Since they are known to be functions, the `&` is not necessary, in the same way that it is not needed before an array name.
 
 * We have written `qsort` so it can process any data type, not just character strings. As indicated by the function prototype, `qsort` expects an array of pointers, two integers, and a function with two pointer arguments.
 
 * The generic pointer type `void *` is used for the pointer arguments. Any pointer can be **cast** to `void *` and back again without loss of information, so we can call `qsort` by casting arguments to `void *`. The elaborate cast of the function argument casts the arguments of the comparison function. These will generally have no effect on actual representation, but assure the compiler that all is well.
 
-```C
-/* qsort: sort v[left]...v[right] into increasing order */
-void qsort(void *v[], int left, int right,int (*comp)(void *, void *))
-{
-    int i, last;
-    void swap(void *v[], int, int);
+  ```C
+  /* qsort: sort v[left]...v[right] into increasing order */
+  void qsort(void *v[], int left, int right,int (*comp)(void *, void *))
+  {
+      int i, last;
+      void swap(void *v[], int, int);
 
-    if (left >= right) /* do nothing if array contains */
-        return; /* fewer than two elements */
-    swap(v, left, (left + right)/2);
-    last = left;
-    for (i = left+1; i <= right; i++)
-        if ((*comp)(v[i], v[left]) < 0)
-            swap(v, ++last, i);
-    swap(v, left, last);
-    qsort(v, left, last-1, comp);
-    qsort(v, last+1, right, comp);
-}
-```
+      if (left >= right) /* do nothing if array contains */
+          return; /* fewer than two elements */
+      swap(v, left, (left + right)/2);
+      last = left;
+      for (i = left+1; i <= right; i++)
+          if ((*comp)(v[i], v[left]) < 0)
+              swap(v, ++last, i);
+      swap(v, left, last);
+      qsort(v, left, last-1, comp);
+      qsort(v, last+1, right, comp);
+  }
+  ```
 
 
 * **The declarations should be studied with some care**. The fourth parameter of `qsort` is `int (*comp)(void *, void *)`, which says that `comp` is a pointer to a function that has two `void *` arguments and returns an `int`.
@@ -272,53 +272,53 @@ void qsort(void *v[], int left, int right,int (*comp)(void *, void *))
 * The use of comp in the line `if ((*comp)(v[i], v[left]) < 0)`
 is consistent with the declaration: `comp` is a pointer to a function, `*comp` is the function, and
 `(*comp)(v[i], v[left])` is the call to it. The parentheses are needed so the components are correctly associated; without them,
-```C
-int *comp(void *, void *) /* WRONG */
-```
-says that `comp` is a function returning a pointer to an `int`, which is very different.
+  ```C
+  int *comp(void *, void *) /* WRONG */
+  ```
+  says that `comp` is a function returning a pointer to an `int`, which is very different.
 
-Here is `numcmp`, which compares two strings on a leading numeric value, computed by calling `atof`:
-```C
-#include <stdlib.h>
-/* numcmp: compare s1 and s2 numerically */
-int numcmp(char *s1, char *s2)
-{
-    double v1, v2;
-    v1 = atof(s1);
-    v2 = atof(s2);
-    if (v1 < v2)
-        return -1;
-    else if (v1 > v2)
-        return 1;
-    else
-        return 0;
-}
-```
-The `swap` function, which exchanges two pointers, is identical to what we presented earlier in the chapter, except that the declarations are changed to `void *`.
-```C
-void swap(void *v[], int i, int j;)
-{
-    void *temp;
-    temp = v[i];
-    v[i] = v[j];
-    v[j] = temp;
-}
-```
+  Here is `numcmp`, which compares two strings on a leading numeric value, computed by calling `atof`:
+  ```C
+  #include <stdlib.h>
+  /* numcmp: compare s1 and s2 numerically */
+  int numcmp(char *s1, char *s2)
+  {
+      double v1, v2;
+      v1 = atof(s1);
+      v2 = atof(s2);
+      if (v1 < v2)
+          return -1;
+      else if (v1 > v2)
+          return 1;
+      else
+          return 0;
+  }
+  ```
+  The `swap` function, which exchanges two pointers, is identical to what we presented earlier in the chapter, except that the declarations are changed to `void *`.
+  ```C
+  void swap(void *v[], int i, int j;)
+  {
+      void *temp;
+      temp = v[i];
+      v[i] = v[j];
+      v[j] = temp;
+  }
+  ```
 
 ### Functions as pointers
 * Function code is stored in memory
 * Start of the function code or the address of a function is a “**function pointer**”
 *  Function pointer is “different” from other pointers since you do not allocate or deallocate memory with them
-*  **Function pointers can be passed as arguments to other functions or return from functions** :punch:
+*  **Function pointers can be passed as arguments to other functions or return from functions** :punch::hibiscus:
 
-* **Why use function pointers?**
-1. Efficiency
-2. Elegance
-3. Runtime binding<br>
-Determine sorting function based on type of data at run time<br>
- Eg: insertion sort for smaller data sets (n <100)<br>
- Eg: Quicksort for large data sets ( n > 100000)<br>
- Other sorting algorithms based on type of data set<br>
+* **Why use function pointers?**:heartpulse:
+  1. Efficiency
+  2. Elegance
+  3. Runtime binding<br>
+  Determine sorting function based on type of data at run time<br>
+   Eg: insertion sort for smaller data sets (n <100)<br>
+   Eg: Quicksort for large data sets ( n > 100000)<br>
+   Other sorting algorithms based on type of data set<br>
 
 
 
@@ -333,16 +333,16 @@ Determine sorting function based on type of data at run time<br>
 
 
 * **void pointers can be used to point to any data type** :punch:
-```C
-  int x; void∗ p=&x; /∗points to int ∗/
-  float f ;void∗ p=&f; /∗points to float ∗/
-```
+  ```C
+    int x; void∗ p=&x; /∗points to int ∗/
+    float f ;void∗ p=&f; /∗points to float ∗/
+  ```
 
 * void pointers cannot be **dereferenced**. The pointers should always be **cast** before dereferencing. :punch:
-```C
-void∗ p; printf ("%d",∗p); /∗ invalid ∗/
-void∗ p; int ∗px=(int∗)p; printf ("%d",∗px); /∗valid ∗/
-```
+  ```C
+  void∗ p; printf ("%d",∗p); /∗ invalid ∗/
+  void∗ p; int ∗px=(int∗)p; printf ("%d",∗px); /∗valid ∗/
+  ```
 ### Precedence Order
 ![Precedence-order](images/precedence_table.PNG)  
 References
