@@ -586,7 +586,7 @@ coerces the integer `2` into the double value` 2.0 `without any need for a cast.
   void push(double f) { ... }
   double pop(void) { ... }
   ```
-then the variables sp and val may be used in push and pop simply by naming them; no further declarations are needed. But these names are not visible in main, nor are push and pop themselves.
+  then the variables sp and val may be used in push and pop simply by naming them; no further declarations are needed. But these names are not visible in main, nor are push and pop themselves.
 * On the other hand, if an external variable is to be referred to before it is defined, or if it is defined in a different source file from the one where it is being used, then an **`extern` declaration is mandatory**.
 * It is important to distinguish between the **declaration** of an _external variable_ and its **definition**. A declaration announces the properties of a variable **(primarily its type)**; **a definition** also causes storage to be set aside. :boom: :punch: If the lines
 ```c
