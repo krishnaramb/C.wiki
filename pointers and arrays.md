@@ -319,6 +319,17 @@ is consistent with the declaration: `comp` is a pointer to a function, `*comp` i
    Eg: insertion sort for smaller data sets (n <100)<br>
    Eg: Quicksort for large data sets ( n > 100000)<br>
    Other sorting algorithms based on type of data set<br>
+  4. It is used to realize _late-binding_  
+  **Late binding refers to deciding the proper function during runtime instead of compile time**
+  5.  A function can take many types of
+arguments including the **address of another function**. This can be an extremely elegant way to bind a function to a specific algorithm at runtime
+6. For example, let us assume that
+we plan to use a sorting algorithm in one of our functions. At the compile time, we are
+not sure which sorting algorithm to use since we may not know the size of the data set n.
+For example, if n < 100 we may use something like insertion sort, or if n is large, then
+we may decide to use something like quicksort. C provides an interesting way to achieve
+this by allowing the programmer to decide the algorithm at runtime.
+
 
 
 
