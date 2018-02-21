@@ -327,8 +327,8 @@ arguments including the **address of another function**. **This can be an extrem
   we plan to use a sorting algorithm in one of our functions. At the compile time, we are
   not sure which sorting algorithm to use since we may not know the size of the data set n.
   For example, if n < 100 we may use something like insertion sort, or if n is large, then
-  we may decide to use something like quicksort. C provides an interesting way to achieve
-  this by allowing the programmer to decide the algorithm at runtime.
+  we may decide to use something like quicksort. **C provides an interesting way to achieve
+  this by allowing the programmer to decide the algorithm at runtime.**
 
 
 
