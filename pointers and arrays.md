@@ -330,6 +330,9 @@ arguments including the **address of another function**. **This can be an extrem
   we may decide to use something like quicksort. **C provides an interesting way to achieve
   this by allowing the programmer to decide the algorithm at runtime.**
 
+### Generic Functions
+* One of the major benefits of a function pointer is that it can be passed to another function as one of the arguments. This can be quite useful when we try to write generic functions.
+
 
 
 
