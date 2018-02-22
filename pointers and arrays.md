@@ -244,7 +244,7 @@ is an array of characters. In the internal representation, the array is terminat
 
 * We have written `qsort` so it can process any data type, not just character strings. As indicated by the function prototype, `qsort` expects an array of pointers, two integers, and a function with two pointer arguments.
 
-* The generic pointer type `void *` is used for the pointer arguments. Any pointer can be **cast** to `void *` and back again without loss of information, so we can call `qsort` by casting arguments to `void *`. The elaborate cast of the function argument casts the arguments of the comparison function. These will generally have no effect on actual representation, but assure the compiler that all is well.
+* The generic pointer type `void *` is used for the pointer arguments. **Any pointer can be cast to `void *` and back again without loss of information**, so we can call `qsort` by casting arguments to `void *`. The elaborate cast of the function argument casts the arguments of the comparison function. These will generally have no effect on actual representation, but assure the compiler that all is well.
 
   ```C
   /* qsort: sort v[left]...v[right] into increasing order */
