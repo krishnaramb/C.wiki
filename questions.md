@@ -241,7 +241,7 @@ free(B);
 
 **Q11. Write a program that allocates dynamic memory
 required for n integers**
-```
+```c
 #include <stdlib.h>
 int* A = NULL;
 if ((A = malloc(sizeof(int)*n)) != NULL)
@@ -254,3 +254,31 @@ else
     exit( EXIT_FAILURE );
  }
 ```
+**Q12. Which of the following code is incorrect or correct and why?**
+```c
+int* f1(int *p) {
+    *p = 42;
+    return p;
+} // This code is correct;
+char* f2() {
+    char p[] = "Hello";
+    return p;
+} // Incorrect!
+```
+Explanation: An array `p` is created on the stack for the correct size to hold `H,e,l,l,o,` and a null byte i.e. (6) bytes. This array is stored on the stack and is invalid after we return from f2.
+
+```c
+char* f3() {
+    char *p = "Hello";
+    return p;
+} // OK
+```
+Explanation: `p` is a pointer. It holds the address of the **string constant**. The string constant is unchanged and valid even after `f3` returns.
+
+```c
+char* f4() {
+    static char p[] = "Hello";
+    return p;
+} // OK
+```
+Explanation: The array is static meaning it exists for the lifetime of the process (static variables are not on the heap or the stack).
