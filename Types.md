@@ -351,3 +351,15 @@ void expand(char s1[], char s2[])
   }
 }
 ```
+
+###  whats the good thing about `size_t` type in C?
+### Unsigned vs. Siged Types
+* Unsiged inteoer arithmetic is modular:
+  - When unsiged inteoer arithmetic overflows, the prooram
+discards the hioh-order bits of the result.
+  - In effect, unsioned arithmetic that overflows simply “wraps
+around” to a small value.
+* In contrast, sioned inteoer overflow produces undefined
+behavior.
+* **Remember that unsigned integer overflow is modular, but signed
+integer overflow yields undefined behavior.**
