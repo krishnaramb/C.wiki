@@ -352,14 +352,25 @@ void expand(char s1[], char s2[])
 }
 ```
 
-###  whats the good thing about `size_t` type in C?
-### Unsigned vs. Siged Types
-* Unsiged inteoer arithmetic is modular:
-  - When unsiged inteoer arithmetic overflows, the prooram
-discards the hioh-order bits of the result.
-  - In effect, unsioned arithmetic that overflows simply “wraps
+###  what's the good thing about `size_t` type in C?
+### Unsigned vs. Signed Types
+* Unsigned integer arithmetic is modular:
+  - When unsigned integer arithmetic overflows, the program
+discards the high-order bits of the result.
+  - In effect, unsigned arithmetic that overflows simply “wraps
 around” to a small value.
-* In contrast, sioned inteoer overflow produces undefined
+* In contrast, signed integer overflow produces undefined
 behavior.
 * **Remember that unsigned integer overflow is modular, but signed
 integer overflow yields undefined behavior.**
+
+## Sizes of Integer Types
+* Thus, for example, if you’re writing code that has to be portable
+to all processors
+
+###  Exact width Types
+* when you need an integer with a specific precision, you can try using typedefs defined in `<stdint.h>,` such as,
+* `int8_t` --> a signed integer exactly 8 bits wide
+* `uint8_t` --> an unsigned integer exactly 8 bits wide
+* `int16_t` --> a signed integer exactly 16 bits wide
+* ... and so on for 32 and 64
