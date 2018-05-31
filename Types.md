@@ -351,9 +351,83 @@ void expand(char s1[], char s2[])
   }
 }
 ```
+**what's the good thing about `size_t` type in C?**
+  * `size_t` solves the portability problem
+  * Early implementations of the C library stored object sizes in
+objects of type `int` or `unsigned int`, as in:
+```C
+int strlen();
+void *malloc(unsigned int n);
+```
+  * In time, this proved to be a source of portability problems...
+**Consider an example:**
+* Consider a machine with 16-bit integers and 32-bit pointers:
+  - A 16-bit `unsigned int` can represent an object size up to 64K.
+    - A `signed int` can represent only half of that.
+  - A 32-bit pointer can access objects much larger than 64K.
+* Suppose you declare a function such as `malloc` as:
+  ```C
+  void *malloc(unsigned int n);
+  ```
+* Then you limit the size of the largest allocation to only 64K.
+  For greater flexibility, you should declare `malloc` as:
+  ```C
+  void *malloc(unsigned long int n);
+  ```
+* **Now, suppose you need to port your library to a platform with
+16-bit integers and 16-bit pointers**.
+* You want to maintain a single copy of the source code for both
+targets
+  - the original target with 16-bit integers and 32-bit pointers, and
+  - the new target with 16-bit integers and 16-bit pointers.
+* On both targets:
+  - An `unsigned long int` occupies two 16-bit words.
+  - Moving an `unsigned long int` requires two move instructions.
+* This declaration still works on both targets:
+  ```C
+  void *malloc(unsigned long int n);
+  ```
+* However, on the second target, it wastes both speed and space:
+  - The size of the largest allocation cannot exceed 64K.
+  - Thus, the high-order half of the 32-bits will always be zero
+  - The compiler will generate extra machine instructions to
+  create and move those 16-bits of zeroes.
+* **Standard C solved this problem by introducing a typedef called
+`size_t`** :fire:
 
-###  what's the good thing about `size_t` type in C?
-### Unsigned vs. Signed Types
+### `size_t` in C
+* Numerous Standard C headers define `size_t`, including:
+  - `<stddef.h>`
+  - `<stdlib.h>`
+  - `<string.h>`
+* **By definition, `size_t` is the result of the built-in `sizeof` operator**. :sparkling_heart:
+* It’s an **`unsigned integer` type**, possibly long, or even long long.
+* **For any given platform, `size_t` is the smallest unsigned integer capable of representing
+the size of the largest object that the platform can handle.** :sparkling_heart:
+
+### size_t in C++
+* Standard C++ defines `size_t` in various headers, including:
+  - <cstddef>
+  - <cstdlib>
+  - <cstring>
+* In C, `size_t` is a global name.
+* In C++, it’s a member of namespace `std`.
+* Otherwise, `std::size_t` in C++ is the same as `size_t` in C.
+* `size_t` appears as a parameter and/or return type in numerous
+functions, such as:
+```c
+void *malloc(size_t);
+void *memcpy(void *, void const *, size_t);
+size_t strlen(char const *);
+```
+* **Use `size_t` as the type of an object, parameter or return type
+representing an object size in bytes.**
+  ```c
+  int i = strlen("Hello"); // not recommended
+  size_t s = strlen(", world"); // recommended
+  ```
+
+ **Unsigned vs. Signed Types**
 * Unsigned integer arithmetic is modular:
   - When unsigned integer arithmetic overflows, the program
 discards the high-order bits of the result.
