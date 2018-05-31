@@ -355,13 +355,13 @@ void expand(char s1[], char s2[])
   * `size_t` solves the portability problem
   * Early implementations of the C library stored object sizes in
 objects of type `int` or `unsigned int`, as in:
-```C
-int strlen();
-void *malloc(unsigned int n);
-```
+  ```C
+  int strlen();
+  void *malloc(unsigned int n);
+  ```
   * In time, this proved to be a source of portability problems...
 **Consider an example:**
-* Consider a machine with 16-bit integers and 32-bit pointers:
+* **Consider a machine with 16-bit integers and 32-bit pointers:**
   - A 16-bit `unsigned int` can represent an object size up to 64K.
     - A `signed int` can represent only half of that.
   - A 32-bit pointer can access objects much larger than 64K.
@@ -407,19 +407,19 @@ the size of the largest object that the platform can handle.** :sparkling_heart:
 
 ### size_t in C++
 * Standard C++ defines `size_t` in various headers, including:
-  - <cstddef>
-  - <cstdlib>
-  - <cstring>
+  - `<cstddef>`
+  - `<cstdlib>`
+  - `<cstring>`
 * In C, `size_t` is a global name.
 * In C++, it’s a member of namespace `std`.
 * Otherwise, `std::size_t` in C++ is the same as `size_t` in C.
 * `size_t` appears as a parameter and/or return type in numerous
 functions, such as:
-```c
-void *malloc(size_t);
-void *memcpy(void *, void const *, size_t);
-size_t strlen(char const *);
-```
+  ```c
+  void *malloc(size_t);
+  void *memcpy(void *, void const *, size_t);
+  size_t strlen(char const *);
+  ```
 * **Use `size_t` as the type of an object, parameter or return type
 representing an object size in bytes.**
   ```c
