@@ -438,9 +438,7 @@ behavior.
 * **Remember that unsigned integer overflow is modular, but signed
 integer overflow yields undefined behavior.**
 
-## Sizes of Integer Types
-* Thus, for example, if you’re writing code that has to be portable
-to all processors
+
 
 ###  Exact width Types
 * when you need an integer with a specific precision, you can try using typedefs defined in `<stdint.h>,` such as,
@@ -448,3 +446,108 @@ to all processors
 * `uint8_t` --> an unsigned integer exactly 8 bits wide
 * `int16_t` --> a signed integer exactly 16 bits wide
 * ... and so on for 32 and 64
+
+### Counting Up
+* Here’s the common form for a loop in C that visits each element
+in an array:
+  ```c
+  some_type x[N];
+  for (int i = 0; i < N; ++i) {
+  // do something with x[i]
+  }
+  ```
+* In this example, it doesn’t matter whether `i` is `signed` or
+`unsigned`.
+* But sometimes it does…
+```C
+char x[32768];
+for (int i = 0; i < sizeof(x); ++i) { // ?
+// do something with x[i]
+}
+```
+* If `i` is a signed int, then:
+* `i` might be unable to represent `32768`
+* The expression `i < sizeof(x)` is a signed-to-unsigned
+comparison, which might provoke a complaint.
+* You can avoid these problems by declaring `i` as `size_t`:
+  ```c
+  for (size_t i = 0; i < sizeof(x); ++i) { // better
+  ```
+* In C++, using `size_t` is OK here:
+  ```c++
+  vector<char> v;
+  for (size_t i = 0; i < v.size(); ++i) { // OK
+  // do something with v[i]
+  }
+  ```
+  * But this is better:
+  ```c++
+  for (vector<char>::size_type i = 0; i < v.size(); ++i) {
+  // do something with v[i]
+  }
+  ```
+* It’s now widespread C++ practice to use `!= `rather than `>` here:
+```c++
+for (vector<char>::size_type i = 0; i != v.size(); ++i) {
+// do something with v[i]
+}
+```
+* Using `<` doesn’t work with all the different container types.
+* Using `!=` does.
+
+### container<T>::size_type
+* All standard container class templates have a member `size_type`:
+  - It’s an integer type that can represent the size of (the number
+of elements in) a container.
+  - It’s an unsigned type.
+* All standard container class templates also have a member
+function named `size`, declared as:
+  ```c++
+  size_type size() const;
+  ```
+### size_t and size_type
+* `size_type` is to a container what `size_t` is to a built-in array.
+  - They’re unsigned types.
+* The `size` function is to a container what `sizeof` is to a built-in
+array.
+  - They yield unsigned results.
+* Using unsigned types to represent sizes is a common C and C++
+practice.
+* For any C++ container type `C`, use `C::size_typeas` the type of an
+object, parameter or return type representing the number of
+container elements.
+* In C++, you may be tempted to use `auto` here:
+```c++
+vector<char> v;
+for (auto i = 0; i != v.size(); ++i) { // not OK
+// do something with v[i]
+}
+```
+* The auto type-specifier declares `i` to have the type of its
+initializer, `0`.
+* But `0` is a [signed] int, which, as explained earlier, mioht be
+problematic.
+
+### Counting Down
+* If asked to write a loop that iterates from n-1 down to 0, most of
+us would write something like:
+```c
+for (i = n - 1; i >= 0; --i)
+// do something with i
+```
+* Loops in this style don’t work when `i` is `size_t`, or any other
+unsigned integer.
+* The loop runs forever because the condition `i >= 0` is always
+true.
+* Using `!= `produces different erroneous behavior.
+* The Google C++ Style Guide online discourages using unsigned
+integers for loops that count down to zero.
+* But what signed type should you use in this loop?
+  ```c
+  for (i = n - 1; i >= 0; --i)
+  // do something with i
+  ```
+* Google’s ouide doesn’t say.
+* As noted previously, using `int` might not adapt well to different
+target platforms.
+* **The optimal choice might be `ptrdiff_t`**  :sparkling_heart:
