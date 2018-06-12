@@ -242,6 +242,7 @@ not know the size of the destination buffer
   ...
 }
 ```
+
 * C++ Unbounded Copy
   - Inputting more than 11 characters into following the
 C++ program results in an out-of-bounds write:
@@ -254,38 +255,38 @@ C++ program results in an out-of-bounds write:
     }
     ```
 * Simple Solution
-```c
-#include <iostream.h>
-int main() {
-  char buf[12];
-/* The extraction operation can be limited
-    to a specified number of characters if
-    ios_base::width is set to a
-    value > 0 */
-  cin.width(12);
-/*  After a call to the extraction
-operation the value of the
-width field is reset to 0*/
-  cin >> buf;
-  cout << "echo: " << buf << endl;
-}
-```
+  ```c
+  #include <iostream.h>
+  int main() {
+    char buf[12];
+  /* The extraction operation can be limited
+      to a specified number of characters if
+      ios_base::width is set to a
+      value > 0 */
+    cin.width(12);
+  /*  After a call to the extraction
+  operation the value of the
+  width field is reset to 0*/
+    cin >> buf;
+    cout << "echo: " << buf << endl;
+  }
+  ```
 * Null-Termination Errors
   - Another common problem with C-style strings is a
 failure to properly null terminate  
-```c
-int main(int argc, char* argv[]) {
-char a[16];
-char b[16];
-char c[32];
+  ```c
+  int main(int argc, char* argv[]) {
+  char a[16];
+  char b[16];
+  char c[32];
 
 
-/*Neither a[] nor b[] are properly terminated*/
-strncpy(a, "0123456789abcdef", sizeof(a));
-strncpy(b, "0123456789abcdef", sizeof(b));
-strncpy(c, a, sizeof(c));
-}
-```
+  /*Neither a[] nor b[] are properly terminated*/
+  strncpy(a, "0123456789abcdef", sizeof(a));
+  strncpy(b, "0123456789abcdef", sizeof(b));
+  strncpy(c, a, sizeof(c));
+  }
+  ```
 
 * The `strncpy` function
   ```c
