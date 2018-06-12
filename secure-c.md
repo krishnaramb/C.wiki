@@ -211,7 +211,23 @@ const char *cpp;
 - [ ] `cptr2 = cptr1;` //invalid
 
 
+### Integer Security
+* Integers represent a growing and underestimated
+source of vulnerabilities in C and C++ programs.
+* A software vulnerability may result when a program
+evaluates an integer to an unexpected value.
 
+```c
+#example 1:
+int main(int argc, char *argv[]) {
+  unsigned short int total;
+  total=strlen(argv[1])+ //Combined string lengths can exceed capacity of unsigned short int
+          strlen(argv[2])+1;
+  char *buff = (char *)malloc(total);//malloc() allocates a buffer that is too small to hold the arguments resulting in a buffer overflow.
+  strcpy(buff, argv[1]);
+  strcat(buff, argv[2]);
+}
+```
 
 ## References
 1. [https://www.youtube.com/watch?v=tVG8e_Dneag](https://www.youtube.com/watch?v=tVG8e_Dneag)
