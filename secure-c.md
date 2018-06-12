@@ -228,6 +228,40 @@ int main(int argc, char *argv[]) {
   strcat(buff, argv[2]);
 }
 ```
+### Signed and Unsigned Types
+* Integers in C and C++ are either signed or
+unsigned.
+* For each signed type there is an equivalent
+unsigned type.
+* Signed integers are used to represent positive
+and negative values.
+![single link list](images/Integer_range.PNG)
+
+* Integer operations can resolve to unexpected
+values as a result of an
+  - overflows
+  - truncation
+  - sign error
+* **An integer overflow occurs when an integer is
+increased beyond its maximum value or
+decreased beyond its minimum value**.
+* when `1` is added to the largest possible value it will wrap around to the smallest possible values
+* when `1` is subtracted to the smallest possible value, it will wrap around to the largest possible value
+* `INT_MAX +1` gives you `INT_MIN`
+* `INT_MIN -1` gives you `INT_MAX`
+```c
+//Overflow Examples
+int i;
+unsigned int j;
+i = INT_MAX; // 2,147,483,647
+i++;
+printf("i = %d\n", i);//i=-2,147,483,648
+j = UINT_MAX; // 4,294,967,295;
+j++;
+printf("j = %u\n", j);
+i=-2,147,483,648; //j = 0
+```
+
 
 ## References
 1. [https://www.youtube.com/watch?v=tVG8e_Dneag](https://www.youtube.com/watch?v=tVG8e_Dneag)
