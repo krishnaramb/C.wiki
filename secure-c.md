@@ -247,8 +247,9 @@ increased beyond its maximum value or
 decreased beyond its minimum value**.
 * when `1` is added to the largest possible value it will wrap around to the smallest possible values
 * when `1` is subtracted to the smallest possible value, it will wrap around to the largest possible value
-* `INT_MAX +1` gives you `INT_MIN`
+* `INT_MAX +1` gives you `INT_MIN` :revolving_hearts:
 * `INT_MIN -1` gives you `INT_MAX`
+* `UINT_MAX +1` gives you `0`
 
 * Overflow Example
   ```c
@@ -275,15 +276,12 @@ preserved and the high-order bits are lost.**
   c1 = 100;
   c2 = 90;
   cresult = c1 + c2;
-  /* Adding c1 and c2 exceeds the max
-  size of signed char (+127)
-  Truncation occurs when the
-  value is assigned to a type
-  that is too small to represent
-  the resulting value
-  Integers smaller than int
-  are promoted to int or
-  unsigned int before being
+  /* Adding c1 and c2 exceeds the max size of signed char (+127)
+
+  Truncation occurs when the value is assigned to a type that is too small
+  to represent the resulting value
+
+  Integers smaller than int are promoted to int or unsigned int before being
   operated on*/
   ```
   ```c
