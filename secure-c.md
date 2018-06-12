@@ -249,19 +249,65 @@ decreased beyond its minimum value**.
 * when `1` is subtracted to the smallest possible value, it will wrap around to the largest possible value
 * `INT_MAX +1` gives you `INT_MIN`
 * `INT_MIN -1` gives you `INT_MAX`
-```c
-//Overflow Examples
-int i;
-unsigned int j;
-i = INT_MAX; // 2,147,483,647
-i++;
-printf("i = %d\n", i);//i=-2,147,483,648
-j = UINT_MAX; // 4,294,967,295;
-j++;
-printf("j = %u\n", j);
-i=-2,147,483,648; //j = 0
-```
 
+* Overflow Example
+  ```c
+  //Overflow Examples
+  int i;
+  unsigned int j;
+  i = INT_MAX; // 2,147,483,647
+  i++;
+  printf("i = %d\n", i);//i=-2,147,483,648
+  j = UINT_MAX; // 4,294,967,295;
+  j++;
+  printf("j = %u\n", j);//j = 0
+  ```
+* Truncation errors occur when
+  - an integer is converted to a smaller integer
+type
+  - the value of the original integer is outside the
+range of the smaller type
+* **Low-order bits of the original value are
+preserved and the high-order bits are lost.**
+* Truncation Error Example
+  ```c
+  char cresult, c1, c2, c3;
+  c1 = 100;
+  c2 = 90;
+  cresult = c1 + c2;
+  /* Adding c1 and c2 exceeds the max
+  size of signed char (+127)
+  Truncation occurs when the
+  value is assigned to a type
+  that is too small to represent
+  the resulting value
+  Integers smaller than int
+  are promoted to int or
+  unsigned int before being
+  operated on*/
+  ```
+  ```c
+  unsigned short int u = 32768;//USHRT_MAX = 65535
+  short int i;//SHRT_MAX = 32767
+  i = u;
+  printf("i = %d\n", i);//i=-32768
+  u = 65535;
+  i = u;
+  printf("i = %d\n", i);//i = -1
+  ```
+* When an unsigned value is converted to a
+signed value of the same length
+  - bit pattern is preserved
+  - the high-order bit becomes a sign bit
+* Values above the maximum value for the
+signed integer type are converted to negative
+numbers.
+  ```c
+  int i = -3;
+  unsigned short u;
+  u = i;
+  printf("u = %hu\n", u);//u = 65533
+  ```
 
 ## References
 1. [https://www.youtube.com/watch?v=tVG8e_Dneag](https://www.youtube.com/watch?v=tVG8e_Dneag)
