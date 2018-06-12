@@ -201,7 +201,7 @@ const int * const ptr3;//ptr2 is const pointer to const int
 * For the following declaration, state the statement followed are true or false.
 ```C
 char ** cptr1;
-const ** cptr2;
+const const ** cptr2;
 char * cp;
 const char *cpp;
 ```
@@ -221,9 +221,11 @@ evaluates an integer to an unexpected value.
 #example 1:
 int main(int argc, char *argv[]) {
   unsigned short int total;
-  total=strlen(argv[1])+ //Combined string lengths can exceed capacity of unsigned short int
+  total=strlen(argv[1])+ //Combined string lengths can exceed capacity of unsigned
+                         //short int
           strlen(argv[2])+1;
-  char *buff = (char *)malloc(total);//malloc() allocates a buffer that is too small to hold the arguments resulting in a buffer overflow.
+  char *buff = (char *)malloc(total);//malloc() allocates a buffer that is too small to
+                                     //hold the arguments resulting in a buffer overflow.
   strcpy(buff, argv[1]);
   strcat(buff, argv[2]);
 }
