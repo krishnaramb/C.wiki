@@ -210,7 +210,123 @@ const char *cpp;
 - [ ] `cptr1 = cptr2;` // invalid, cptr1 and cptr2 are both the pointer to unqualified types and these unqualified types are not same
 - [ ] `cptr2 = cptr1;` //invalid
 
+### Common String Manipulation Errors
+* Programming with C-style strings, in C or C++,
+is error prone.
+  - Common errors include
+  - Unbounded string copies
+  - Null-termination errors
+  - Truncation
+  - Improper data sanitization
+* Unbounded String Copies
+  - Occur when data is copied from a unbounded
+source to a fixed length character array
+  ```c
+    void main(void) {
+      char Password[80];
+      puts("Enter 8 character password:");
+      gets(Password);
+    ...
+    }
+```
+* Copying and Concatenation
+* It is easy to make errors when copying and
+concatenating strings because standard functions do
+not know the size of the destination buffer
+```c
+  int main(int argc, char *argv[]) {
+  char name[2048];
+  strcpy(name, argv[1]);
+  strcat(name, " = ");
+  strcat(name, argv[2]);
+  ...
+}
+```
+* C++ Unbounded Copy
+  - Inputting more than 11 characters into following the
+C++ program results in an out-of-bounds write:
+    ```c
+    #include <iostream.h>
+    int main() {
+      char buf[12];
+      cin >> buf;
+      cout << "echo: " << buf << endl;
+    }
+    ```
+* Simple Solution
+```c
+#include <iostream.h>
+int main() {
+  char buf[12];
+/* The extraction operation can be limited
+    to a specified number of characters if
+    ios_base::width is set to a
+    value > 0 */
+  cin.width(12);
+/*  After a call to the extraction
+operation the value of the
+width field is reset to 0*/
+  cin >> buf;
+  cout << "echo: " << buf << endl;
+}
+```
+* Null-Termination Errors
+  - Another common problem with C-style strings is a
+failure to properly null terminate  
+```c
+int main(int argc, char* argv[]) {
+char a[16];
+char b[16];
+char c[32];
 
+
+/*Neither a[] nor b[] are properly terminated*/
+strncpy(a, "0123456789abcdef", sizeof(a));
+strncpy(b, "0123456789abcdef", sizeof(b));
+strncpy(c, a, sizeof(c));
+}
+```
+
+* The `strncpy` function
+  ```c
+  char *strncpy(char * restrict s1,
+  const char * restrict s2,
+  size_t n);
+  ```
+* `strncpy` copies not more than `n` characters (characters that
+follow a null character are not copied) from the array
+pointed to by `s2` to the array pointed to by `s1`)
+* **Thus, if there is no `null` character in the first `n` characters of the
+array pointed to by `s2`, the result will not be null-terminated.** :revolving_hearts:
+
+* String Truncation
+- Functions that restrict the number of bytes are
+often recommended to mitigate against buffer
+overflow vulnerabilities
+  - strncpy() instead of strcpy()
+  - fgets() instead of gets()
+  - snprintf() instead of sprintf()
+* Strings that exceed the specified limits are
+truncated
+* Truncation results in a loss of data, and in some
+cases, to software vulnerabilities
+
+* Write Outside Array Bounds
+```c
+/*Because C-style strings are character arrays, it is possible to perform an
+insecure string operation without invoking a function*/
+int main(int argc, char *argv[]) {
+  int i = 0;
+  char buff[128];
+  char *arg1 = argv[1];
+  while (arg1[i] != '\0' ) {
+  buff[i] = arg1[i];
+  i++;
+  }
+  buff[i] = '\0';
+  printf("buff = %s\n", buff);
+}
+```
 ### Integer Security
 * Integers represent a growing and underestimated
 source of vulnerabilities in C and C++ programs.
