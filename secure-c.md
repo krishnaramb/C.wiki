@@ -228,7 +228,7 @@ source to a fixed length character array
       gets(Password);
     ...
     }
-```
+  ```
 * Copying and Concatenation
 * It is easy to make errors when copying and
 concatenating strings because standard functions do
