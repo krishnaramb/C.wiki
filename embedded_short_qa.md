@@ -278,40 +278,40 @@ void main()
   base destructor
   ```
   -
-  ```
-  base constructor
-  derived1 constructor
-  derived2 constructor
-  derived1::print_something()
-  derived1::print_something()
-  derived2::print_something()
-  derived2 destructor
-  derived1 destructor
-  base destructor
-  ```
+    ```
+    base constructor
+    derived1 constructor
+    derived2 constructor
+    derived1::print_something()
+    derived1::print_something()
+    derived2::print_something()
+    derived2 destructor
+    derived1 destructor
+    base destructor
+    ```
   -
-  ```
-  derived2 constructor
-  derived1 constructor
-  base constructor
-  derived1::print_something()
-  derived1::print_something()
-  derived2::print_something()
-  base destructor
-  derived1 destructor
-  derived2 destructor
-  ```
+    ```
+    derived2 constructor
+    derived1 constructor
+    base constructor
+    derived1::print_something()
+    derived1::print_something()
+    derived2::print_something()
+    base destructor
+    derived1 destructor
+    derived2 destructor
+    ```
   -
-  ```
-  derived2 constructor
-  derived1 constructor
-  base constructor
-  derived1::print_something()
-  derived2::print_something()
-  base destructor
-  derived1 destructor
-  derived2 destructor
-  ```
+    ```
+    derived2 constructor
+    derived1 constructor
+    base constructor
+    derived1::print_something()
+    derived2::print_something()
+    base destructor
+    derived1 destructor
+    derived2 destructor
+    ```
   - ANS(A)
 ### Introduction to the volatile keyword
 * volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby
