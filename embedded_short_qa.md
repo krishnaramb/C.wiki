@@ -42,62 +42,62 @@ int main()
 }
 ```
 ### Multiple choice Questions:
-* Which of the following is the most portable way to declare a C preprocessor constant for the number of seconds in a (non-leap) calendar year?
+* **Which of the following is the most portable way to declare a C preprocessor constant for the number of seconds in a (non-leap) calendar year?**
   - #define SECONDS_PER_YEAR 60 * 60 * 24 * 365
   - #define SECONDS_PER_YEAR 60 * 60 * 24 * 365;
   - #define SECONDS_PER_YEAR (60 * 60 * 24 * 365UL)
   - #define SECONDS_PER_YEAR (60 * 60 * 24 * 365)
   - ANS(C)
-* Which of the following is the most flexible way to declare a C preprocessor macro that takes two arguments and returns the smaller of their two values?
+* **Which of the following is the most flexible way to declare a C preprocessor macro that takes two arguments and returns the smaller of their two values?**
   - #define MIN(A, B) ((A) < (B) ? (A) : (B))
   - #define MIN(A, B) { if (A < B) A; else B; }
   - #define MIN(A, B) ((A < B) ? A : B)
   - #define MIN(A, B) A < B ? A : B;
   - ANS(A)
-* Which of the following constructs can be used to create a portable infinite loop in C?
+* **Which of the following constructs can be used to create a portable infinite loop in C?**
   - while (1) { ... }
   - for (;;) { ... }
   - loop: ... goto loop;
   - All of the above
   - ANS(D)
-* Which of the following statements accurately describes a use of C's static keyword?
+* **Which of the following statements accurately describes a use of C's static keyword?** :revolving_hearts:
   - A variable declared static within the body of a function maintains its value between function invocations
   - A variable declared static outside the body of a function can only be accessed by functions within the same module.
   - Both of the above are accurate
   - Neither of the above are accurate; static is used for function declarations
   - ANS(C)
-* Which of the following statements accurately describes the meaning of the declaration `int * const x;`?
+* **Which of the following statements accurately describes the meaning of the declaration `int * const x;`**?
   - x is a constant pointer to an integer
   - x is a pointer to a constant integer
   - x is a constant integer value
   - None of the above; it's an invalid C declaration
   - ANS(A)
-* Which of the following items should generally be declared using C's volatile keyword?
+* **Which of the following items should generally be declared using C's volatile keyword?** :revolving_hearts:
   - A memory-mapped peripheral status register
   - A global variable used within an interrupt service routine
   - A global variable used by multiple tasks in a multi-threaded application
   - All of the above
   - ANS(D)
-* Which of the following code snippets can be used to reset the least-significant bit of x?
+* **Which of the following code snippets can be used to reset the least-significant bit of x?**
   - x & 0x01;
   - x & ~0x01;
   - x | ~0x01;
   - x &= ~0x01;
   - ANS(D)
-* Which of the following is a correct way to write the value 0xAA55 to physical memory address 0x67A9?
+* **Which of the following is a correct way to write the value `0xAA55` to physical memory address `0x67A9`?**
   - `uint16_t * p = (uint16_t *) 0x67A9; p = 0xAA55;`
   - `uint16_t * p = (uint16_t *) 0xAA55; p = 0x67A9;`
   - `*(uint16_t * const) (0x67A9) = 0xAA55;`
   - `*(uint16_t * const) (0xAA55) = 0x67A9;`
   - ANS(C)
-* Which of the following constructs can be used to create a portable infinite loop in C?
+* **Which of the following constructs can be used to create a portable infinite loop in C?**
   - while (1) { ... }
   - for (;;) { ... }
   - loop: ... goto loop;
   - All of the above
   - ANS(D)
 
-* What will happen in the following code after the function foo() returns?
+* **What will happen in the following code after the function foo() returns?**
   ```c++
   class base
   {
@@ -131,7 +131,7 @@ int main()
   - Nothing. This will not compile.
   - The behavior is undefined.
   - ANS(D)
-* In the following class, will the value of x be changed?
+* **In the following class, will the value of x be changed?**
   ```C++
   class special
   {
