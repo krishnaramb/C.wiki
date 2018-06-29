@@ -41,7 +41,7 @@ int main()
    return 0;
 }
 ```
-### Multiple choice Questions:
+### Multiple choice Questions:[source](https://barrgroup.com)
 * **Which of the following is the most portable way to declare a C preprocessor constant for the number of seconds in a (non-leap) calendar year?**
   - #define SECONDS_PER_YEAR 60 * 60 * 24 * 365
   - #define SECONDS_PER_YEAR 60 * 60 * 24 * 365;
@@ -151,6 +151,168 @@ int main()
   - No. The value will stay the same, but the code will compile.
   - It doesn't matter because this is a stupid question and nobody would ever do this
   - ANS(B)
+* What is considered the proper way to catch an exception?
+  - Catch by pointer:
+  ```c++
+  catch(my_exception *e)
+  {
+      // Handle exception.
+  }
+  ```
+  - Catch by value:
+  ```c++
+  catch(my_exception e)
+  {
+      // Handle exception.
+  }
+  ```
+
+  - Catch by reference:
+  ```c++
+  catch(my_exception &e)
+  {
+    // Handle exception.
+  }
+  ```
+  - These are all equally conventional/common ways to catch an exception
+  - ANS(B)
+
+* Which of the numbered items in main() is guaranteed to NOT result in dynamic memory allocation at runtime AFTER entering main?
+  ```c++
+  #include <iostream>
+  #include <vector>
+
+  using namespace std;
+
+  static vector<int> global_vector(100);
+
+  int main(int argc, char *argv[])
+  {
+      string my_string = "Barr Group was here.";  // 1
+      vector <int> local_vector;
+      local_vector.push_back(1);               // 2
+      global_vector[0] = 1;                    // 3
+  }
+  ```
+  - 1 only
+  - 2 only
+  - 3 only
+  - None. All items will most likely do dynamic memory allocation after entering main().
+  - ANS(C)
+* What will the following code print?
+```c++
+class base
+{
+    public:
+        base()
+        {
+            cout << "base constructor" << endl;
+        }
+
+        virtual ~base()
+        {
+            cout << "base destructor" << endl;
+        }
+
+        virtual void print_something() const
+        {
+            cout << "base::print_something()" << endl;
+        }
+};
+
+class derived1 : public base
+{
+    public:
+        derived1()
+        {
+            cout << "derived1 constructor" << endl;
+        }
+
+        virtual ~derived1()
+        {
+            cout << "derived1 destructor" << endl;
+        }
+
+        virtual void print_something() const
+        {
+            cout << "derived1::print_something()" << endl;
+        }
+};
+
+class derived2 : public derived1
+{
+    public:
+        derived2()
+        {
+            cout << "derived2 constructor" << endl;
+        }
+
+        virtual ~derived2()
+        {
+            cout << "derived2 destructor" << endl;
+        }
+
+        virtual void print_something() const
+        {
+            derived1::print_something();
+            cout << "derived2::print_something()" << endl;
+        }
+};
+
+void main()
+{
+    derived2 my_derived2;
+    my_derived2.print_something();
+}
+
+```
+*
+  ```
+  base constructor
+  derived1 constructor
+  derived2 constructor
+  derived1::print_something()
+  derived2::print_something()
+  derived2 destructor
+  derived1 destructor
+  base destructor
+  ```
+
+  ```
+  base constructor
+  derived1 constructor
+  derived2 constructor
+  derived1::print_something()
+  derived1::print_something()
+  derived2::print_something()
+  derived2 destructor
+  derived1 destructor
+  base destructor
+  ```
+
+  ```
+  derived2 constructor
+  derived1 constructor
+  base constructor
+  derived1::print_something()
+  derived1::print_something()
+  derived2::print_something()
+  base destructor
+  derived1 destructor
+  derived2 destructor
+  ```
+
+  ```
+  derived2 constructor
+  derived1 constructor
+  base constructor
+  derived1::print_something()
+  derived2::print_something()
+  base destructor
+  derived1 destructor
+  derived2 destructor
+  ```
+  ANS(A)
 ### Introduction to the volatile keyword
 * volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby
 * A variable should be declared volatile whenever its value could change unexpectedly. In practice, only three types of variables could change:
