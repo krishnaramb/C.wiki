@@ -277,7 +277,7 @@ void main()
   derived1 destructor
   base destructor
   ```
-
+  -
   ```
   base constructor
   derived1 constructor
@@ -289,7 +289,7 @@ void main()
   derived1 destructor
   base destructor
   ```
-
+  -
   ```
   derived2 constructor
   derived1 constructor
@@ -301,7 +301,7 @@ void main()
   derived1 destructor
   derived2 destructor
   ```
-
+  -
   ```
   derived2 constructor
   derived1 constructor
@@ -312,7 +312,7 @@ void main()
   derived1 destructor
   derived2 destructor
   ```
-  ANS(A)
+  - ANS(A)
 ### Introduction to the volatile keyword
 * volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby
 * A variable should be declared volatile whenever its value could change unexpectedly. In practice, only three types of variables could change:
