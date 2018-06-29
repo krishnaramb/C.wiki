@@ -151,7 +151,7 @@ int main()
   - No. The value will stay the same, but the code will compile.
   - It doesn't matter because this is a stupid question and nobody would ever do this
   - ANS(B)
-* What is considered the proper way to catch an exception?
+* **What is considered the proper way to catch an exception?**
   - Catch by pointer:
   ```c++
   catch(my_exception *e)
@@ -177,7 +177,7 @@ int main()
   - These are all equally conventional/common ways to catch an exception
   - ANS(B)
 
-* Which of the numbered items in main() is guaranteed to NOT result in dynamic memory allocation at runtime AFTER entering main?
+* **Which of the numbered items in main() is guaranteed to NOT result in dynamic memory allocation at runtime AFTER entering main?**
   ```c++
   #include <iostream>
   #include <vector>
@@ -199,7 +199,7 @@ int main()
   - 3 only
   - None. All items will most likely do dynamic memory allocation after entering main().
   - ANS(C)
-* What will the following code print?
+* **What will the following code print?**
 ```c++
 class base
 {
@@ -266,17 +266,17 @@ void main()
 }
 
 ```
-*
-  ```
-  base constructor
-  derived1 constructor
-  derived2 constructor
-  derived1::print_something()
-  derived2::print_something()
-  derived2 destructor
-  derived1 destructor
-  base destructor
-  ```
+  -
+    ```
+    base constructor
+    derived1 constructor
+    derived2 constructor
+    derived1::print_something()
+    derived2::print_something()
+    derived2 destructor
+    derived1 destructor
+    base destructor
+    ```
   -
     ```
     base constructor
@@ -313,6 +313,101 @@ void main()
     derived2 destructor
     ```
   - ANS(A)
+
+* **What needs to be done to make this code segment run properly?**
+  ```c++
+  #include <iostream>
+  #include <string.h>
+
+  using namespace std;
+
+  class copy_class
+  {
+      private:
+          char *p_string;
+
+      public:
+          copy_class() : p_string(0) {}
+          copy_class(const copy_class &rhs) { set_string(rhs.p_string); }
+
+          ~copy_class() { delete [] p_string; }
+
+          size_t set_string(const char *const copy_string)
+          {
+              size_t ret_len = strlen(copy_string);
+
+              if(copy_string && ret_len > 0)
+              {
+                  size_t len = ret_len + 1;
+                  p_string = new char[len];
+                  strncpy(p_string, copy_string, len);
+              }
+              return ret_len;
+          }
+
+          const char *const get_string() const
+          {
+              return p_string;
+          }
+
+  };
+
+  copy_class b;
+
+  void test_copy()
+  {
+      copy_class a;
+      a.set_string("Barr Group was here.");
+      b = a;
+  }
+
+  int main(int argc, char *argv[])
+  {
+      test_copy();
+      cout << b.get_string() << endl;
+  }
+  ```
+  - Nothing. "Barr Group was here." will print just fine and there are no problems with this code (other than using a global variable).
+  - Add a copy constructor.
+  - Add a copy assignment operator (i.e., overload operator=).
+  - Add a default constructor.
+  - ANS(C)
+
+* **Which of the following is a valid/proper memory allocation/deallocation pair?**
+  - `char *a = new char[20]; delete a;`
+  - `char a = new char[20]; delete a;`
+  - `char *a = new char(20); delete [] a;`
+  - `char *a = new char(20); delete a;`
+  - ANS(D)
+* **What is the correct way to cast p at the placeholder "???" in the following code?**
+  ```c++
+  #include <iostream>
+
+  using namespace std;
+
+  uint16_t hash(void *p)
+  {
+      uint32_t val = ???;
+      return (uint16_t)(val ^ (val >> 16));
+  }
+
+  int main(int argc, char *argv[])
+  {
+      uint32_t a[20];
+
+      for(uint32_t i = 0; i < 20; ++i)
+      {
+          a[i] = i;
+          cout << hash(a + i) << endl;
+      }
+  }
+  ```
+  - static_cast<uint32_t>(p)
+  - dynamic_cast<uint32_t>(p)
+  - reinterpret_cast<uint32_t>(p)
+  - const_cast<uint32_t>(p)
+  - ANS(C)
+
 ### Introduction to the volatile keyword
 * volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby
 * A variable should be declared volatile whenever its value could change unexpectedly. In practice, only three types of variables could change:
