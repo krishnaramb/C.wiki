@@ -1,3 +1,11 @@
+### Contents
+[What is Little/Big Endian](#what-is-littlebig-endian)
+[Multiple choice Questions](#multiple-choice-questionssource)
+[Introduction to the volatile keyword](#introduction-to-the-volatile-keyword)
+
+
+
+
 ### What is Little/Big Endian?
 * Endianness refers to which bytes are most significant in a **multi-byte data type** :punch:
 *  In a big endian machine, the leftmost byte (the one with the lower address) is the most significant
@@ -43,22 +51,22 @@ int main()
 ```
 ### Multiple choice Questions:[source](https://barrgroup.com)
 * **Which of the following is the most portable way to declare a C preprocessor constant for the number of seconds in a (non-leap) calendar year?**
-  - #define SECONDS_PER_YEAR 60 * 60 * 24 * 365
-  - #define SECONDS_PER_YEAR 60 * 60 * 24 * 365;
-  - #define SECONDS_PER_YEAR (60 * 60 * 24 * 365UL)
-  - #define SECONDS_PER_YEAR (60 * 60 * 24 * 365)
+  - `#define SECONDS_PER_YEAR 60 * 60 * 24 * 365`
+  - `#define SECONDS_PER_YEAR 60 * 60 * 24 * 365;`
+  - `#define SECONDS_PER_YEAR (60 * 60 * 24 * 365UL)`
+  - `#define SECONDS_PER_YEAR (60 * 60 * 24 * 365)`
   - ANS(C)
 * **Which of the following is the most flexible way to declare a C preprocessor macro that takes two arguments and returns the smaller of their two values?**
-  - #define MIN(A, B) ((A) < (B) ? (A) : (B))
-  - #define MIN(A, B) { if (A < B) A; else B; }
-  - #define MIN(A, B) ((A < B) ? A : B)
-  - #define MIN(A, B) A < B ? A : B;
+  - `#define MIN(A, B) ((A) < (B) ? (A) : (B))`
+  - `#define MIN(A, B) { if (A < B) A; else B; }`
+  - `#define MIN(A, B) ((A < B) ? A : B)`
+  - `#define MIN(A, B) A < B ? A : B;`
   - ANS(A)
 * **Which of the following constructs can be used to create a portable infinite loop in C?**
-  - while (1) { ... }
-  - for (;;) { ... }
-  - loop: ... goto loop;
-  - All of the above
+  - `while (1) { ... }`
+  - `for (;;) { ... }`
+  - `loop: ... goto loop;`
+  - `All of the above`
   - ANS(D)
 * **Which of the following statements accurately describes a use of C's static keyword?** :revolving_hearts:
   - A variable declared static within the body of a function maintains its value between function invocations
@@ -79,10 +87,10 @@ int main()
   - All of the above
   - ANS(D)
 * **Which of the following code snippets can be used to reset the least-significant bit of x?**
-  - x & 0x01;
-  - x & ~0x01;
-  - x | ~0x01;
-  - x &= ~0x01;
+  - `x & 0x01;`
+  - `x & ~0x01;`
+  - `x | ~0x01;`
+  - `x &= ~0x01;`
   - ANS(D)
 * **Which of the following is a correct way to write the value `0xAA55` to physical memory address `0x67A9`?**
   - `uint16_t * p = (uint16_t *) 0x67A9; p = 0xAA55;`
@@ -90,12 +98,7 @@ int main()
   - `*(uint16_t * const) (0x67A9) = 0xAA55;`
   - `*(uint16_t * const) (0xAA55) = 0x67A9;`
   - ANS(C)
-* **Which of the following constructs can be used to create a portable infinite loop in C?**
-  - while (1) { ... }
-  - for (;;) { ... }
-  - loop: ... goto loop;
-  - All of the above
-  - ANS(D)
+
 
 * **What will happen in the following code after the function foo() returns?**
   ```c++
@@ -402,11 +405,11 @@ void main()
       }
   }
   ```
-  - static_cast<uint32_t>(p)
-  - dynamic_cast<uint32_t>(p)
-  - reinterpret_cast<uint32_t>(p)
-  - const_cast<uint32_t>(p)
-  - ANS(C)
+  - `static_cast<uint32_t>(p)`
+  - `dynamic_cast<uint32_t>(p)`
+  - `reinterpret_cast<uint32_t>(p)`
+  - `const_cast<uint32_t>(p)`
+  - `ANS(C)`
 
 ### Introduction to the volatile keyword
 * volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby
