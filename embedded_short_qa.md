@@ -8,8 +8,8 @@
 
 ### What is Little/Big Endian?
 * Endianness refers to which bytes are most significant in a **multi-byte data type** :punch:
-*  In a big endian machine, the leftmost byte (the one with the lower address) is the most significant
-*  In a little­ endian machine, the righmost byte is the most significant
+*  In a big endian machine, the leftmost byte (the one with the lower address) is the most significant (**big-end first**) :punch: :fire: :sparkling_heart:
+*  In a little­ endian machine, the rightmost byte is the most significant (**little-end first**):heartpulse:
 * For example the 32 bit hexadecimal number `16#ABCDEF42#` will on a big-endian machine be stored in 4 consecutive bytes in the following order: `AB CD EF 42`.
 * The same 32 bit number would on a little-endian machine be saved in the following byte order: `42 EF CD AB`
 * Examples of little-endian machines are the Intel x86. Examples of big-endian machines are: Motorola 68k and the PowerPC
