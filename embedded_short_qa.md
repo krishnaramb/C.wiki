@@ -15,18 +15,18 @@
 * Examples of little-endian machines are the Intel x86. Examples of big-endian machines are: Motorola 68k and the PowerPC
 * More insight on this can be found [here](https://betterexplained.com/articles/understanding-big-and-little-endian-byte-order/)
 * Pointers are a key part of programming, especially the C programming language. A pointer is a number that references a memory location. It is up to us (the programmer) to interpret the data at that location
-* In C, when you cast a pointer to certain type (such as a `char *` or `int *`), it tells the computer how to interpret the data at that location.
+* **In C, when you cast a pointer to certain type (such as a `char *` or `int *`), it tells the computer how to interpret the data at that location.**:revolving_hearts:
 
 ```c
 void *p = 0; // p is a pointer to an unknown data type
              // p is a NULL pointer -- do not dereference
 char *c;     // c is a pointer to a char, usually a single byte
 ```
-* Note that we can't get the data from p because we don't know its type. p could be pointing at a single number, a letter, the start of a string, your horoscope, an image -- we just don't know how many bytes to read, or how to interpret what's there.
+* **Note that we can't get the data from `p` because we don't know its type.** `p` could be pointing at a single number, a letter, the start of a string, your horoscope, an image -- **we just don't know how many bytes to read, or how to interpret what's there.** :fire::punch:
 
 * Now, suppose we write `c = (char *)p;`
-* Ah -- now this statement tells the computer to point to the same place as `p`, and interpret the data as a single character (`char` is typically a single byte, use `uint8_t` if not true on your machine). In this case, c would point to memory location 0, or byte W.
-* if we have a pointer to a single byte (`char *`, a single byte), we can walk through memory, reading off a byte at a time. We can examine any memory location and the endian-ness of a computer won't matter -- every computer will give back the same information.
+* Ah -- now this statement tells the computer to point to the same place as `p`, and interpret the data as a single character (`char` is typically a single byte, use `uint8_t` if not true on your machine). In this case, `c` would point to memory location 0, or byte W.
+* **if we have a pointer to a single byte (`char *`, a single byte), we can walk through memory, reading off a byte at a time.** ::kiss::hibiscus::four_leaf_clover: We can examine any memory location and the endian-ness of a computer won't matter -- every computer will give back the same information.
 * Problems happen when computers try to read multiple bytes. Some data types contain multiple bytes, like long integers or floating-point numbers. A single byte has only 256 values, so can store 0 - 255.
 * **Now problems start - when you read multi-byte data, where does the biggest byte appear?**
 * Big endian machine: Stores **data big-end first**. When looking at multiple bytes, the first byte (lowest address) is the biggest.
