@@ -412,9 +412,10 @@ void main()
   - `ANS(C)`
 
 ### Introduction to the volatile keyword
-* volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby
-* A variable should be declared volatile whenever its value could change unexpectedly. In practice, only three types of variables could change:
-  - Memory-mapped peripheral registers
-  - Global variables modified by an interrupt service routine
-  - Global variables within a multi-threaded application
+* **volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby**
+* **A variable should be declared volatile whenever its value could change unexpectedly.** :cupid::revolving_hearts::heartpulse:
+* In practice, only three types of variables could change:
+  - _**Memory-mapped peripheral registers**_
+  - _**Global variables modified by an interrupt service routine**_
+  - _**Global variables within a multi-threaded application**_
 * more about volatile is [HERE](https://www.embedded.com/electronics-blogs/beginner-s-corner/4023801/Introduction-to-the-Volatile-Keyword)
