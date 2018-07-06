@@ -413,8 +413,8 @@ void main()
 
 ### Introduction to the volatile keyword
 * **volatile is a qualifier that is applied to a variable when it is declared. It tells the compiler that the value of the variable may change at any time-without any action being taken by the code the compiler finds nearby**
-* **A variable should be declared volatile whenever its value could change unexpectedly.** :cupid::revolving_hearts::heartpulse:
-* In practice, only three types of variables could change:
+* **A variable should be declared volatile whenever its value could change unexpectedly.** :cupid::revolving_hearts:
+* In practice, only three types of variables could change::heartpulse:
   - _**Memory-mapped peripheral registers**_
   - _**Global variables modified by an interrupt service routine**_
   - _**Global variables within a multi-threaded application**_
