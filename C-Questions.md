@@ -35,7 +35,7 @@ unsigned leading_zero_counting(int x)
  return total_bits- count;
 }
 ```
-### sub
+### SSG Interview
 1. How the UE comes from idle to connected mode? when will bearer will setup? When will security check happens?
 2. At what layer will the security happens? Does it happens at each layer?
 3. What is IPSEC and at what layer it resides?
@@ -48,9 +48,8 @@ unsigned leading_zero_counting(int x)
 // what happens if we have
    X[i] = X[i+4] +Y[i]; // the window will be four and we need to save those value in the temp locations
 ```
-6. Suppose you have 100 instructions and the pipeline is like bellow
-|---|---|---|--|
-|F|D|R|E|W|
+6. Suppose you have 100 instructions and the pipeline is like bellow  
+|F|D|R|E|W|  
  How many machine cycles will be needed to complete those instructions?
  7. Suppose and array and 1s and 0s in it. How will you sort it so that all zores will be a the at the left and ones will at the right. Use inplace sorting.
  8. Reserve link list from the middle of a singly link list. Return two headers.
