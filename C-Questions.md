@@ -51,6 +51,6 @@ unsigned leading_zero_counting(int x)
 6. Suppose you have 100 instructions and the pipeline is like bellow  
 |F|D|R|E|W|  
  How many machine cycles will be needed to complete those instructions?
- 7. Suppose and array and 1s and 0s in it. How will you sort it so that all zores will be a the at the left and ones will at the right. Use inplace sorting.
+ 7. Suppose an array has 1s and 0s in it. How will you sort it so that all zores will be a the at the left and ones will be at the right. How can you use inplace sorting here?
  8. Reserve link list from the middle of a singly link list. Return two headers.
 [https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/](https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/)
