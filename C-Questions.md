@@ -16,6 +16,8 @@
 15. what are the security vulnerability when you make use of strcpy function from string.h?
 16. A program was given where a pointer is declared and passed to a function. The function's return type is void. It will do sth to the ptr passed. Does this result reflects on the main program? Fix the program if not with keeping void return type.
 
+
+
 ### Hints:
 1. <001100101> ==> there are two leading zeros here.
 
@@ -33,5 +35,22 @@ unsigned leading_zero_counting(int x)
  return total_bits- count;
 }
 ```
-
+### subrato
+1. How the UE comes from idle to connected mode? when will bearer will setup? When will security check happens?
+2. At what layer will the security happens? Does it happens at each layer?
+3. What is IPSEC and at what layer it resides?
+4. Suppose a UE is camped to one network. So it will have some TMSI and network will communicate with it using this TMSI. Now suppose a fake network finds the IMSI and send a paging message? what will UE do with this page?
+5. If you have two core (two CPU), how will you execute the following program to increase the speed?
+```c
+ for (int i = 0; i < 1000; ++i)
+   X[i] = X[i+1] +Y[i]; // X and Y are the arrays
+//Hint , split the loops and execute each loop in two CPU. Now the problem is the shared data ( window is 1). Store it in some temp allocation
+// what happens if we have
+   X[i] = X[i+4] +Y[i]; // the window will be four and we need to save those value in the temp locations
+```
+6. Suppose you have 100 instructions and the pipeline is like bellow
+|F|D|R|E|W|
+ How many machine cycles will be needed to complete those instructions?
+ 7. Suppose and array and 1s and 0s in it. How will you sort it so that all zores will be a the at the left and ones will at the right. Use inplace sorting.
+ 8. Reserve link list from the middle of a singly link list. Return two headers.
 [https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/](https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/)

@@ -419,3 +419,10 @@ void main()
   - _**Global variables modified by an interrupt service routine**_
   - _**Global variables within a multi-threaded application**_
 * more about volatile is [HERE](https://www.embedded.com/electronics-blogs/beginner-s-corner/4023801/Introduction-to-the-Volatile-Keyword)
+
+### Interrupts
+* An interrupt is a signal that requests the processor to temporarily suspend program
+execution, in order to execute an interrupt routine.
+* Advantages:
+  - A very **short response time** to solicitations is achievable.
+  - **Urgent operations** can be programmed **independently** from the main code.
