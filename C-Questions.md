@@ -54,17 +54,18 @@ unsigned leading_zero_counting(int x)
  7. Suppose an array has 1s and 0s in it. How will you sort it so that all zores will be a the at the left and ones will be at the right. How can you use inplace sorting here?
  8. Reserve link list from the middle of a singly link list. Return two headers.
 
-### SSG Inter
+### SSG Interview- II
 1. Tell me about your background- I mean about your educations?
-2. Tell me about your nature of work in Qualcomm.
+2. Tell me about your nature of work in your group.
 3. what projects are you involved in?
-4. What is LAF an how does it work? Who are the clients of it?
-5. Which language are you comfortable with?
+4. What is LAF and how does it work? Who are the clients of it?
+5. Which programming language are you comfortable with?
 6. Tell me about the projects that you are unsuccessful and how did you make it success later?
 7. Why do you want to change the group?
 8. What is the motivation to join this group?
 9. If you want to go and work on your previous project again want it to make better, which project do you want to choose and why?
-9. How many numbers of `1s` are there in `int x = 24`? what is the worst and best running time average? Write a program for it?
-8. If you are given  a binary tree with which has distinct values (it is not balanced BST) and a node, and value. Write a program to find the node with that value in that tree an replace that node with the given node? Discuss about the time and space complexity of the method you choose?
+9. How many numbers of `1s` are there in `int x = 24`? what is the worst and best running time average? Write a program for it.
+8. Suppose you are given  a binary tree with distinct values (it is not balanced BST),a node(other than that of tree), and a value. Write a program to find the node with that value in that tree and replace that node with the given node? Discuss about the time and space complexity of the method you choose.
+9. Do you know how to program in android?
 9. Do you have any questions for me?
 [https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/](https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/)
