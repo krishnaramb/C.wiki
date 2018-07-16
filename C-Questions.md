@@ -67,5 +67,5 @@ unsigned leading_zero_counting(int x)
 9. How many numbers of `1s` are there in `int x = 24`? what is the worst and best running time average? Write a program for it.
 8. Suppose you are given  a binary tree with distinct values (it is not balanced BST),a node(other than that of tree), and a value. Write a program to find the node with that value in that tree and replace that node with the given node? Discuss about the time and space complexity of the method you choose.
 9. Do you know how to program in android?
-9. Do you have any questions for me?
+9. Do you have any questions for me?  
 [https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/](https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/)
