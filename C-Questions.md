@@ -75,7 +75,7 @@ unsigned leading_zero_counting(int x)
 3. Suppose for accessing database, mutex variable is used and error comes out to be member variables comes constant error. How to resolve it?
     - By using immutable
 4. what is vector and map?
-5. What is the difference between regular destructor and vertual destructor?
+5. What is the difference between regular destructor and virtual destructor?
 6. What is the software design technique that you have used when you made the EARFCN calculator?
 7. What is access stratum security?
 8. How does the UE knows the SIBs are being changed?
