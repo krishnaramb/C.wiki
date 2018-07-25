@@ -67,5 +67,20 @@ unsigned leading_zero_counting(int x)
 9. How many numbers of `1s` are there in `int x = 24`? what is the worst and best running time average? Write a program for it.
 8. Suppose you are given  a binary tree with distinct values (it is not balanced BST),a node(other than that of tree), and a value. Write a program to find the node with that value in that tree and replace that node with the given node? Discuss about the time and space complexity of the method you choose.
 9. Do you know how to program in android?
-9. Do you have any questions for me?  
+10. Do you have any questions for me?  
+
+### LTE Software Engineer
+1. Explain software design pattern. What is singleton?
+2. What is constant function?
+3. Suppose for accessing database, mutex variable is used and error comes out to be member variables comes constant error. How to resolve it?
+    - By using immutable
+4. what is vector and map?
+5. What is the difference between regular destructor and vertual destructor?
+6. What is the software design technique that you have used when you made the EARFCN calculator?
+7. What is access stratum security?
+8. How does the UE knows the SIBs are being changed?
+    - Network sends Broadcast message and UE will change it in the next modification period. Also see, SI-modification period.
+9. What does the RRC message carries?
+10. What is the flow of security messages in LTE? What is the flow of it?  
+
 [https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/](https://codingforspeed.com/counting-the-number-of-leading-zeros-for-a-32-bit-integer-signed-or-unsigned/)
