@@ -702,12 +702,43 @@ coerces the integer `2` into the double value` 2.0 `without any need for a cast.
   ```
   In this case, the array size is five (four characters plus the terminating '\0').
 
+
+
 ### million dollar question
 **Can you declare a character pointer (but not initialize it) and pass as a reference to  other function so that other function can work on the addr ref and return values??** <br>
 same as [https://github.com/krishnaramb/C/blob/master/variable_passing.c](https://github.com/krishnaramb/C/blob/master/variable_passing.c)
 
+### Initialization of Pointer Arrays
+* Consider the problem of writing a function `month_name(n)`, which returns a pointer to a character string containing the name of the `n-th` month.
+* This is an ideal application for an **internal static array**. `month_name` contains a private array of character strings, and returns a pointer to the proper one when called
+  ```c
+  /* month_name: return name of n-th month */
+  char *month_name(int n)
+  {
+    static char *name[] = {
+    "Illegal month",
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
+    };
+    return (n < 1 || n > 12) ? name[0] : name[n];
+  }
+  ```
+* The initializer is a list of character strings; each is assigned to the corresponding position in the array
+* The characters of the `i-th` string are placed somewhere, and a pointer to them is stored in `name[i]`.
+* Since the size of the array name is not specified, the compiler counts the initializers and fills in the correct number.
 
+### Static Arrays in C
+* A static array has the following characteristics:
+  - It has a **local scope**. Thus, it can be used only within the block in which it is defined.
+  - It is **initialized only once**, the first time the control passes through its declaration.
+  - If a static array is **not explicitly initialized**, its elements are initialized with the default value which is **zero** for arithmetic types (`int`, `float`, `char`) and `NULL` for pointers.
+  - A static array has **a lifetime till the end of program execution**. Thus, a static array defined within a function is not destroyed when control leaves that function and the value of this array is available the next time the function is called
+* if we have not used static array above, the variable `name` gets initialized each time the function is called and the function would be quite inefficient.
+* Using static array can increase the execution of the program
 
+### const static arrays
 
 [REF1](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec02.pdf)<br>
 [https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html)
