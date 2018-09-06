@@ -737,8 +737,9 @@ same as [https://github.com/krishnaramb/C/blob/master/variable_passing.c](https:
   - A static array has **a lifetime till the end of program execution**. Thus, a static array defined within a function is not destroyed when control leaves that function and the value of this array is available the next time the function is called
 * if we have not used static array above, the variable `name` gets initialized each time the function is called and the function would be quite inefficient.
 * Using static array can increase the execution of the program
+* static is the storage class whereas const is a qualifier which is like a flag which tells the compiler that the value is readonly. If you want your static array values not be changed, you can do it as static const.
 
-### const static arrays
+
 
 [REF1](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec02.pdf)<br>
 [https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/cp4_PointerReference.html)
