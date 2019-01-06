@@ -21,7 +21,7 @@ that contains the incomplete declaration of `X`. `A.cpp` will be the implementat
   - But the header file needs only the incomplete declaration to successfully declare a function that takes an X parameter or returns an `X` value
   - For example, we could declare a function prototype in `A.h` like this:
 
-    ```c
+    ```c++
     class X;
     X foo(X x);
     ```
@@ -148,4 +148,58 @@ void A::foo(B b)! // Ex. 1B: define A's foo function after the B declaration! !
 ```
 * **This example now compiles successfully;** here is the story: When the compiler sees line Ex. 1, which is now just a function prototype, it knows that `B` is the name of a `class` (from the _forward declaration_), and since we have only a function prototype here, we are no longer trying to call the still-unknown `zap` member function in `B`.
 * The compiler simply records the `foo` prototype and
-continues. The compiler can then handle the `class B` declaration with no problem because it got all it needed from the `class A` declaration.
+continues. The compiler can then handle the `class B` declaration with no problem because it got all it needed from the `class A` declaration. Notice the scope operator `::` that tells the compiler that this foo is the one prototyped in the class A declaration.
+
+* The compiler can handle the previously problematic Line Ex. 2 because it is now knows about B's zap member function.
+
+###  Typedef and tag
+* C has three ways of defining new types. struct, union and enum
+* typedef defines aliases, not types :sparkling_heart:
+* All three of these type-defining keywords share some syntax. In particular, structures, unions, and enumerations use tags.
+* These tags live in the ‘tag’ name space;:maple_leaf::sparkling_heart: all three keywords share a single tag
+name space, so if you have a `struct blat`, you cannot also have a `union blat`, nor an `enum blat`
+* While the tags are optional, there is rarely a good reason to omit them, and I prefer to think of the tag as the ‘true
+name’ of the type.
+* In essence, `struct blat { int x; };` really means ‘define a new type named blat’
+(with one integer as its sole member).
+* We can refer back to these types by repeating the type-name at any point.
+* A future `struct blat this_blat;` defines a variable using the type we just defined.
+* **Importantly, we can also refer forward to types we have not yet defined.**
+* This allows self-referential and mutually-referential types, including simple data
+structures like linked lists.
+* Type names (as declared or defined by the `struct` keyword and a tag) spring into being as soon as they are
+mentioned.
+* This is often convenient, but carries a price: **misspelled type names are not caught, as they simply
+create a new type.**
+* A C compiler is usually not able to distinguish between the case in which the programmer
+wanted to create a new type, and the one in which the programmer simply misspelled the type name. For this reason, some C programmers prefer to use `typedef` aliases.
+* Consider the following code fragment:
+```c
+struct temperature;
+void apply_heat(struct temperature *);
+void remove_heat(struct tempure *);
+```
+
+* The ‘vacuous’ declaration of `struct temperature` serves to declare that the type exists, without actually
+defining it. **This creates an incomplete type.** :punch:
+* We then declare two functions taking **pointers** to this incomplete
+type (this is OK as we can always use a pointer to an incomplete type, whether or not we will eventually
+complete it in this translation unit).
+* Unfortunately, we dropped quite a few keystrokes from one of the function
+declarations: `remove_heat()` actually takes a `struct tempure *`. **Since type names spring up as soon
+as they are mentioned, this is not actually an error** :punch::sparkling_heart:
+* Better compilers will often produce a warning here, because the type we created here was declared in an inner
+scope.
+* Specifically, anything inside the parentheses of a function prototype has ‘_prototype scope_’. An incomplete type can only be completed in the same scope in which it was created, and can only be referred-to (as with pointers) in that scope
+or any more-deeply-nested scope. Since the prototype scope ends immediately, we can never refer to that
+particular type again, and there is no way to pass a valid argument to the `remove_heat()` function. Thus,
+we are probably well-served by a compiler that complains that this type's scope is so limited as to be useless.
+* those who use `typedefs` almost invariably invent a typographic convention (or several
+conventions) to make them stand out. If we can tell at a glance that some identifier is a typedef-alias, the
+syntactic problem vanishes. In my experience, the three most common conventions are:
+
+- [ ] Appending `_t` to the name, producing identifiers like `uid_t`, `pthread_t`, and so on. (The T here
+stands for ‘type’. Note that POSIX reserves all such identifiers.)
+- [ ] Using an initial capital letter for the identifier (provided, of course, that initial capitals are never used for
+other purposes).
+- [ ] Spelling the name in all-capitals, like Standard C's `FILE` type. :sparkling_heart::maple_leaf::fire:
