@@ -408,6 +408,12 @@ receives and immediately **type casts the pointer to the actual structure type**
 
 * Behind the scences, all pointers to `my_structs` are really pointers to `real_structs`, and we say that the `real_struct` is the implementation type.
 
-* **Why carry out this trickery?** The main motivation is change management. Suppose the designers of the package in question suspected that their package may have to evolve over time and may eventually need to add new capabilities. As those new capabilities came on line, they may cause the package designers to change the
-`real_struct` data type. If the package designers had put the actual structure of the `real_struct` in the header file they would have opened themselves up to a problem. Once clients could see the actual structure of a `real_struct` they could write code that relies on that information. If the structure of the `real_struct` changed in a later version of the package, that client code would suddenly break. By hiding the actual structure in the package and only advertising an **opaque version** of the `struct` to the outside world, the package designers make it
+* **Why carry out this trickery?**
+* The main motivation is change management. Suppose the designers of the package in question suspected that their package may have to evolve over time and may eventually need to add new capabilities.
+* As those new capabilities came on line, they may cause the package designers to change the
+`real_struct` data type.
+* If the package designers had put the actual structure of the `real_struct` in the header file they would have opened themselves up to a problem.
+* Once clients could see the actual structure of a `real_struct` they could write code that relies on that information.
+* If the structure of the `real_struct` changed in a later version of the package, that client code would suddenly break.
+* By hiding the actual structure in the package and only advertising an **opaque version** of the `struct` to the outside world, the package designers make it
 easier to change the `real_struct` definition in a later version without breaking client code.
