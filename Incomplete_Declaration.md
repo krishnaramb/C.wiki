@@ -203,3 +203,90 @@ stands for ‘type’. Note that POSIX reserves all such identifiers.)
 - [ ] Using an initial capital letter for the identifier (provided, of course, that initial capitals are never used for
 other purposes).
 - [ ] Spelling the name in all-capitals, like Standard C's `FILE` type. :sparkling_heart::maple_leaf::fire:
+
+* Suppose we rewrite the earlier code fragment to use a typedef-name to alias the incomplete structure type, and then use the alias in the function prototypes:
+
+```c++
+typedef struct temperature TEMPERATURE;
+void apply_heat(TEMPERATURE *);
+void remove_heat(TEMPURE *);
+```
+* While the actual type-declaration still happens because of the `struct` keyword, we now get a compiler
+diagnostic for the third line, because the misspelled identifier is not a typedef-name.
+* Moreover, we get a diagnostic from any such misspelling, not just those in prototype scopes seen by good compilers (although in my experience, prototype scopes are where the vast majority of such misspellings occur anyway, and compilers have gotten much better in the last few decades)
+
+
+### Creating self- and mutually-referential types
+* It is always safe to write a ‘vacuous’ declaration (one without the braces and contents) for any structure type, but it is often not required.
+* A type-name springs into being (at the current scope) the first time it is mentioned,
+unless, of course, it already exists at this or some outer scope.
+* Thus, a vacuous declaration is required only if:
+  - the first mention of the type will be at an inner scope, such as a prototype declaration, or
+  - we are in some inner scope (such as a function or a block within a function), and we want to define a new
+type that has the same name as an existing type at some outer scope, for use in mutually-referential
+
+* The second situation above hardly ever occurs, and is generally a bad idea, for much the same reason as it is a bad idea to have a file-scope (‘global’) variable with the same name as a block-scope (local) variable: it becomes too confusing to talk or reason about code with radically different entities which all have the same name.
+
+* **The classic self-referential structure is a linked list**. Let us consider a somewhat more complicated data structure, in which we have a list of items that themselves have sub-lists, and the sub-lists can refer back to the top level lists.
+
+* For instance, in an operating system kernel, we might have a list of files, in which each file
+contains of a list of cached file-blocks. At the same time, each cached file-block needs to point back to its
+containing file.
+```c
+struct fileinfo;
+struct cached_block;
+struct fileinfo {
+  struct fileinfo *fi_next; /* list of all files */
+  struct cached_block *fi_blks; /* cached blocks for this file */
+    /* ... */
+};
+struct cached_block {
+  int cb_lbn; /* logical block number */
+  struct cached_block *cb_next; /* next cached block for this file */
+  struct fileinfo *cb_file; /* file containing this block */
+  /* ... */
+};
+```
+* Here, each data structure needs a pointer to the other data structure. There is no way we can completely define both types without mentioning the other type.
+* Fortunately, C's type-names simply spring into being as needed, so this works whether or not we pre-declare the types.
+
+
+* **If we wish to use typedefs, however, we have a problem**. At least one of typedef must occur first, but because typedef-names do not simply ‘_spring into being_’ we cannot use both typedef names until we have defined both.
+* But this is not really a serious problem after all: **all we have to do is define the type-names and create the aliases, then complete the two types** :sparkling_heart: :revolving_hearts:
+```c
+struct fileinfo;
+struct cached_block;
+typedef struct fileinfo FILEINFO;
+typedef struct cached_block CACHED_BLOCK
+
+struct fileinfo {
+  FILEINFO *fi_next; /* list of all files */
+  CACHED_BLOCK *fi_blks; /* cached blocks for this file */
+  /* ... */
+};
+struct cached_block {
+  int cb_lbn; /* logical block number */
+  CACHED_BLOCK *cb_next; /* next cached block for this file */
+  FILEINFO *cb_file; /* file containing this block */
+  /* ... */
+};
+```
+* **The two keys here are to remember that it is the `struct` keyword that defines the type, and that we can use incomplete type names whenever we like, provided we stick with pointers to those incomplete types**.
+
+* C programmers get into trouble when they think -- logically enough, but incorrectly -- that it is the `typedef` keyword that defines the types, and attempt to omit the structure tags, giving something like:
+```c
+typedef struct {
+  FILEINFO *fi_next; /* list of all files */
+  CACHED_BLOCK *fi_blks; /* cached blocks for this file */
+} FILEINFO;
+typedef struct {
+  int cb_lbn; /* logical block number */
+  CACHED_BLOCK *cb_next; /* next cached block for this file */
+  FILEINFO *cb_file; /* file containing this block */
+} CACHED_BLOCK;
+```
+* which of course does not work at all. A simple set of rules to remember, that always work, are:
+  - **Always use structure tags**.
+  - Write vacuous declarations up front.
+  - If you are going to use `typedef`s at all, write all of them up front too, after the vacuous declarations.
+* Note that if you do use typedefs, and you avoid the situation I describe as a ‘bad idea’ -- that is, you always avoid defining an inner-scope type with the same name as some outer-scope type -- you can always omit the initial vacuous structure declarations.((Exercise: why?))
