@@ -417,3 +417,7 @@ receives and immediately **type casts the pointer to the actual structure type**
 * If the structure of the `real_struct` changed in a later version of the package, that client code would suddenly break.
 * By hiding the actual structure in the package and only advertising an **opaque version** of the `struct` to the outside world, the package designers make it
 easier to change the `real_struct` definition in a later version without breaking client code.
+
+
+### Typedef to a function pointers
+###  How can we use union inside struct or struct inside union and why?

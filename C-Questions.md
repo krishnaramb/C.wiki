@@ -69,6 +69,8 @@ unsigned leading_zero_counting(int x)
 9. Do you know how to program in android?
 10. Do you have any questions for me?  
 
+### SSG more Questions
+1. Given only a pointer to a node to be deleted in a singly linked list, how do you delete it?
 ### LTE Software Engineer
 1. Explain software design pattern. What is singleton?
 2. What is constant function?
