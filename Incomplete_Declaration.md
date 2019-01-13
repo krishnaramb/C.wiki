@@ -156,8 +156,8 @@ continues. The compiler can then handle the `class B` declaration with no proble
 * C has three ways of defining new types. struct, union and enum
 * typedef defines aliases, not types :sparkling_heart:
 * All three of these type-defining keywords share some syntax. In particular, structures, unions, and enumerations use tags.
-* These tags live in the ‘tag’ name space;:maple_leaf::sparkling_heart: all three keywords share a single tag
-name space, so if you have a `struct blat`, you cannot also have a `union blat`, nor an `enum blat`
+* **These tags live in the ‘tag’ name space**;:maple_leaf::sparkling_heart: **all three keywords share a single tag
+name space, so if you have a `struct blat`, you cannot also have a `union blat`, nor an `enum blat`** :punch::punch:
 * While the tags are optional, there is rarely a good reason to omit them, and I prefer to think of the tag as the ‘true
 name’ of the type.
 * In essence, `struct blat { int x; };` really means ‘define a new type named blat’
