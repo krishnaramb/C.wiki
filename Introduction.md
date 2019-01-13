@@ -739,6 +739,100 @@ same as [https://github.com/krishnaramb/C/blob/master/variable_passing.c](https:
 * Using static array can increase the execution of the program
 * static is the storage class whereas const is a qualifier which is like a flag which tells the compiler that the value is readonly. If you want your static array values not be changed, you can do it as static const.
 
+### nested structure and union [REF2](https://stackoverflow.com/questions/252552/why-do-we-need-c-unions)
+*  There is another use for union. Unions can be used, not for one interpretation of two different piece of data, but to get two different interpretation of the same data. For Example
+```c
+union bits32_tag{
+  int whole;                          //one 32-bit value
+  struct {char c0, c1, c2, c3;}byte;  //four 8-bit bytes
+}value;
+```
+* This union allows the programmer to extract the full 32-bit value or the individual byte fields `value.byte.c0` and so on.
+
+```c
+union
+{
+  int i;
+  float f;
+} u;
+
+// Convert floating-point bits to integer:
+u.f = 3.14159f;
+printf("As integer: %08x\n", u.i);
+```
+
+* Unions are also sometimes used to implement pseudo-polymorphism in C, by giving a structure some tag indicating what type of object it contains, and then unioning the possible types together:
+```c
+enum Type { INTS, FLOATS, DOUBLE };
+struct S
+{
+  Type s_type;
+  union
+  {
+    int s_ints[2];
+    float s_floats[2];
+    double s_double;
+  };
+};
+
+void do_something(struct S *s)
+{
+  switch(s->s_type)
+  {
+    case INTS:  // do something with s->s_ints
+      break;
+
+    case FLOATS:  // do something with s->s_floats
+      break;
+
+    case DOUBLE:  // do something with s->s_double
+      break;
+  }
+}
+```
+* This allows the size of `struct S` to be only `12` bytes, instead of `28`.
+* Unions are particularly useful in Embedded programming or in situations where direct access to the hardware/memory is needed. Here is a trivial example
+```c
+typedef union
+{
+    struct {
+        unsigned char byte1;
+        unsigned char byte2;
+        unsigned char byte3;
+        unsigned char byte4;
+    } bytes;
+    unsigned int dword;
+} HW_Register;
+HW_Register reg;
+```
+* Then you can access the `reg` as follows. Endianness (byte order) and processor architecture are of course important.
+```c
+reg.dword = 0x12345678;
+reg.bytes.byte3 = 4;
+```
+* Another useful feature is the bit modifier:
+```c
+typedef union
+{
+    struct {
+        unsigned char b1:1;
+        unsigned char b2:1;
+        unsigned char b3:1;
+        unsigned char b4:1;
+        unsigned char reserved:4;
+    } bits;
+    unsigned char byte;
+} HW_RegisterB;
+HW_RegisterB reg;
+```
+
+* With this code you can access directly a single bit in the register/memory address:
+```c
+x = reg.bits.b2;
+```
+
+
+
 
 
 [REF1](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-088-introduction-to-c-memory-management-and-c-object-oriented-programming-january-iap-2010/lecture-notes/MIT6_088IAP10_lec02.pdf)<br>
