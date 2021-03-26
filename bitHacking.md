@@ -279,11 +279,29 @@ trailing 1’s in x, and 0’s elsewhere, producing all 1’s if none (e.g., 101
 ```C
 ¬x | (x + 1)
 ```
-* Use the following formula to isolate the rightmost 1-bit, producing 0 if none
+* **Use the following formula to isolate the rightmost 1-bit, producing 0 if none** :rose: This the most elegant formula once should remember :punch: :punch:
 (e.g., 01011000 -> 00001000):
 ```C
 x & (–x)
 ```
+or we can use the following one
+
+```c
+x & (x -1) //this will reset the rightmost set bit
+```
+
+```c
+x ^ (x & (x-1)) // now when we use XOR here, it will isolate the right most bit
+```
+
+we can even use this formula  to check whether a number is power of `2` or not as below
+```c
+return  ((x & (-x) == x) //i.e. there is only one set bit, then its a power of 2
+```
+
+* Find the position of right most set bit?
+  - `log2(n) + 1`  where `n` is rightmost `1-bit` isolated number
+
 * Use the following formula to create a word with 1’s at the positions of the
 rightmost 1-bit and the trailing 0’s in x, producing all 1’s if no 1-bit, and the integer
 1 if no trailing 0’s (e.g., 01011000 􀂟 00001111):
@@ -306,13 +324,16 @@ string of 1’s (e.g., 01011100 ==> 01000000) [Wood]:
 These can be used to determine if a nonnegative integer is of the form 2^j – 2^k for
 some j >= k >= 0: apply the formula followed by a 0-test on the result.
 
+
+* Find the position of right most set bit?
+
 ### Google interview:(MIT courseware)
-#### Q. How  can  you  quickly  compute   2^x?
+#### Q. How  can you quickly ompute   2^x?
 Good answer: `1 << x `(1 left‐shifted by x)
-#### Q. How  can  you  quickly  determine  whether  a  number  is  a  power  of  2?
-Good answer: Check  whether  `x & (x ‐ 1) ` is  0.  If  x  is  not  an  even  power  of  2, the 
-highest  position  of  x  with  a  1  will  also  have  a  1  in  `x ‐ 1`; otherwise, x  will  be  100...0 
-and  `x ‐ 1`  will  be  011...1; and'ing  them  to gether  will  return  0.
+#### Q. How  can you quickly etermine wether  numer i   o of  2?
+Good answer: Check whether `x & (x ‐ 1) ` is .  If x is not an en power of 2 he 
+highest  position  of x  with a  wll  also ae a    `x ‐ 1`; otherwise, x  wl be  10.0
+and `x ‐ 1` will e 01...1; and'ing hm t ether  il retur  0
 
 [1. http://www.catonmat.net/blog/low-level-bit-hacks-you-absolutely-must-know/](http://www.catonmat.net/blog/low-level-bit-hacks-you-absolutely-must-know/)
 
